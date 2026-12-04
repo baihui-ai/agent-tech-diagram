@@ -1,0 +1,932 @@
+{
+  "version": 1,
+  "type": "enterprise-overview",
+  "synthetic": true,
+  "title": "企业数字协同全景",
+  "subtitle": "合成方案 · 信息接口、能力分层与治理约束示意 · 不代表真实企业或已验证收益",
+  "sources": {
+    "Panel_Elements": {
+      "text": "【完整明确的合成事实】Elements区域标题为“经营与协同要素”，角色为elements。这里只表达合成能力目录与信息接口，不推断业务先后或收益因果。",
+      "location": "synthetic-enterprise-overview:Panel_Elements"
+    },
+    "Item_Elements1": {
+      "text": "【完整明确的合成事实】Elements1是Elements区域中的“客户需求”；完整说明为“明确服务对象与问题”；图标使用本地person符号。",
+      "location": "synthetic-enterprise-overview:Item_Elements1"
+    },
+    "Item_Elements2": {
+      "text": "【完整明确的合成事实】Elements2是Elements区域中的“业务目标”；完整说明为“记录目标与验收口径”；图标使用本地target符号。",
+      "location": "synthetic-enterprise-overview:Item_Elements2"
+    },
+    "Item_Elements3": {
+      "text": "【完整明确的合成事实】Elements3是Elements区域中的“产品目录”；完整说明为“保持产品边界可查询”；图标使用本地document符号。",
+      "location": "synthetic-enterprise-overview:Item_Elements3"
+    },
+    "Item_Elements4": {
+      "text": "【完整明确的合成事实】Elements4是Elements区域中的“经营口径”；完整说明为“约定指标与统计周期”；图标使用本地specification符号。",
+      "location": "synthetic-enterprise-overview:Item_Elements4"
+    },
+    "Item_Elements5": {
+      "text": "【完整明确的合成事实】Elements5是Elements区域中的“组织职责”；完整说明为“标明业务负责角色”；图标使用本地person符号。",
+      "location": "synthetic-enterprise-overview:Item_Elements5"
+    },
+    "Item_Elements6": {
+      "text": "【完整明确的合成事实】Elements6是Elements区域中的“制度约束”；完整说明为“登记必须遵循的规则”；图标使用本地shield符号。",
+      "location": "synthetic-enterprise-overview:Item_Elements6"
+    },
+    "Item_Elements7": {
+      "text": "【完整明确的合成事实】Elements7是Elements区域中的“能力计划”；完整说明为“确定建设顺序与投入”；图标使用本地clipboard符号。",
+      "location": "synthetic-enterprise-overview:Item_Elements7"
+    },
+    "Item_Elements8": {
+      "text": "【完整明确的合成事实】Elements8是Elements区域中的“协作网络”；完整说明为“识别跨组织协作接口”；图标使用本地globe符号。",
+      "location": "synthetic-enterprise-overview:Item_Elements8"
+    },
+    "Panel_Supply": {
+      "text": "【完整明确的合成事实】Supply区域标题为“信息供给目录”，角色为supply。这里只表达合成能力目录与信息接口，不推断业务先后或收益因果。",
+      "location": "synthetic-enterprise-overview:Panel_Supply"
+    },
+    "Item_Supply1": {
+      "text": "【完整明确的合成事实】Supply1是Supply区域中的“客户互动事件”；完整说明为“登记接触、反馈与意向”；图标使用本地inquiry符号。",
+      "location": "synthetic-enterprise-overview:Item_Supply1"
+    },
+    "Item_Supply2": {
+      "text": "【完整明确的合成事实】Supply2是Supply区域中的“订单交易记录”；完整说明为“登记订单与支付状态”；图标使用本地transaction符号。",
+      "location": "synthetic-enterprise-overview:Item_Supply2"
+    },
+    "Item_Supply3": {
+      "text": "【完整明确的合成事实】Supply3是Supply区域中的“产线采集记录”；完整说明为“登记设备与作业观测”；图标使用本地gear符号。",
+      "location": "synthetic-enterprise-overview:Item_Supply3"
+    },
+    "Item_Supply4": {
+      "text": "【完整明确的合成事实】Supply4是Supply区域中的“供应履约记录”；完整说明为“登记采购与到货信息”；图标使用本地supplier符号。",
+      "location": "synthetic-enterprise-overview:Item_Supply4"
+    },
+    "Item_Supply5": {
+      "text": "【完整明确的合成事实】Supply5是Supply区域中的“财务核算记录”；完整说明为“登记凭证与核算结果”；图标使用本地document符号。",
+      "location": "synthetic-enterprise-overview:Item_Supply5"
+    },
+    "Item_Supply6": {
+      "text": "【完整明确的合成事实】Supply6是Supply区域中的“服务工单记录”；完整说明为“登记问题与处理结果”；图标使用本地clipboard符号。",
+      "location": "synthetic-enterprise-overview:Item_Supply6"
+    },
+    "Panel_Connect": {
+      "text": "【完整明确的合成事实】Connect区域标题为“连接与采集层”，角色为layer。这里只表达合成能力目录与信息接口，不推断业务先后或收益因果。",
+      "location": "synthetic-enterprise-overview:Panel_Connect"
+    },
+    "Item_Connect1": {
+      "text": "【完整明确的合成事实】Connect1是Connect区域中的“设备接入”；完整说明为“接收已授权设备数据”；图标使用本地gear符号。",
+      "location": "synthetic-enterprise-overview:Item_Connect1"
+    },
+    "Item_Connect2": {
+      "text": "【完整明确的合成事实】Connect2是Connect区域中的“API集成”；完整说明为“维护显式服务接口”；图标使用本地globe符号。",
+      "location": "synthetic-enterprise-overview:Item_Connect2"
+    },
+    "Item_Connect3": {
+      "text": "【完整明确的合成事实】Connect3是Connect区域中的“批量同步”；完整说明为“执行受控批次交换”；图标使用本地batch符号。",
+      "location": "synthetic-enterprise-overview:Item_Connect3"
+    },
+    "Item_Connect4": {
+      "text": "【完整明确的合成事实】Connect4是Connect区域中的“消息路由”；完整说明为“传递约定业务事件”；图标使用本地transaction符号。",
+      "location": "synthetic-enterprise-overview:Item_Connect4"
+    },
+    "Panel_Data": {
+      "text": "【完整明确的合成事实】Data区域标题为“数据组织层”，角色为layer。这里只表达合成能力目录与信息接口，不推断业务先后或收益因果。",
+      "location": "synthetic-enterprise-overview:Panel_Data"
+    },
+    "Item_Data1": {
+      "text": "【完整明确的合成事实】Data1是Data区域中的“数据湖仓”；完整说明为“按约定保存可用数据”；图标使用本地warehouse符号。",
+      "location": "synthetic-enterprise-overview:Item_Data1"
+    },
+    "Item_Data2": {
+      "text": "【完整明确的合成事实】Data2是Data区域中的“主数据”；完整说明为“维护共享业务标识”；图标使用本地document符号。",
+      "location": "synthetic-enterprise-overview:Item_Data2"
+    },
+    "Item_Data3": {
+      "text": "【完整明确的合成事实】Data3是Data区域中的“指标语义”；完整说明为“登记指标解释与口径”；图标使用本地specification符号。",
+      "location": "synthetic-enterprise-overview:Item_Data3"
+    },
+    "Item_Data4": {
+      "text": "【完整明确的合成事实】Data4是Data区域中的“数据质量”；完整说明为“记录规则检查结果”；图标使用本地quality符号。",
+      "location": "synthetic-enterprise-overview:Item_Data4"
+    },
+    "Panel_Application": {
+      "text": "【完整明确的合成事实】Application区域标题为“应用能力层”，角色为layer。这里只表达合成能力目录与信息接口，不推断业务先后或收益因果。",
+      "location": "synthetic-enterprise-overview:Panel_Application"
+    },
+    "Item_Application1": {
+      "text": "【完整明确的合成事实】Application1是Application区域中的“服务编排”；完整说明为“组合明确授权的接口”；图标使用本地gear符号。",
+      "location": "synthetic-enterprise-overview:Item_Application1"
+    },
+    "Item_Application2": {
+      "text": "【完整明确的合成事实】Application2是Application区域中的“规则引擎”；完整说明为“执行可审查业务规则”；图标使用本地clipboard符号。",
+      "location": "synthetic-enterprise-overview:Item_Application2"
+    },
+    "Item_Application3": {
+      "text": "【完整明确的合成事实】Application3是Application区域中的“模型服务”；完整说明为“提供有边界的模型推断”；图标使用本地lightbulb符号。",
+      "location": "synthetic-enterprise-overview:Item_Application3"
+    },
+    "Item_Application4": {
+      "text": "【完整明确的合成事实】Application4是Application区域中的“业务门户”；完整说明为“提供按角色使用入口”；图标使用本地person符号。",
+      "location": "synthetic-enterprise-overview:Item_Application4"
+    },
+    "Panel_Technology": {
+      "text": "【完整明确的合成事实】Technology区域标题为“分层技术能力”，角色为technology。这里只表达合成能力目录与信息接口，不推断业务先后或收益因果。",
+      "location": "synthetic-enterprise-overview:Panel_Technology"
+    },
+    "Panel_Hub": {
+      "text": "【完整明确的合成事实】Hub区域标题为“数字协同中枢”，角色为hub。这里只表达合成能力目录与信息接口，不推断业务先后或收益因果。",
+      "location": "synthetic-enterprise-overview:Panel_Hub"
+    },
+    "Item_Hub1": {
+      "text": "【完整明确的合成事实】Hub1是Hub区域中的“统一业务标识”；完整说明为“连接已登记业务对象”；图标使用本地document符号。",
+      "location": "synthetic-enterprise-overview:Item_Hub1"
+    },
+    "Item_Hub2": {
+      "text": "【完整明确的合成事实】Hub2是Hub区域中的“共享能力目录”；完整说明为“展示可复用能力契约”；图标使用本地folder符号。",
+      "location": "synthetic-enterprise-overview:Item_Hub2"
+    },
+    "Item_Hub3": {
+      "text": "【完整明确的合成事实】Hub3是Hub区域中的“跨域协作编排”；完整说明为“协调有责任人的协作”；图标使用本地gear符号。",
+      "location": "synthetic-enterprise-overview:Item_Hub3"
+    },
+    "Item_Hub4": {
+      "text": "【完整明确的合成事实】Hub4是Hub区域中的“经营观察面板”；完整说明为“展示已定义指标结果”；图标使用本地target符号。",
+      "location": "synthetic-enterprise-overview:Item_Hub4"
+    },
+    "Panel_Scenarios": {
+      "text": "【完整明确的合成事实】Scenarios区域标题为“业务应用场景”，角色为scenarios。这里只表达合成能力目录与信息接口，不推断业务先后或收益因果。",
+      "location": "synthetic-enterprise-overview:Panel_Scenarios"
+    },
+    "Item_Scenarios1": {
+      "text": "【完整明确的合成事实】Scenarios1是Scenarios区域中的“客户经营”；完整说明为“跟进客户意向与反馈”；图标使用本地person符号。",
+      "location": "synthetic-enterprise-overview:Item_Scenarios1"
+    },
+    "Item_Scenarios2": {
+      "text": "【完整明确的合成事实】Scenarios2是Scenarios区域中的“销售协同”；完整说明为“衔接报价与订单处理”；图标使用本地quote符号。",
+      "location": "synthetic-enterprise-overview:Item_Scenarios2"
+    },
+    "Item_Scenarios3": {
+      "text": "【完整明确的合成事实】Scenarios3是Scenarios区域中的“采购协同”；完整说明为“衔接采购与到货检查”；图标使用本地procurement符号。",
+      "location": "synthetic-enterprise-overview:Item_Scenarios3"
+    },
+    "Item_Scenarios4": {
+      "text": "【完整明确的合成事实】Scenarios4是Scenarios区域中的“生产执行”；完整说明为“跟踪作业与物料状态”；图标使用本地gear符号。",
+      "location": "synthetic-enterprise-overview:Item_Scenarios4"
+    },
+    "Item_Scenarios5": {
+      "text": "【完整明确的合成事实】Scenarios5是Scenarios区域中的“质量追溯”；完整说明为“关联检验与业务批次”；图标使用本地quality符号。",
+      "location": "synthetic-enterprise-overview:Item_Scenarios5"
+    },
+    "Item_Scenarios6": {
+      "text": "【完整明确的合成事实】Scenarios6是Scenarios区域中的“仓储配送”；完整说明为“跟踪库存与交付状态”；图标使用本地delivery符号。",
+      "location": "synthetic-enterprise-overview:Item_Scenarios6"
+    },
+    "Item_Scenarios7": {
+      "text": "【完整明确的合成事实】Scenarios7是Scenarios区域中的“财务对账”；完整说明为“核对交易与核算差异”；图标使用本地document符号。",
+      "location": "synthetic-enterprise-overview:Item_Scenarios7"
+    },
+    "Item_Scenarios8": {
+      "text": "【完整明确的合成事实】Scenarios8是Scenarios区域中的“售后服务”；完整说明为“闭环登记的问题工单”；图标使用本地clipboard符号。",
+      "location": "synthetic-enterprise-overview:Item_Scenarios8"
+    },
+    "Panel_Value": {
+      "text": "【完整明确的合成事实】Value区域标题为“可评估的改进目标”，角色为value。这里只表达合成能力目录与信息接口，不推断业务先后或收益因果。",
+      "location": "synthetic-enterprise-overview:Panel_Value"
+    },
+    "Item_Value1": {
+      "text": "【完整明确的合成事实】Value1是Value区域中的“减少重复录入”；完整说明为“目标；以录入次数验证”；图标使用本地document符号。",
+      "location": "synthetic-enterprise-overview:Item_Value1"
+    },
+    "Item_Value2": {
+      "text": "【完整明确的合成事实】Value2是Value区域中的“缩短交接等待”；完整说明为“目标；以交接耗时验证”；图标使用本地clock符号。",
+      "location": "synthetic-enterprise-overview:Item_Value2"
+    },
+    "Item_Value3": {
+      "text": "【完整明确的合成事实】Value3是Value区域中的“提高追溯完整”；完整说明为“目标；以可追溯率验证”；图标使用本地quality符号。",
+      "location": "synthetic-enterprise-overview:Item_Value3"
+    },
+    "Item_Value4": {
+      "text": "【完整明确的合成事实】Value4是Value区域中的“统一经营口径”；完整说明为“目标；以口径差异验证”；图标使用本地specification符号。",
+      "location": "synthetic-enterprise-overview:Item_Value4"
+    },
+    "Item_Value5": {
+      "text": "【完整明确的合成事实】Value5是Value区域中的“提前识别异常”；完整说明为“目标；以发现提前量验证”；图标使用本地warning符号。",
+      "location": "synthetic-enterprise-overview:Item_Value5"
+    },
+    "Item_Value6": {
+      "text": "【完整明确的合成事实】Value6是Value区域中的“提升自助处理”；完整说明为“目标；以自助完成率验证”；图标使用本地person符号。",
+      "location": "synthetic-enterprise-overview:Item_Value6"
+    },
+    "Panel_Governance": {
+      "text": "【完整明确的合成事实】Governance区域标题为“横向治理与运行保障”，角色为governance。这里只表达合成能力目录与信息接口，不推断业务先后或收益因果。",
+      "location": "synthetic-enterprise-overview:Panel_Governance"
+    },
+    "Item_Governance1": {
+      "text": "【完整明确的合成事实】Governance1是Governance区域中的“责任归属”；完整说明为“明确区域与接口负责人”；图标使用本地person符号。",
+      "location": "synthetic-enterprise-overview:Item_Governance1"
+    },
+    "Item_Governance2": {
+      "text": "【完整明确的合成事实】Governance2是Governance区域中的“数据责任”；完整说明为“登记数据维护与使用责任”；图标使用本地document符号。",
+      "location": "synthetic-enterprise-overview:Item_Governance2"
+    },
+    "Item_Governance3": {
+      "text": "【完整明确的合成事实】Governance3是Governance区域中的“权限与隐私”；完整说明为“按用途控制数据访问”；图标使用本地shield符号。",
+      "location": "synthetic-enterprise-overview:Item_Governance3"
+    },
+    "Item_Governance4": {
+      "text": "【完整明确的合成事实】Governance4是Governance区域中的“变更控制”；完整说明为“审查契约与规则变化”；图标使用本地clipboard符号。",
+      "location": "synthetic-enterprise-overview:Item_Governance4"
+    },
+    "Item_Governance5": {
+      "text": "【完整明确的合成事实】Governance5是Governance区域中的“质量检查”；完整说明为“保留内容与运行检查证据”；图标使用本地quality符号。",
+      "location": "synthetic-enterprise-overview:Item_Governance5"
+    },
+    "Item_Governance6": {
+      "text": "【完整明确的合成事实】Governance6是Governance区域中的“可靠性预案”；完整说明为“演练故障恢复与回退”；图标使用本地shield符号。",
+      "location": "synthetic-enterprise-overview:Item_Governance6"
+    },
+    "Item_Governance7": {
+      "text": "【完整明确的合成事实】Governance7是Governance区域中的“交付检查”；完整说明为“核对验收与发布条件”；图标使用本地checklist-shield符号。",
+      "location": "synthetic-enterprise-overview:Item_Governance7"
+    },
+    "Item_Governance8": {
+      "text": "【完整明确的合成事实】Governance8是Governance区域中的“成本观察”；完整说明为“跟踪资源用量与预算”；图标使用本地target符号。",
+      "location": "synthetic-enterprise-overview:Item_Governance8"
+    },
+    "Fact_Relation1": {
+      "text": "【完整明确的合成事实】合成方案显式指定Supply到Technology，关系类型interface、标签“供给登记接口”。接口关系不表示技术调用协议；约束不表示执行时序；反馈不是收益已实现的证明。",
+      "location": "synthetic-enterprise-overview:Fact_Relation1"
+    },
+    "Fact_Relation2": {
+      "text": "【完整明确的合成事实】合成方案显式指定Technology到Hub，关系类型interface、标签“共享能力接口”。接口关系不表示技术调用协议；约束不表示执行时序；反馈不是收益已实现的证明。",
+      "location": "synthetic-enterprise-overview:Fact_Relation2"
+    },
+    "Fact_Relation3": {
+      "text": "【完整明确的合成事实】合成方案显式指定Hub到Scenarios，关系类型interface、标签“场景服务接口”。接口关系不表示技术调用协议；约束不表示执行时序；反馈不是收益已实现的证明。",
+      "location": "synthetic-enterprise-overview:Fact_Relation3"
+    },
+    "Fact_Relation4": {
+      "text": "【完整明确的合成事实】合成方案显式指定Scenarios到Value，关系类型interface、标签“改进观察指标”。接口关系不表示技术调用协议；约束不表示执行时序；反馈不是收益已实现的证明。",
+      "location": "synthetic-enterprise-overview:Fact_Relation4"
+    },
+    "Fact_Relation5": {
+      "text": "【完整明确的合成事实】合成方案显式指定Value到Supply，关系类型feedback、标签“复盘结果反馈目录”。接口关系不表示技术调用协议；约束不表示执行时序；反馈不是收益已实现的证明。",
+      "location": "synthetic-enterprise-overview:Fact_Relation5"
+    },
+    "Fact_Relation6": {
+      "text": "【完整明确的合成事实】合成方案显式指定Elements到Technology，关系类型constraint、标签“能力规划约束”。接口关系不表示技术调用协议；约束不表示执行时序；反馈不是收益已实现的证明。",
+      "location": "synthetic-enterprise-overview:Fact_Relation6"
+    },
+    "Fact_Relation7": {
+      "text": "【完整明确的合成事实】合成方案显式指定Governance到Hub，关系类型constraint、标签“治理规则约束”。接口关系不表示技术调用协议；约束不表示执行时序；反馈不是收益已实现的证明。",
+      "location": "synthetic-enterprise-overview:Fact_Relation7"
+    }
+  },
+  "panels": [
+    {
+      "id": "Elements",
+      "role": "elements",
+      "title": "经营与协同要素",
+      "items": [
+        {
+          "id": "Elements1",
+          "label": "客户需求",
+          "description": "明确服务对象与问题",
+          "icon": "person",
+          "evidence": [
+            "Item_Elements1"
+          ]
+        },
+        {
+          "id": "Elements2",
+          "label": "业务目标",
+          "description": "记录目标与验收口径",
+          "icon": "target",
+          "evidence": [
+            "Item_Elements2"
+          ]
+        },
+        {
+          "id": "Elements3",
+          "label": "产品目录",
+          "description": "保持产品边界可查询",
+          "icon": "document",
+          "evidence": [
+            "Item_Elements3"
+          ]
+        },
+        {
+          "id": "Elements4",
+          "label": "经营口径",
+          "description": "约定指标与统计周期",
+          "icon": "specification",
+          "evidence": [
+            "Item_Elements4"
+          ]
+        },
+        {
+          "id": "Elements5",
+          "label": "组织职责",
+          "description": "标明业务负责角色",
+          "icon": "person",
+          "evidence": [
+            "Item_Elements5"
+          ]
+        },
+        {
+          "id": "Elements6",
+          "label": "制度约束",
+          "description": "登记必须遵循的规则",
+          "icon": "shield",
+          "evidence": [
+            "Item_Elements6"
+          ]
+        },
+        {
+          "id": "Elements7",
+          "label": "能力计划",
+          "description": "确定建设顺序与投入",
+          "icon": "clipboard",
+          "evidence": [
+            "Item_Elements7"
+          ]
+        },
+        {
+          "id": "Elements8",
+          "label": "协作网络",
+          "description": "识别跨组织协作接口",
+          "icon": "globe",
+          "evidence": [
+            "Item_Elements8"
+          ]
+        }
+      ],
+      "evidence": [
+        "Panel_Elements"
+      ]
+    },
+    {
+      "id": "Supply",
+      "role": "supply",
+      "title": "信息供给目录",
+      "items": [
+        {
+          "id": "Supply1",
+          "label": "客户互动事件",
+          "description": "登记接触、反馈与意向",
+          "icon": "inquiry",
+          "evidence": [
+            "Item_Supply1"
+          ]
+        },
+        {
+          "id": "Supply2",
+          "label": "订单交易记录",
+          "description": "登记订单与支付状态",
+          "icon": "transaction",
+          "evidence": [
+            "Item_Supply2"
+          ]
+        },
+        {
+          "id": "Supply3",
+          "label": "产线采集记录",
+          "description": "登记设备与作业观测",
+          "icon": "gear",
+          "evidence": [
+            "Item_Supply3"
+          ]
+        },
+        {
+          "id": "Supply4",
+          "label": "供应履约记录",
+          "description": "登记采购与到货信息",
+          "icon": "supplier",
+          "evidence": [
+            "Item_Supply4"
+          ]
+        },
+        {
+          "id": "Supply5",
+          "label": "财务核算记录",
+          "description": "登记凭证与核算结果",
+          "icon": "document",
+          "evidence": [
+            "Item_Supply5"
+          ]
+        },
+        {
+          "id": "Supply6",
+          "label": "服务工单记录",
+          "description": "登记问题与处理结果",
+          "icon": "clipboard",
+          "evidence": [
+            "Item_Supply6"
+          ]
+        }
+      ],
+      "evidence": [
+        "Panel_Supply"
+      ]
+    },
+    {
+      "id": "Technology",
+      "role": "technology",
+      "title": "分层技术能力",
+      "items": [],
+      "evidence": [
+        "Panel_Technology"
+      ],
+      "children": [
+        {
+          "id": "Connect",
+          "role": "layer",
+          "title": "连接与采集层",
+          "items": [
+            {
+              "id": "Connect1",
+              "label": "设备接入",
+              "description": "接收已授权设备数据",
+              "icon": "gear",
+              "evidence": [
+                "Item_Connect1"
+              ]
+            },
+            {
+              "id": "Connect2",
+              "label": "API集成",
+              "description": "维护显式服务接口",
+              "icon": "globe",
+              "evidence": [
+                "Item_Connect2"
+              ]
+            },
+            {
+              "id": "Connect3",
+              "label": "批量同步",
+              "description": "执行受控批次交换",
+              "icon": "batch",
+              "evidence": [
+                "Item_Connect3"
+              ]
+            },
+            {
+              "id": "Connect4",
+              "label": "消息路由",
+              "description": "传递约定业务事件",
+              "icon": "transaction",
+              "evidence": [
+                "Item_Connect4"
+              ]
+            }
+          ],
+          "evidence": [
+            "Panel_Connect"
+          ]
+        },
+        {
+          "id": "Data",
+          "role": "layer",
+          "title": "数据组织层",
+          "items": [
+            {
+              "id": "Data1",
+              "label": "数据湖仓",
+              "description": "按约定保存可用数据",
+              "icon": "warehouse",
+              "evidence": [
+                "Item_Data1"
+              ]
+            },
+            {
+              "id": "Data2",
+              "label": "主数据",
+              "description": "维护共享业务标识",
+              "icon": "document",
+              "evidence": [
+                "Item_Data2"
+              ]
+            },
+            {
+              "id": "Data3",
+              "label": "指标语义",
+              "description": "登记指标解释与口径",
+              "icon": "specification",
+              "evidence": [
+                "Item_Data3"
+              ]
+            },
+            {
+              "id": "Data4",
+              "label": "数据质量",
+              "description": "记录规则检查结果",
+              "icon": "quality",
+              "evidence": [
+                "Item_Data4"
+              ]
+            }
+          ],
+          "evidence": [
+            "Panel_Data"
+          ]
+        },
+        {
+          "id": "Application",
+          "role": "layer",
+          "title": "应用能力层",
+          "items": [
+            {
+              "id": "Application1",
+              "label": "服务编排",
+              "description": "组合明确授权的接口",
+              "icon": "gear",
+              "evidence": [
+                "Item_Application1"
+              ]
+            },
+            {
+              "id": "Application2",
+              "label": "规则引擎",
+              "description": "执行可审查业务规则",
+              "icon": "clipboard",
+              "evidence": [
+                "Item_Application2"
+              ]
+            },
+            {
+              "id": "Application3",
+              "label": "模型服务",
+              "description": "提供有边界的模型推断",
+              "icon": "lightbulb",
+              "evidence": [
+                "Item_Application3"
+              ]
+            },
+            {
+              "id": "Application4",
+              "label": "业务门户",
+              "description": "提供按角色使用入口",
+              "icon": "person",
+              "evidence": [
+                "Item_Application4"
+              ]
+            }
+          ],
+          "evidence": [
+            "Panel_Application"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Hub",
+      "role": "hub",
+      "title": "数字协同中枢",
+      "items": [
+        {
+          "id": "Hub1",
+          "label": "统一业务标识",
+          "description": "连接已登记业务对象",
+          "icon": "document",
+          "evidence": [
+            "Item_Hub1"
+          ]
+        },
+        {
+          "id": "Hub2",
+          "label": "共享能力目录",
+          "description": "展示可复用能力契约",
+          "icon": "folder",
+          "evidence": [
+            "Item_Hub2"
+          ]
+        },
+        {
+          "id": "Hub3",
+          "label": "跨域协作编排",
+          "description": "协调有责任人的协作",
+          "icon": "gear",
+          "evidence": [
+            "Item_Hub3"
+          ]
+        },
+        {
+          "id": "Hub4",
+          "label": "经营观察面板",
+          "description": "展示已定义指标结果",
+          "icon": "target",
+          "evidence": [
+            "Item_Hub4"
+          ]
+        }
+      ],
+      "evidence": [
+        "Panel_Hub"
+      ]
+    },
+    {
+      "id": "Scenarios",
+      "role": "scenarios",
+      "title": "业务应用场景",
+      "items": [
+        {
+          "id": "Scenarios1",
+          "label": "客户经营",
+          "description": "跟进客户意向与反馈",
+          "icon": "person",
+          "evidence": [
+            "Item_Scenarios1"
+          ]
+        },
+        {
+          "id": "Scenarios2",
+          "label": "销售协同",
+          "description": "衔接报价与订单处理",
+          "icon": "quote",
+          "evidence": [
+            "Item_Scenarios2"
+          ]
+        },
+        {
+          "id": "Scenarios3",
+          "label": "采购协同",
+          "description": "衔接采购与到货检查",
+          "icon": "procurement",
+          "evidence": [
+            "Item_Scenarios3"
+          ]
+        },
+        {
+          "id": "Scenarios4",
+          "label": "生产执行",
+          "description": "跟踪作业与物料状态",
+          "icon": "gear",
+          "evidence": [
+            "Item_Scenarios4"
+          ]
+        },
+        {
+          "id": "Scenarios5",
+          "label": "质量追溯",
+          "description": "关联检验与业务批次",
+          "icon": "quality",
+          "evidence": [
+            "Item_Scenarios5"
+          ]
+        },
+        {
+          "id": "Scenarios6",
+          "label": "仓储配送",
+          "description": "跟踪库存与交付状态",
+          "icon": "delivery",
+          "evidence": [
+            "Item_Scenarios6"
+          ]
+        },
+        {
+          "id": "Scenarios7",
+          "label": "财务对账",
+          "description": "核对交易与核算差异",
+          "icon": "document",
+          "evidence": [
+            "Item_Scenarios7"
+          ]
+        },
+        {
+          "id": "Scenarios8",
+          "label": "售后服务",
+          "description": "闭环登记的问题工单",
+          "icon": "clipboard",
+          "evidence": [
+            "Item_Scenarios8"
+          ]
+        }
+      ],
+      "evidence": [
+        "Panel_Scenarios"
+      ]
+    },
+    {
+      "id": "Value",
+      "role": "value",
+      "title": "可评估的改进目标",
+      "items": [
+        {
+          "id": "Value1",
+          "label": "减少重复录入",
+          "description": "目标；以录入次数验证",
+          "icon": "document",
+          "evidence": [
+            "Item_Value1"
+          ]
+        },
+        {
+          "id": "Value2",
+          "label": "缩短交接等待",
+          "description": "目标；以交接耗时验证",
+          "icon": "clock",
+          "evidence": [
+            "Item_Value2"
+          ]
+        },
+        {
+          "id": "Value3",
+          "label": "提高追溯完整",
+          "description": "目标；以可追溯率验证",
+          "icon": "quality",
+          "evidence": [
+            "Item_Value3"
+          ]
+        },
+        {
+          "id": "Value4",
+          "label": "统一经营口径",
+          "description": "目标；以口径差异验证",
+          "icon": "specification",
+          "evidence": [
+            "Item_Value4"
+          ]
+        },
+        {
+          "id": "Value5",
+          "label": "提前识别异常",
+          "description": "目标；以发现提前量验证",
+          "icon": "warning",
+          "evidence": [
+            "Item_Value5"
+          ]
+        },
+        {
+          "id": "Value6",
+          "label": "提升自助处理",
+          "description": "目标；以自助完成率验证",
+          "icon": "person",
+          "evidence": [
+            "Item_Value6"
+          ]
+        }
+      ],
+      "evidence": [
+        "Panel_Value"
+      ]
+    },
+    {
+      "id": "Governance",
+      "role": "governance",
+      "title": "横向治理与运行保障",
+      "items": [
+        {
+          "id": "Governance1",
+          "label": "责任归属",
+          "description": "明确区域与接口负责人",
+          "icon": "person",
+          "evidence": [
+            "Item_Governance1"
+          ]
+        },
+        {
+          "id": "Governance2",
+          "label": "数据责任",
+          "description": "登记数据维护与使用责任",
+          "icon": "document",
+          "evidence": [
+            "Item_Governance2"
+          ]
+        },
+        {
+          "id": "Governance3",
+          "label": "权限与隐私",
+          "description": "按用途控制数据访问",
+          "icon": "shield",
+          "evidence": [
+            "Item_Governance3"
+          ]
+        },
+        {
+          "id": "Governance4",
+          "label": "变更控制",
+          "description": "审查契约与规则变化",
+          "icon": "clipboard",
+          "evidence": [
+            "Item_Governance4"
+          ]
+        },
+        {
+          "id": "Governance5",
+          "label": "质量检查",
+          "description": "保留内容与运行检查证据",
+          "icon": "quality",
+          "evidence": [
+            "Item_Governance5"
+          ]
+        },
+        {
+          "id": "Governance6",
+          "label": "可靠性预案",
+          "description": "演练故障恢复与回退",
+          "icon": "shield",
+          "evidence": [
+            "Item_Governance6"
+          ]
+        },
+        {
+          "id": "Governance7",
+          "label": "交付检查",
+          "description": "核对验收与发布条件",
+          "icon": "checklist-shield",
+          "evidence": [
+            "Item_Governance7"
+          ]
+        },
+        {
+          "id": "Governance8",
+          "label": "成本观察",
+          "description": "跟踪资源用量与预算",
+          "icon": "target",
+          "evidence": [
+            "Item_Governance8"
+          ]
+        }
+      ],
+      "evidence": [
+        "Panel_Governance"
+      ]
+    }
+  ],
+  "relations": [
+    {
+      "id": "Relation1",
+      "to": "Technology",
+      "kind": "interface",
+      "label": "供给登记接口",
+      "evidence": [
+        "Fact_Relation1"
+      ],
+      "from": "Supply"
+    },
+    {
+      "id": "Relation2",
+      "to": "Hub",
+      "kind": "interface",
+      "label": "共享能力接口",
+      "evidence": [
+        "Fact_Relation2"
+      ],
+      "from": "Technology"
+    },
+    {
+      "id": "Relation3",
+      "to": "Scenarios",
+      "kind": "interface",
+      "label": "场景服务接口",
+      "evidence": [
+        "Fact_Relation3"
+      ],
+      "from": "Hub"
+    },
+    {
+      "id": "Relation4",
+      "to": "Value",
+      "kind": "interface",
+      "label": "改进观察指标",
+      "evidence": [
+        "Fact_Relation4"
+      ],
+      "from": "Scenarios"
+    },
+    {
+      "id": "Relation5",
+      "to": "Supply",
+      "kind": "feedback",
+      "label": "复盘结果反馈目录",
+      "evidence": [
+        "Fact_Relation5"
+      ],
+      "from": "Value"
+    },
+    {
+      "id": "Relation6",
+      "to": "Technology",
+      "kind": "constraint",
+      "label": "能力规划约束",
+      "evidence": [
+        "Fact_Relation6"
+      ],
+      "from": "Elements"
+    },
+    {
+      "id": "Relation7",
+      "to": "Hub",
+      "kind": "constraint",
+      "label": "治理规则约束",
+      "evidence": [
+        "Fact_Relation7"
+      ],
+      "from": "Governance"
+    }
+  ],
+  "composition": {
+    "density": "high",
+    "width": 2200
+  }
+}

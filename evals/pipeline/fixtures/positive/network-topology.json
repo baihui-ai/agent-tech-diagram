@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "type": "network-topology",
+  "title": "network-topology：独立显式测试输入",
+  "question": "准确表达测试原文中的对象、关系与约束",
+  "scope": "订单测试范围",
+  "sources": {
+    "s": {
+      "text": "逻辑网络：DMZ内Web主机web.example.test通过HTTPS端口443主链路单向连接内网应用服务app.internal.test，安全域分别为DMZ与内网。",
+      "location": "independent-synthetic-fixture:network-topology"
+    }
+  },
+  "nodes": [
+    {
+      "id": "web",
+      "label": "Web主机",
+      "kind": "host",
+      "evidence": [
+        "s"
+      ],
+      "address": "web.example.test",
+      "group": "dmz"
+    },
+    {
+      "id": "app",
+      "label": "应用服务",
+      "kind": "service",
+      "evidence": [
+        "s"
+      ],
+      "address": "app.internal.test",
+      "group": "internal"
+    }
+  ],
+  "edges": [
+    {
+      "id": "nt1",
+      "from": "web",
+      "to": "app",
+      "kind": "primary",
+      "label": "应用请求",
+      "evidence": [
+        "s"
+      ],
+      "protocol": "HTTPS",
+      "ports": "443",
+      "direction": "forward"
+    }
+  ],
+  "groups": [
+    {
+      "id": "dmz",
+      "label": "DMZ",
+      "evidence": [
+        "s"
+      ]
+    },
+    {
+      "id": "internal",
+      "label": "内网",
+      "evidence": [
+        "s"
+      ]
+    }
+  ],
+  "composition": {
+    "density": "medium",
+    "focus": [
+      "web"
+    ],
+    "direction": "RIGHT",
+    "readingWidth": 1200
+  },
+  "topology": "logical"
+}

@@ -1,0 +1,71 @@
+{
+  "version": 1,
+  "type": "dfd",
+  "title": "dfd：独立显式测试输入",
+  "question": "准确表达测试原文中的对象、关系与约束",
+  "scope": "订单测试范围",
+  "sources": {
+    "s": {
+      "text": "客户是外部实体，订单库是存储；加工1.0核验订单接收客户订单数据，向订单库写核验订单数据，并从订单库接收存量订单记录。",
+      "location": "independent-synthetic-fixture:dfd"
+    }
+  },
+  "nodes": [
+    {
+      "id": "customer",
+      "label": "客户",
+      "kind": "external",
+      "evidence": [
+        "s"
+      ]
+    },
+    {
+      "id": "check",
+      "label": "核验订单",
+      "kind": "process",
+      "evidence": [
+        "s"
+      ],
+      "number": "1.0"
+    },
+    {
+      "id": "store",
+      "label": "订单库",
+      "kind": "store",
+      "evidence": [
+        "s"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "df1",
+      "from": "customer",
+      "to": "check",
+      "kind": "data",
+      "label": "订单数据",
+      "evidence": [
+        "s"
+      ]
+    },
+    {
+      "id": "df3",
+      "from": "store",
+      "to": "check",
+      "kind": "data",
+      "label": "存量订单记录",
+      "evidence": [
+        "s"
+      ]
+    }
+  ],
+  "groups": [],
+  "composition": {
+    "density": "medium",
+    "focus": [
+      "customer"
+    ],
+    "direction": "RIGHT",
+    "readingWidth": 1200
+  }
+}

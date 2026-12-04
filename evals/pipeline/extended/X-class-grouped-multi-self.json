@@ -1,0 +1,94 @@
+{
+  "version": 1,
+  "type": "class",
+  "title": "X-class-grouped-multi-self",
+  "question": "保留明确分组以及多关系或合适自环的独立语义",
+  "scope": "独立合成事实，禁止由图型猜业务",
+  "sources": {
+    "facts": {
+      "text": "组织模型内Team与Employee有两种不同成员关系：当前成员、历史成员，均可多对多；不可合并。Employee可有零至一个直属主管，并可管理零至多员工，用Employee到Employee自关联表达。",
+      "location": "independent-synthetic-fixture:X-class-grouped-multi-self"
+    }
+  },
+  "nodes": [
+    {
+      "id": "team",
+      "label": "Team",
+      "kind": "class",
+      "evidence": [
+        "facts"
+      ],
+      "group": "org",
+      "attributes": [],
+      "methods": []
+    },
+    {
+      "id": "employee",
+      "label": "Employee",
+      "kind": "class",
+      "evidence": [
+        "facts"
+      ],
+      "group": "org",
+      "attributes": [
+        "name: string"
+      ],
+      "methods": []
+    }
+  ],
+  "edges": [
+    {
+      "id": "current",
+      "from": "team",
+      "to": "employee",
+      "kind": "association",
+      "label": "当前成员",
+      "evidence": [
+        "facts"
+      ],
+      "fromCard": "0..*",
+      "toCard": "0..*"
+    },
+    {
+      "id": "past",
+      "from": "team",
+      "to": "employee",
+      "kind": "association",
+      "label": "历史成员",
+      "evidence": [
+        "facts"
+      ],
+      "fromCard": "0..*",
+      "toCard": "0..*"
+    },
+    {
+      "id": "manager",
+      "from": "employee",
+      "to": "employee",
+      "kind": "association",
+      "label": "直属主管",
+      "evidence": [
+        "facts"
+      ],
+      "fromCard": "0..*",
+      "toCard": "0..1"
+    }
+  ],
+  "groups": [
+    {
+      "id": "org",
+      "label": "组织模型",
+      "evidence": [
+        "facts"
+      ]
+    }
+  ],
+  "composition": {
+    "density": "medium",
+    "focus": [
+      "team"
+    ],
+    "direction": "DOWN",
+    "readingWidth": 3000
+  }
+}

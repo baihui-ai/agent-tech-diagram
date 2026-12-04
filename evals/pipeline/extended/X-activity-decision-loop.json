@@ -1,0 +1,148 @@
+{
+  "version": 1,
+  "type": "activity",
+  "title": "X-activity-decision-loop",
+  "question": "核对分组、条件和回流或扩展方向是否完整",
+  "scope": "独立明确合成业务事实",
+  "sources": {
+    "facts": {
+      "text": "申请人泳道开始受理并提交申请材料，审核员泳道核验材料及签名。条件“是：材料完整且签名已核验，允许完成本次受理”才完成；条件“否：材料缺项或签名尚未通过核验，退回申请人补齐后重新提交审核”回申请人泳道补齐并重新签名，然后回到提交申请材料再次交审核。只存在这两个互斥判断分支，不是并行。",
+      "location": "independent-synthetic-fixture:X-activity-decision-loop"
+    }
+  },
+  "nodes": [
+    {
+      "id": "start",
+      "label": "开始受理",
+      "kind": "start",
+      "evidence": [
+        "facts"
+      ],
+      "group": "applicant"
+    },
+    {
+      "id": "submit",
+      "label": "提交申请材料",
+      "kind": "process",
+      "evidence": [
+        "facts"
+      ],
+      "group": "applicant"
+    },
+    {
+      "id": "check",
+      "label": "材料及签名是否全部通过核验",
+      "kind": "decision",
+      "evidence": [
+        "facts"
+      ],
+      "group": "reviewer"
+    },
+    {
+      "id": "revise",
+      "label": "补齐材料并重新签名",
+      "kind": "process",
+      "evidence": [
+        "facts"
+      ],
+      "group": "applicant"
+    },
+    {
+      "id": "end",
+      "label": "受理完成",
+      "kind": "end",
+      "evidence": [
+        "facts"
+      ],
+      "group": "reviewer"
+    }
+  ],
+  "edges": [
+    {
+      "id": "a1",
+      "from": "start",
+      "to": "submit",
+      "kind": "flow",
+      "label": "申请人开始办理",
+      "evidence": [
+        "facts"
+      ]
+    },
+    {
+      "id": "a2",
+      "from": "submit",
+      "to": "check",
+      "kind": "flow",
+      "label": "将申请材料交给审核员",
+      "evidence": [
+        "facts"
+      ]
+    },
+    {
+      "id": "a3",
+      "from": "check",
+      "to": "end",
+      "kind": "flow",
+      "label": "是：材料完整且签名已核验，允许完成本次受理",
+      "evidence": [
+        "facts"
+      ]
+    },
+    {
+      "id": "a4",
+      "from": "check",
+      "to": "revise",
+      "kind": "flow",
+      "label": "否：材料缺项或签名尚未通过核验，退回申请人补齐后重新提交审核",
+      "evidence": [
+        "facts"
+      ]
+    },
+    {
+      "id": "a5",
+      "from": "revise",
+      "to": "submit",
+      "kind": "flow",
+      "label": "补正完成后重新提交，不绕过核验",
+      "evidence": [
+        "facts"
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "id": "applicant",
+      "label": "申请人",
+      "evidence": [
+        "facts"
+      ]
+    },
+    {
+      "id": "reviewer",
+      "label": "审核员",
+      "evidence": [
+        "facts"
+      ]
+    }
+  ],
+  "composition": {
+    "density": "medium",
+    "focus": [
+      "submit"
+    ],
+    "direction": "DOWN",
+    "readingWidth": 2400
+  },
+  "lockText": [
+    "开始受理",
+    "提交申请材料",
+    "材料及签名是否全部通过核验",
+    "补齐材料并重新签名",
+    "受理完成",
+    "申请人开始办理",
+    "将申请材料交给审核员",
+    "是：材料完整且签名已核验，允许完成本次受理",
+    "否：材料缺项或签名尚未通过核验，退回申请人补齐后重新提交审核",
+    "补正完成后重新提交，不绕过核验"
+  ]
+}

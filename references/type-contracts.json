@@ -1,0 +1,236 @@
+{
+  "version": 1,
+  "types": {
+    "domain-model": {
+      "purpose": "单限界上下文中的聚合/实体/值对象与真实关系",
+      "required": [
+        "单一限界上下文",
+        "全部聚合及各自唯一聚合根",
+        "成员的Entity/ValueObject类型与归属",
+        "关系两端多重性",
+        "跨聚合ID引用方式"
+      ],
+      "invariants": [
+        "领域模型不混入完整属性/方法或数据库表结构",
+        "聚合边界虚线可见；类型文字独立于颜色",
+        "双语名来自输入，不编造英文类名；长英文不从单词中间截断"
+      ],
+      "reference": "ddd-diagrams.md"
+    },
+    "event-storming": {
+      "purpose": "按真实领域/模块盘点命令与已发生事件",
+      "required": [
+        "范围/分组",
+        "命令与事件及其真实来源",
+        "查询命令是否仅查询"
+      ],
+      "invariants": [
+        "组内组间都不画因果连线或时间轴",
+        "命令动宾、事件已发生；不把查询响应冒充业务事件",
+        "命令左事件右配对；查询可单贴；类型文字与图例保留"
+      ],
+      "reference": "ddd-diagrams.md"
+    },
+    "context-map": {
+      "purpose": "限界上下文之间的集成与影响",
+      "required": [
+        "上下文名称/职责/核心支撑通用分类",
+        "每条集成的上下游影响方向",
+        "关系模式"
+      ],
+      "invariants": [
+        "交付图箭头明确上游影响下游；对称模式双向",
+        "核心/支撑/通用横带，ID和完整模式文字不丢",
+        "ACL在下游标识，不将上下文机械等同微服务"
+      ],
+      "reference": "ddd-diagrams.md"
+    },
+    "c4": {
+      "purpose": "明确一个C4层级的系统结构与交互",
+      "required": [
+        "类型与范围标题/图例",
+        "层级：context/container/component/deployment",
+        "元素类型/名称/职责",
+        "container/component技术",
+        "关系意图；跨进程协议",
+        "系统/容器/部署边界与外部元素"
+      ],
+      "invariants": [
+        "Context不混入内部容器，Component只放大一个容器",
+        "Container是应用/数据存储，不专指Docker",
+        "关系方向与意图一致；未知技术/协议回问，不按惯例补造",
+        "Deployment补环境/节点层级/实例数量"
+      ],
+      "reference": "c4-architecture.md"
+    },
+    "sequence": {
+      "purpose": "一个真实场景的消息次序",
+      "required": [
+        "参与者与职责",
+        "明确消息顺序/方向/内容",
+        "同步/异步/返回语义",
+        "真实条件/分支/循环"
+      ],
+      "invariants": [
+        "生命线/消息按顺序布局，不为紧凑重排消息",
+        "自调用/返回/异步符号有图例；不增加未提供的成功条件"
+      ],
+      "reference": "uml-diagrams.md"
+    },
+    "class": {
+      "purpose": "类/接口结构与明确关系",
+      "required": [
+        "类/接口名",
+        "要求展示的属性方法与可见性",
+        "关系类型与方向/必要多重性"
+      ],
+      "invariants": [
+        "继承空心三角指向父类；实现/组合/聚合/依赖/关联分别表达",
+        "不把普通关联画成组合；锁定成员不删改"
+      ],
+      "reference": "uml-diagrams.md"
+    },
+    "activity": {
+      "purpose": "跨角色活动与控制流",
+      "required": [
+        "开始/结束",
+        "活动与泳道归属",
+        "判断条件",
+        "并行/汇聚语义"
+      ],
+      "invariants": [
+        "分支条件标注；并行分叉/汇聚不混为排他判断",
+        "回流走外侧，不为排版交换业务顺序"
+      ],
+      "reference": "uml-diagrams.md"
+    },
+    "state": {
+      "purpose": "对象生命周期与合法转换",
+      "required": [
+        "对象范围",
+        "状态集合及初态/终态",
+        "转换触发/条件/动作"
+      ],
+      "invariants": [
+        "守卫与动作来自事实，未知转换不补造",
+        "初终态与普通状态形状区分；自环语义保留"
+      ],
+      "reference": "uml-diagrams.md"
+    },
+    "usecase": {
+      "purpose": "参与者与系统能力",
+      "required": [
+        "系统边界",
+        "参与者",
+        "用例及真实交互",
+        "明确include/extend关系（若有）"
+      ],
+      "invariants": [
+        "参与者在系统边界外；用例不表达时序",
+        "include指向被包含用例，extend指向被扩展用例"
+      ],
+      "reference": "uml-diagrams.md"
+    },
+    "gantt": {
+      "purpose": "精确任务排期、依赖与里程碑",
+      "required": [
+        "任务名/开始结束日期或工期",
+        "明确依赖或明确无依赖",
+        "里程碑日期或明确无里程碑"
+      ],
+      "invariants": [
+        "时间比例一致，零工期里程碑菱形",
+        "关键路径只能机械计算，不凭重点猜测",
+        "日期/依赖有冲突先定位，不静默改期"
+      ],
+      "reference": "pm-and-other-diagrams.md"
+    },
+    "roadmap": {
+      "purpose": "方向、时段与里程碑",
+      "required": [
+        "季度/月/Now Next Later等时间刻度",
+        "主题与所属时段",
+        "泳道归属",
+        "关键里程碑"
+      ],
+      "invariants": [
+        "粗粒度规划不伪造精确日期或任务依赖",
+        "时间位置和状态用文字/符号说明，不只依赖颜色"
+      ],
+      "reference": "pm-and-other-diagrams.md"
+    },
+    "er": {
+      "purpose": "数据实体/字段与基数",
+      "required": [
+        "实体名称/PK",
+        "FK与引用",
+        "关系名及两端基数/可选性",
+        "多对多已拆关联实体"
+      ],
+      "invariants": [
+        "使用乌鸦脚端点，不表达流程方向",
+        "字段/PK/FK来自schema或明确需求；不把领域聚合直接当数据库表"
+      ],
+      "reference": "pm-and-other-diagrams.md"
+    },
+    "flowchart": {
+      "purpose": "下一步做什么、条件与回流",
+      "required": [
+        "唯一开始",
+        "处理步骤与结束",
+        "每条判断出支的条件",
+        "全部真实连接"
+      ],
+      "invariants": [
+        "每条路径可达结束；无悬空边/无意孤立节点",
+        "条件不丢，回流避开主轴；发现交叉/穿节点不报告合规"
+      ],
+      "reference": "pm-and-other-diagrams.md"
+    },
+    "dfd": {
+      "purpose": "数据来源、加工与存储去向",
+      "required": [
+        "加工编号与动宾名",
+        "数据流名称",
+        "外部实体/加工/数据存储类型",
+        "加工至少一进一出"
+      ],
+      "invariants": [
+        "数据不能在外部实体/存储之间绕过加工直接流动",
+        "无控制流先后/判断菱形；标签为数据名",
+        "分层编号与父子范围一致"
+      ],
+      "reference": "pm-and-other-diagrams.md"
+    },
+    "network-topology": {
+      "purpose": "网络分区与真实链路",
+      "required": [
+        "节点名与明确hostname/IP段（按需脱敏）",
+        "安全域/网络边界",
+        "链路协议/端口/方向"
+      ],
+      "invariants": [
+        "逻辑与物理拓扑分开，不能由图标推断网络配置",
+        "明确主链路/备用线型；未提供带宽不补造"
+      ],
+      "reference": "pm-and-other-diagrams.md"
+    },
+    "architecture-panorama": {
+      "purpose": "按业务层、能力中心和局部矩阵表达能力全景；可含BI等跨层支撑侧栏",
+      "required": [
+        "来源字典与范围说明",
+        "完整layers/groups/items及逐项evidence",
+        "可选centers/visualSubsets/sidebar的明确归属",
+        "第一版relations必须为空；不支持运行调用关系"
+      ],
+      "invariants": [
+        "能力分类邻接不是运行调用或业务先后；不强塞C4/流程/DDD/ER语义",
+        "保留原层/中心/组/项/说明与来源，46归纳版不冒称110原图完整转写",
+        "整齐采用局部grid、清楚边界与标题、组内列宽/行节奏与可核阅读顺序；不靠删字/改关系/全图最大框",
+        "1920源宽、主16/辅12、真实字形紧框居中；默认手绘正立cape；仅SVG/PNG",
+        "所有新增规范须按新源评测；A18历史通过不等于A19新全景已通过"
+      ],
+      "reference": "architecture-panorama.md"
+    }
+  }
+}

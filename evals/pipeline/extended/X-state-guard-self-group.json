@@ -1,0 +1,110 @@
+{
+  "version": 1,
+  "type": "state",
+  "title": "X-state-guard-self-group",
+  "question": "保留明确分组以及多关系或合适自环的独立语义",
+  "scope": "独立合成事实，禁止由图型猜业务",
+  "sources": {
+    "facts": {
+      "text": "订单生命周期包含初始、待支付、已支付、结束。创建订单进入待支付；收到付款成功且金额核验通过时进入已支付；收到支付超时且仍允许重试时保持待支付（真实自转换）；已支付收到关闭订单后结束。所有状态在订单生命周期边界内。",
+      "location": "independent-synthetic-fixture:X-state-guard-self-group"
+    }
+  },
+  "nodes": [
+    {
+      "id": "initial",
+      "label": "初始",
+      "kind": "initial",
+      "evidence": [
+        "facts"
+      ],
+      "group": "life"
+    },
+    {
+      "id": "waiting",
+      "label": "待支付",
+      "kind": "state",
+      "evidence": [
+        "facts"
+      ],
+      "group": "life"
+    },
+    {
+      "id": "paid",
+      "label": "已支付",
+      "kind": "state",
+      "evidence": [
+        "facts"
+      ],
+      "group": "life"
+    },
+    {
+      "id": "final",
+      "label": "结束",
+      "kind": "final",
+      "evidence": [
+        "facts"
+      ],
+      "group": "life"
+    }
+  ],
+  "edges": [
+    {
+      "id": "s1",
+      "from": "initial",
+      "to": "waiting",
+      "kind": "transition",
+      "label": "创建订单",
+      "evidence": [
+        "facts"
+      ]
+    },
+    {
+      "id": "s2",
+      "from": "waiting",
+      "to": "paid",
+      "kind": "transition",
+      "label": "付款成功 [金额核验通过]",
+      "evidence": [
+        "facts"
+      ]
+    },
+    {
+      "id": "s3",
+      "from": "waiting",
+      "to": "waiting",
+      "kind": "transition",
+      "label": "支付超时 [仍允许重试]",
+      "evidence": [
+        "facts"
+      ]
+    },
+    {
+      "id": "s4",
+      "from": "paid",
+      "to": "final",
+      "kind": "transition",
+      "label": "关闭订单",
+      "evidence": [
+        "facts"
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "id": "life",
+      "label": "订单生命周期",
+      "evidence": [
+        "facts"
+      ]
+    }
+  ],
+  "composition": {
+    "density": "medium",
+    "focus": [
+      "initial"
+    ],
+    "direction": "DOWN",
+    "readingWidth": 3000
+  }
+}

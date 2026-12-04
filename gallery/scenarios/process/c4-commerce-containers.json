@@ -1,0 +1,667 @@
+{
+  "version": 1,
+  "type": "c4",
+  "title": "电商履约平台：容器、边界与外部依赖",
+  "question": "请求经过哪些运行容器，谁持有订单/库存/支付数据，哪些服务位于系统外？",
+  "scope": "完整明确的合成业务样例；不代表用户真实系统",
+  "sources": {
+    "G_Platform": {
+      "text": "【合成事实】边界Platform名称为电商履约平台。根边界。",
+      "location": "synthetic-gallery:process/c4/G_Platform"
+    },
+    "G_Access": {
+      "text": "【合成事实】边界Access名称为访问层。直接父边界为Platform。",
+      "location": "synthetic-gallery:process/c4/G_Access"
+    },
+    "G_Business": {
+      "text": "【合成事实】边界Business名称为业务运行层。直接父边界为Platform。",
+      "location": "synthetic-gallery:process/c4/G_Business"
+    },
+    "G_Data": {
+      "text": "【合成事实】边界Data名称为数据与消息层。直接父边界为Platform。",
+      "location": "synthetic-gallery:process/c4/G_Data"
+    },
+    "N_Customer": {
+      "text": "【合成事实】客户的类型为person。description=平台外部使用者",
+      "location": "synthetic-gallery:process/c4/N_Customer"
+    },
+    "N_Operator": {
+      "text": "【合成事实】运营人员的类型为person。description=平台外部使用者",
+      "location": "synthetic-gallery:process/c4/N_Operator"
+    },
+    "N_Web": {
+      "text": "【合成事实】商城前端的类型为container。technology=React；group=Access；description=浏览商品、提交订单",
+      "location": "synthetic-gallery:process/c4/N_Web"
+    },
+    "N_Admin": {
+      "text": "【合成事实】运营前端的类型为container。technology=React；group=Access；description=人工复核与异常处理",
+      "location": "synthetic-gallery:process/c4/N_Admin"
+    },
+    "N_Gateway": {
+      "text": "【合成事实】API网关的类型为container。technology=Nginx；group=Access；description=鉴权入口与请求路由",
+      "location": "synthetic-gallery:process/c4/N_Gateway"
+    },
+    "N_Identity": {
+      "text": "【合成事实】身份服务的类型为container。technology=Java；group=Business；description=校验身份与权限",
+      "location": "synthetic-gallery:process/c4/N_Identity"
+    },
+    "N_Catalog": {
+      "text": "【合成事实】商品服务的类型为container。technology=Java；group=Business；description=返回可售商品与价格",
+      "location": "synthetic-gallery:process/c4/N_Catalog"
+    },
+    "N_Cart": {
+      "text": "【合成事实】购物车服务的类型为container。technology=Java；group=Business；description=维护待结算商品",
+      "location": "synthetic-gallery:process/c4/N_Cart"
+    },
+    "N_Order": {
+      "text": "【合成事实】订单服务的类型为container。technology=Java；group=Business；description=订单状态与履约编排",
+      "location": "synthetic-gallery:process/c4/N_Order"
+    },
+    "N_Inventory": {
+      "text": "【合成事实】库存服务的类型为container。technology=Java；group=Business；description=预占与确认库存",
+      "location": "synthetic-gallery:process/c4/N_Inventory"
+    },
+    "N_Payment": {
+      "text": "【合成事实】支付适配服务的类型为container。technology=Java；group=Business；description=调用外部收单并记录支付结果",
+      "location": "synthetic-gallery:process/c4/N_Payment"
+    },
+    "N_Fulfillment": {
+      "text": "【合成事实】履约服务的类型为container。technology=Java；group=Business；description=创建发货委托",
+      "location": "synthetic-gallery:process/c4/N_Fulfillment"
+    },
+    "N_Notify": {
+      "text": "【合成事实】通知服务的类型为container。technology=Java；group=Business；description=消费事件并发送通知",
+      "location": "synthetic-gallery:process/c4/N_Notify"
+    },
+    "N_OrderDB": {
+      "text": "【合成事实】订单数据库的类型为container。technology=PostgreSQL；group=Data；description=订单与支付结果持久化",
+      "location": "synthetic-gallery:process/c4/N_OrderDB"
+    },
+    "N_StockDB": {
+      "text": "【合成事实】库存数据库的类型为container。technology=MySQL；group=Data；description=库存与预占记录持久化",
+      "location": "synthetic-gallery:process/c4/N_StockDB"
+    },
+    "N_ProductDB": {
+      "text": "【合成事实】商品数据库的类型为container。technology=PostgreSQL；group=Data；description=商品与定价持久化",
+      "location": "synthetic-gallery:process/c4/N_ProductDB"
+    },
+    "N_Cache": {
+      "text": "【合成事实】购物车缓存的类型为container。technology=Redis；group=Data；description=购物车与短期会话存储",
+      "location": "synthetic-gallery:process/c4/N_Cache"
+    },
+    "N_Bus": {
+      "text": "【合成事实】业务消息总线的类型为container。technology=Kafka；group=Data；description=传递已确认业务事件",
+      "location": "synthetic-gallery:process/c4/N_Bus"
+    },
+    "N_Acquirer": {
+      "text": "【合成事实】外部收单系统的类型为software-system。external=True；description=授权与扣款处理",
+      "location": "synthetic-gallery:process/c4/N_Acquirer"
+    },
+    "N_Carrier": {
+      "text": "【合成事实】外部物流系统的类型为software-system。external=True；description=接收发货单与返回追踪号",
+      "location": "synthetic-gallery:process/c4/N_Carrier"
+    },
+    "R_E1": {
+      "text": "【合成事实】Customer → Web：浏览与下单；关系类型uses；protocol=HTTPS",
+      "location": "synthetic-gallery:process/c4/R_E1"
+    },
+    "R_E2": {
+      "text": "【合成事实】Operator → Admin：人工操作；关系类型uses；protocol=HTTPS",
+      "location": "synthetic-gallery:process/c4/R_E2"
+    },
+    "R_E3": {
+      "text": "【合成事实】Web → Gateway：提交商城请求；关系类型uses；protocol=HTTPS",
+      "location": "synthetic-gallery:process/c4/R_E3"
+    },
+    "R_E4": {
+      "text": "【合成事实】Admin → Gateway：提交运营请求；关系类型uses；protocol=HTTPS",
+      "location": "synthetic-gallery:process/c4/R_E4"
+    },
+    "R_E5": {
+      "text": "【合成事实】Gateway → Identity：校验访问令牌；关系类型uses；protocol=HTTPS",
+      "location": "synthetic-gallery:process/c4/R_E5"
+    },
+    "R_E6": {
+      "text": "【合成事实】Gateway → Catalog：查询可售商品；关系类型uses；protocol=HTTPS",
+      "location": "synthetic-gallery:process/c4/R_E6"
+    },
+    "R_E7": {
+      "text": "【合成事实】Gateway → Cart：维护购物车；关系类型uses；protocol=HTTPS",
+      "location": "synthetic-gallery:process/c4/R_E7"
+    },
+    "R_E8": {
+      "text": "【合成事实】Gateway → Order：提交与查询订单；关系类型uses；protocol=HTTPS",
+      "location": "synthetic-gallery:process/c4/R_E8"
+    },
+    "R_E9": {
+      "text": "【合成事实】Order → Inventory：预占库存；关系类型uses；protocol=HTTPS",
+      "location": "synthetic-gallery:process/c4/R_E9"
+    },
+    "R_E10": {
+      "text": "【合成事实】Order → Payment：申请扣款；关系类型uses；protocol=HTTPS",
+      "location": "synthetic-gallery:process/c4/R_E10"
+    },
+    "R_E11": {
+      "text": "【合成事实】Order → Fulfillment：申请履约；关系类型uses；protocol=HTTPS",
+      "location": "synthetic-gallery:process/c4/R_E11"
+    },
+    "R_E12": {
+      "text": "【合成事实】Catalog → ProductDB：读写商品；关系类型uses；protocol=SQL",
+      "location": "synthetic-gallery:process/c4/R_E12"
+    },
+    "R_E13": {
+      "text": "【合成事实】Cart → Cache：读写购物车；关系类型uses；protocol=RESP",
+      "location": "synthetic-gallery:process/c4/R_E13"
+    },
+    "R_E14": {
+      "text": "【合成事实】Order → OrderDB：保存订单；关系类型uses；protocol=SQL",
+      "location": "synthetic-gallery:process/c4/R_E14"
+    },
+    "R_E15": {
+      "text": "【合成事实】Inventory → StockDB：保存库存；关系类型uses；protocol=SQL",
+      "location": "synthetic-gallery:process/c4/R_E15"
+    },
+    "R_E16": {
+      "text": "【合成事实】Payment → Acquirer：授权与扣款；关系类型uses；protocol=HTTPS",
+      "location": "synthetic-gallery:process/c4/R_E16"
+    },
+    "R_E17": {
+      "text": "【合成事实】Fulfillment → Carrier：创建发货委托；关系类型uses；protocol=HTTPS",
+      "location": "synthetic-gallery:process/c4/R_E17"
+    },
+    "R_E18": {
+      "text": "【合成事实】Order → Bus：发布订单确认；关系类型uses；protocol=Kafka",
+      "location": "synthetic-gallery:process/c4/R_E18"
+    },
+    "R_E19": {
+      "text": "【合成事实】Bus → Notify：投递业务事件；关系类型uses；protocol=Kafka",
+      "location": "synthetic-gallery:process/c4/R_E19"
+    },
+    "R_E20": {
+      "text": "【合成事实】Notify → Customer：发送订单结果；关系类型uses；protocol=HTTPS",
+      "location": "synthetic-gallery:process/c4/R_E20"
+    }
+  },
+  "nodes": [
+    {
+      "id": "Customer",
+      "label": "客户",
+      "kind": "person",
+      "evidence": [
+        "N_Customer"
+      ],
+      "description": "平台外部使用者"
+    },
+    {
+      "id": "Operator",
+      "label": "运营人员",
+      "kind": "person",
+      "evidence": [
+        "N_Operator"
+      ],
+      "description": "平台外部使用者"
+    },
+    {
+      "id": "Web",
+      "label": "商城前端",
+      "kind": "container",
+      "evidence": [
+        "N_Web"
+      ],
+      "technology": "React",
+      "group": "Access",
+      "description": "浏览商品、提交订单"
+    },
+    {
+      "id": "Admin",
+      "label": "运营前端",
+      "kind": "container",
+      "evidence": [
+        "N_Admin"
+      ],
+      "technology": "React",
+      "group": "Access",
+      "description": "人工复核与异常处理"
+    },
+    {
+      "id": "Gateway",
+      "label": "API网关",
+      "kind": "container",
+      "evidence": [
+        "N_Gateway"
+      ],
+      "technology": "Nginx",
+      "group": "Access",
+      "description": "鉴权入口与请求路由"
+    },
+    {
+      "id": "Identity",
+      "label": "身份服务",
+      "kind": "container",
+      "evidence": [
+        "N_Identity"
+      ],
+      "technology": "Java",
+      "group": "Business",
+      "description": "校验身份与权限"
+    },
+    {
+      "id": "Catalog",
+      "label": "商品服务",
+      "kind": "container",
+      "evidence": [
+        "N_Catalog"
+      ],
+      "technology": "Java",
+      "group": "Business",
+      "description": "返回可售商品与价格"
+    },
+    {
+      "id": "Cart",
+      "label": "购物车服务",
+      "kind": "container",
+      "evidence": [
+        "N_Cart"
+      ],
+      "technology": "Java",
+      "group": "Business",
+      "description": "维护待结算商品"
+    },
+    {
+      "id": "Order",
+      "label": "订单服务",
+      "kind": "container",
+      "evidence": [
+        "N_Order"
+      ],
+      "technology": "Java",
+      "group": "Business",
+      "description": "订单状态与履约编排"
+    },
+    {
+      "id": "Inventory",
+      "label": "库存服务",
+      "kind": "container",
+      "evidence": [
+        "N_Inventory"
+      ],
+      "technology": "Java",
+      "group": "Business",
+      "description": "预占与确认库存"
+    },
+    {
+      "id": "Payment",
+      "label": "支付适配服务",
+      "kind": "container",
+      "evidence": [
+        "N_Payment"
+      ],
+      "technology": "Java",
+      "group": "Business",
+      "description": "调用外部收单并记录支付结果"
+    },
+    {
+      "id": "Fulfillment",
+      "label": "履约服务",
+      "kind": "container",
+      "evidence": [
+        "N_Fulfillment"
+      ],
+      "technology": "Java",
+      "group": "Business",
+      "description": "创建发货委托"
+    },
+    {
+      "id": "Notify",
+      "label": "通知服务",
+      "kind": "container",
+      "evidence": [
+        "N_Notify"
+      ],
+      "technology": "Java",
+      "group": "Business",
+      "description": "消费事件并发送通知"
+    },
+    {
+      "id": "OrderDB",
+      "label": "订单数据库",
+      "kind": "container",
+      "evidence": [
+        "N_OrderDB"
+      ],
+      "technology": "PostgreSQL",
+      "group": "Data",
+      "description": "订单与支付结果持久化"
+    },
+    {
+      "id": "StockDB",
+      "label": "库存数据库",
+      "kind": "container",
+      "evidence": [
+        "N_StockDB"
+      ],
+      "technology": "MySQL",
+      "group": "Data",
+      "description": "库存与预占记录持久化"
+    },
+    {
+      "id": "ProductDB",
+      "label": "商品数据库",
+      "kind": "container",
+      "evidence": [
+        "N_ProductDB"
+      ],
+      "technology": "PostgreSQL",
+      "group": "Data",
+      "description": "商品与定价持久化"
+    },
+    {
+      "id": "Cache",
+      "label": "购物车缓存",
+      "kind": "container",
+      "evidence": [
+        "N_Cache"
+      ],
+      "technology": "Redis",
+      "group": "Data",
+      "description": "购物车与短期会话存储"
+    },
+    {
+      "id": "Bus",
+      "label": "业务消息总线",
+      "kind": "container",
+      "evidence": [
+        "N_Bus"
+      ],
+      "technology": "Kafka",
+      "group": "Data",
+      "description": "传递已确认业务事件"
+    },
+    {
+      "id": "Acquirer",
+      "label": "外部收单系统",
+      "kind": "software-system",
+      "evidence": [
+        "N_Acquirer"
+      ],
+      "external": true,
+      "description": "授权与扣款处理"
+    },
+    {
+      "id": "Carrier",
+      "label": "外部物流系统",
+      "kind": "software-system",
+      "evidence": [
+        "N_Carrier"
+      ],
+      "external": true,
+      "description": "接收发货单与返回追踪号"
+    }
+  ],
+  "edges": [
+    {
+      "id": "E1",
+      "to": "Web",
+      "label": "浏览与下单",
+      "kind": "uses",
+      "evidence": [
+        "R_E1"
+      ],
+      "protocol": "HTTPS",
+      "from": "Customer"
+    },
+    {
+      "id": "E2",
+      "to": "Admin",
+      "label": "人工操作",
+      "kind": "uses",
+      "evidence": [
+        "R_E2"
+      ],
+      "protocol": "HTTPS",
+      "from": "Operator"
+    },
+    {
+      "id": "E3",
+      "to": "Gateway",
+      "label": "提交商城请求",
+      "kind": "uses",
+      "evidence": [
+        "R_E3"
+      ],
+      "protocol": "HTTPS",
+      "from": "Web"
+    },
+    {
+      "id": "E4",
+      "to": "Gateway",
+      "label": "提交运营请求",
+      "kind": "uses",
+      "evidence": [
+        "R_E4"
+      ],
+      "protocol": "HTTPS",
+      "from": "Admin"
+    },
+    {
+      "id": "E5",
+      "to": "Identity",
+      "label": "校验访问令牌",
+      "kind": "uses",
+      "evidence": [
+        "R_E5"
+      ],
+      "protocol": "HTTPS",
+      "from": "Gateway"
+    },
+    {
+      "id": "E6",
+      "to": "Catalog",
+      "label": "查询可售商品",
+      "kind": "uses",
+      "evidence": [
+        "R_E6"
+      ],
+      "protocol": "HTTPS",
+      "from": "Gateway"
+    },
+    {
+      "id": "E7",
+      "to": "Cart",
+      "label": "维护购物车",
+      "kind": "uses",
+      "evidence": [
+        "R_E7"
+      ],
+      "protocol": "HTTPS",
+      "from": "Gateway"
+    },
+    {
+      "id": "E8",
+      "to": "Order",
+      "label": "提交与查询订单",
+      "kind": "uses",
+      "evidence": [
+        "R_E8"
+      ],
+      "protocol": "HTTPS",
+      "from": "Gateway"
+    },
+    {
+      "id": "E9",
+      "to": "Inventory",
+      "label": "预占库存",
+      "kind": "uses",
+      "evidence": [
+        "R_E9"
+      ],
+      "protocol": "HTTPS",
+      "from": "Order"
+    },
+    {
+      "id": "E10",
+      "to": "Payment",
+      "label": "申请扣款",
+      "kind": "uses",
+      "evidence": [
+        "R_E10"
+      ],
+      "protocol": "HTTPS",
+      "from": "Order"
+    },
+    {
+      "id": "E11",
+      "to": "Fulfillment",
+      "label": "申请履约",
+      "kind": "uses",
+      "evidence": [
+        "R_E11"
+      ],
+      "protocol": "HTTPS",
+      "from": "Order"
+    },
+    {
+      "id": "E12",
+      "to": "ProductDB",
+      "label": "读写商品",
+      "kind": "uses",
+      "evidence": [
+        "R_E12"
+      ],
+      "protocol": "SQL",
+      "from": "Catalog"
+    },
+    {
+      "id": "E13",
+      "to": "Cache",
+      "label": "读写购物车",
+      "kind": "uses",
+      "evidence": [
+        "R_E13"
+      ],
+      "protocol": "RESP",
+      "from": "Cart"
+    },
+    {
+      "id": "E14",
+      "to": "OrderDB",
+      "label": "保存订单",
+      "kind": "uses",
+      "evidence": [
+        "R_E14"
+      ],
+      "protocol": "SQL",
+      "from": "Order"
+    },
+    {
+      "id": "E15",
+      "to": "StockDB",
+      "label": "保存库存",
+      "kind": "uses",
+      "evidence": [
+        "R_E15"
+      ],
+      "protocol": "SQL",
+      "from": "Inventory"
+    },
+    {
+      "id": "E16",
+      "to": "Acquirer",
+      "label": "授权与扣款",
+      "kind": "uses",
+      "evidence": [
+        "R_E16"
+      ],
+      "protocol": "HTTPS",
+      "from": "Payment"
+    },
+    {
+      "id": "E17",
+      "to": "Carrier",
+      "label": "创建发货委托",
+      "kind": "uses",
+      "evidence": [
+        "R_E17"
+      ],
+      "protocol": "HTTPS",
+      "from": "Fulfillment"
+    },
+    {
+      "id": "E18",
+      "to": "Bus",
+      "label": "发布订单确认",
+      "kind": "uses",
+      "evidence": [
+        "R_E18"
+      ],
+      "protocol": "Kafka",
+      "from": "Order"
+    },
+    {
+      "id": "E19",
+      "to": "Notify",
+      "label": "投递业务事件",
+      "kind": "uses",
+      "evidence": [
+        "R_E19"
+      ],
+      "protocol": "Kafka",
+      "from": "Bus"
+    },
+    {
+      "id": "E20",
+      "to": "Customer",
+      "label": "发送订单结果",
+      "kind": "uses",
+      "evidence": [
+        "R_E20"
+      ],
+      "protocol": "HTTPS",
+      "from": "Notify"
+    }
+  ],
+  "groups": [
+    {
+      "id": "Platform",
+      "label": "电商履约平台",
+      "evidence": [
+        "G_Platform"
+      ]
+    },
+    {
+      "id": "Access",
+      "label": "访问层",
+      "evidence": [
+        "G_Access"
+      ],
+      "parent": "Platform"
+    },
+    {
+      "id": "Business",
+      "label": "业务运行层",
+      "evidence": [
+        "G_Business"
+      ],
+      "parent": "Platform"
+    },
+    {
+      "id": "Data",
+      "label": "数据与消息层",
+      "evidence": [
+        "G_Data"
+      ],
+      "parent": "Platform"
+    }
+  ],
+  "composition": {
+    "density": "high",
+    "readingWidth": 6000,
+    "direction": "RIGHT",
+    "focus": [
+      "Gateway",
+      "Order"
+    ]
+  },
+  "level": "container",
+  "boundary": "Platform"
+}

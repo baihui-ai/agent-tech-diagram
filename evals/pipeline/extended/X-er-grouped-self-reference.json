@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "type": "er",
+  "title": "X-er-grouped-self-reference",
+  "question": "保留明确分组以及多关系或合适自环的独立语义",
+  "scope": "独立合成事实，禁止由图型猜业务",
+  "sources": {
+    "facts": {
+      "text": "组织数据边界内只有Employee表：id为主键，manager_id为可空外键，引用同表Employee.id。每员工可无主管或恰有一个主管；每主管可管理零至多员工。自引用是明确事实，不新增部门表。",
+      "location": "independent-synthetic-fixture:X-er-grouped-self-reference"
+    }
+  },
+  "nodes": [
+    {
+      "id": "employee",
+      "label": "Employee",
+      "kind": "table",
+      "evidence": [
+        "facts"
+      ],
+      "group": "orgdata",
+      "fields": [
+        {
+          "name": "id",
+          "type": "bigint",
+          "key": "PK"
+        },
+        {
+          "name": "manager_id",
+          "type": "bigint",
+          "key": "FK",
+          "references": {
+            "table": "employee",
+            "field": "id"
+          }
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "manager",
+      "from": "employee",
+      "to": "employee",
+      "kind": "relationship",
+      "label": "直属主管",
+      "evidence": [
+        "facts"
+      ],
+      "fromField": "manager_id",
+      "toField": "id",
+      "fromCard": "0..*",
+      "toCard": "0..1"
+    }
+  ],
+  "groups": [
+    {
+      "id": "orgdata",
+      "label": "组织数据",
+      "evidence": [
+        "facts"
+      ]
+    }
+  ],
+  "composition": {
+    "density": "medium",
+    "focus": [
+      "employee"
+    ],
+    "direction": "DOWN",
+    "readingWidth": 3000
+  }
+}

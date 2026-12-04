@@ -1,0 +1,105 @@
+{
+  "version": 1,
+  "type": "class",
+  "title": "class：独立显式测试输入",
+  "question": "准确表达测试原文中的对象、关系与约束",
+  "scope": "订单测试范围",
+  "sources": {
+    "s": {
+      "text": "Order类继承BaseOrder抽象类，实现Repository接口，与OrderState枚举关联。Order属性-id:Long，方法+validate():boolean；Repository方法+save():void，其余成员明确为空。",
+      "location": "independent-synthetic-fixture:class"
+    }
+  },
+  "nodes": [
+    {
+      "id": "order",
+      "label": "Order",
+      "kind": "class",
+      "evidence": [
+        "s"
+      ],
+      "attributes": [
+        "- id: Long"
+      ],
+      "methods": [
+        "+ validate(): boolean"
+      ]
+    },
+    {
+      "id": "base",
+      "label": "BaseOrder",
+      "kind": "abstract",
+      "evidence": [
+        "s"
+      ],
+      "attributes": [],
+      "methods": []
+    },
+    {
+      "id": "repo",
+      "label": "Repository",
+      "kind": "interface",
+      "evidence": [
+        "s"
+      ],
+      "attributes": [],
+      "methods": [
+        "+ save(): void"
+      ]
+    },
+    {
+      "id": "state",
+      "label": "OrderState",
+      "kind": "enumeration",
+      "evidence": [
+        "s"
+      ],
+      "attributes": [
+        "CREATED",
+        "PAID"
+      ],
+      "methods": []
+    }
+  ],
+  "edges": [
+    {
+      "id": "u1",
+      "from": "order",
+      "to": "base",
+      "kind": "inheritance",
+      "label": "继承",
+      "evidence": [
+        "s"
+      ]
+    },
+    {
+      "id": "u2",
+      "from": "order",
+      "to": "repo",
+      "kind": "realization",
+      "label": "实现",
+      "evidence": [
+        "s"
+      ]
+    },
+    {
+      "id": "u3",
+      "from": "order",
+      "to": "state",
+      "kind": "association",
+      "label": "状态",
+      "evidence": [
+        "s"
+      ]
+    }
+  ],
+  "groups": [],
+  "composition": {
+    "density": "medium",
+    "focus": [
+      "order"
+    ],
+    "direction": "RIGHT",
+    "readingWidth": 1200
+  }
+}

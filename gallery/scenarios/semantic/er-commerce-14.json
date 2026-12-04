@@ -1,0 +1,965 @@
+{
+  "version": 1,
+  "type": "er",
+  "title": "商城数据教学模型｜14表·84字段（大图）",
+  "question": "客户、商品、库存、订单、支付、发运与退货的主外键如何连接？",
+  "scope": "合成关系数据教学模型；非真实生产数据库；未描述索引/工作负载/列可空性",
+  "sources": {
+    "key_rules": {
+      "text": "每表恰6字段；id均为主键。所有声明FK均引用目标表id：每条引用行恰关联1条目标行，每条目标行可被0..*条引用行关联。关系箭头从FK表到被引用PK表。仅呈现表中列出的字段及关系，不推断额外约束或多对多捷径。",
+      "location": "synthetic-gallery-facts:key_rules"
+    },
+    "table_customers": {
+      "text": "customers（客户）属于customer_data分组，字段为：id:bigint PK；display_name:varchar(80)；email:varchar(200)；phone:varchar(40)；status:varchar(24)；created_at:timestamp。",
+      "location": "synthetic-gallery-facts:table_customers"
+    },
+    "table_customer_addresses": {
+      "text": "customer_addresses（客户地址）属于customer_data分组，字段为：id:bigint PK；customer_id:bigint FK→customers.id；recipient:varchar(80)；city:varchar(80)；address_line:varchar(240)；postal_code:varchar(24)。",
+      "location": "synthetic-gallery-facts:table_customer_addresses"
+    },
+    "table_products": {
+      "text": "products（商品）属于catalog_data分组，字段为：id:bigint PK；sku:varchar(48)；name:varchar(160)；status:varchar(24)；created_at:timestamp；updated_at:timestamp。",
+      "location": "synthetic-gallery-facts:table_products"
+    },
+    "table_product_variants": {
+      "text": "product_variants（商品规格）属于catalog_data分组，字段为：id:bigint PK；product_id:bigint FK→products.id；variant_code:varchar(48)；name:varchar(120)；unit_price:decimal(12,2)；currency:char(3)。",
+      "location": "synthetic-gallery-facts:table_product_variants"
+    },
+    "table_warehouses": {
+      "text": "warehouses（仓库）属于stock_data分组，字段为：id:bigint PK；code:varchar(32)；name:varchar(120)；city:varchar(80)；address_line:varchar(240)；status:varchar(24)。",
+      "location": "synthetic-gallery-facts:table_warehouses"
+    },
+    "table_stock_lots": {
+      "text": "stock_lots（库存批次）属于stock_data分组，字段为：id:bigint PK；variant_id:bigint FK→product_variants.id；warehouse_id:bigint FK→warehouses.id；lot_code:varchar(64)；on_hand:integer；reserved:integer。",
+      "location": "synthetic-gallery-facts:table_stock_lots"
+    },
+    "table_orders": {
+      "text": "orders（订单）属于order_data分组，字段为：id:bigint PK；customer_id:bigint FK→customers.id；status:varchar(24)；total_amount:decimal(12,2)；currency:char(3)；created_at:timestamp。",
+      "location": "synthetic-gallery-facts:table_orders"
+    },
+    "table_order_lines": {
+      "text": "order_lines（订单行）属于order_data分组，字段为：id:bigint PK；order_id:bigint FK→orders.id；variant_id:bigint FK→product_variants.id；quantity:integer；unit_price:decimal(12,2)；line_amount:decimal(12,2)。",
+      "location": "synthetic-gallery-facts:table_order_lines"
+    },
+    "table_payments": {
+      "text": "payments（支付）属于payment_data分组，字段为：id:bigint PK；order_id:bigint FK→orders.id；amount:decimal(12,2)；currency:char(3)；status:varchar(24)；paid_at:timestamp。",
+      "location": "synthetic-gallery-facts:table_payments"
+    },
+    "table_payment_attempts": {
+      "text": "payment_attempts（支付尝试）属于payment_data分组，字段为：id:bigint PK；payment_id:bigint FK→payments.id；provider_ref:varchar(96)；status:varchar(24)；requested_at:timestamp；response_code:varchar(40)。",
+      "location": "synthetic-gallery-facts:table_payment_attempts"
+    },
+    "table_shipments": {
+      "text": "shipments（发运单）属于fulfillment_data分组，字段为：id:bigint PK；order_id:bigint FK→orders.id；status:varchar(24)；carrier:varchar(80)；tracking_number:varchar(96)；shipped_at:timestamp。",
+      "location": "synthetic-gallery-facts:table_shipments"
+    },
+    "table_shipment_parcels": {
+      "text": "shipment_parcels（包裹）属于fulfillment_data分组，字段为：id:bigint PK；shipment_id:bigint FK→shipments.id；parcel_no:varchar(48)；weight_kg:decimal(10,3)；length_cm:decimal(10,2)；width_cm:decimal(10,2)。",
+      "location": "synthetic-gallery-facts:table_shipment_parcels"
+    },
+    "table_returns": {
+      "text": "returns（退货单）属于order_data分组，字段为：id:bigint PK；order_id:bigint FK→orders.id；status:varchar(24)；reason:varchar(240)；created_at:timestamp；approved_at:timestamp。",
+      "location": "synthetic-gallery-facts:table_returns"
+    },
+    "table_return_lines": {
+      "text": "return_lines（退货明细）属于order_data分组，字段为：id:bigint PK；return_id:bigint FK→returns.id；order_line_id:bigint FK→order_lines.id；quantity:integer；reason_code:varchar(40)；received_at:timestamp。",
+      "location": "synthetic-gallery-facts:table_return_lines"
+    }
+  },
+  "nodes": [
+    {
+      "id": "customers",
+      "label": "customers",
+      "kind": "table",
+      "evidence": [
+        "table_customers"
+      ],
+      "english": "客户",
+      "group": "customer_data",
+      "fields": [
+        {
+          "name": "id",
+          "type": "bigint",
+          "key": "PK"
+        },
+        {
+          "name": "display_name",
+          "type": "varchar(80)",
+          "key": ""
+        },
+        {
+          "name": "email",
+          "type": "varchar(200)",
+          "key": ""
+        },
+        {
+          "name": "phone",
+          "type": "varchar(40)",
+          "key": ""
+        },
+        {
+          "name": "status",
+          "type": "varchar(24)",
+          "key": ""
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp",
+          "key": ""
+        }
+      ]
+    },
+    {
+      "id": "customer_addresses",
+      "label": "customer_addresses",
+      "kind": "table",
+      "evidence": [
+        "table_customer_addresses"
+      ],
+      "english": "客户地址",
+      "group": "customer_data",
+      "fields": [
+        {
+          "name": "id",
+          "type": "bigint",
+          "key": "PK"
+        },
+        {
+          "name": "customer_id",
+          "type": "bigint",
+          "key": "FK",
+          "references": {
+            "table": "customers",
+            "field": "id"
+          }
+        },
+        {
+          "name": "recipient",
+          "type": "varchar(80)",
+          "key": ""
+        },
+        {
+          "name": "city",
+          "type": "varchar(80)",
+          "key": ""
+        },
+        {
+          "name": "address_line",
+          "type": "varchar(240)",
+          "key": ""
+        },
+        {
+          "name": "postal_code",
+          "type": "varchar(24)",
+          "key": ""
+        }
+      ]
+    },
+    {
+      "id": "products",
+      "label": "products",
+      "kind": "table",
+      "evidence": [
+        "table_products"
+      ],
+      "english": "商品",
+      "group": "catalog_data",
+      "fields": [
+        {
+          "name": "id",
+          "type": "bigint",
+          "key": "PK"
+        },
+        {
+          "name": "sku",
+          "type": "varchar(48)",
+          "key": ""
+        },
+        {
+          "name": "name",
+          "type": "varchar(160)",
+          "key": ""
+        },
+        {
+          "name": "status",
+          "type": "varchar(24)",
+          "key": ""
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp",
+          "key": ""
+        },
+        {
+          "name": "updated_at",
+          "type": "timestamp",
+          "key": ""
+        }
+      ]
+    },
+    {
+      "id": "product_variants",
+      "label": "product_variants",
+      "kind": "table",
+      "evidence": [
+        "table_product_variants"
+      ],
+      "english": "商品规格",
+      "group": "catalog_data",
+      "fields": [
+        {
+          "name": "id",
+          "type": "bigint",
+          "key": "PK"
+        },
+        {
+          "name": "product_id",
+          "type": "bigint",
+          "key": "FK",
+          "references": {
+            "table": "products",
+            "field": "id"
+          }
+        },
+        {
+          "name": "variant_code",
+          "type": "varchar(48)",
+          "key": ""
+        },
+        {
+          "name": "name",
+          "type": "varchar(120)",
+          "key": ""
+        },
+        {
+          "name": "unit_price",
+          "type": "decimal(12,2)",
+          "key": ""
+        },
+        {
+          "name": "currency",
+          "type": "char(3)",
+          "key": ""
+        }
+      ]
+    },
+    {
+      "id": "warehouses",
+      "label": "warehouses",
+      "kind": "table",
+      "evidence": [
+        "table_warehouses"
+      ],
+      "english": "仓库",
+      "group": "stock_data",
+      "fields": [
+        {
+          "name": "id",
+          "type": "bigint",
+          "key": "PK"
+        },
+        {
+          "name": "code",
+          "type": "varchar(32)",
+          "key": ""
+        },
+        {
+          "name": "name",
+          "type": "varchar(120)",
+          "key": ""
+        },
+        {
+          "name": "city",
+          "type": "varchar(80)",
+          "key": ""
+        },
+        {
+          "name": "address_line",
+          "type": "varchar(240)",
+          "key": ""
+        },
+        {
+          "name": "status",
+          "type": "varchar(24)",
+          "key": ""
+        }
+      ]
+    },
+    {
+      "id": "stock_lots",
+      "label": "stock_lots",
+      "kind": "table",
+      "evidence": [
+        "table_stock_lots"
+      ],
+      "english": "库存批次",
+      "group": "stock_data",
+      "fields": [
+        {
+          "name": "id",
+          "type": "bigint",
+          "key": "PK"
+        },
+        {
+          "name": "variant_id",
+          "type": "bigint",
+          "key": "FK",
+          "references": {
+            "table": "product_variants",
+            "field": "id"
+          }
+        },
+        {
+          "name": "warehouse_id",
+          "type": "bigint",
+          "key": "FK",
+          "references": {
+            "table": "warehouses",
+            "field": "id"
+          }
+        },
+        {
+          "name": "lot_code",
+          "type": "varchar(64)",
+          "key": ""
+        },
+        {
+          "name": "on_hand",
+          "type": "integer",
+          "key": ""
+        },
+        {
+          "name": "reserved",
+          "type": "integer",
+          "key": ""
+        }
+      ]
+    },
+    {
+      "id": "orders",
+      "label": "orders",
+      "kind": "table",
+      "evidence": [
+        "table_orders"
+      ],
+      "english": "订单",
+      "group": "order_data",
+      "fields": [
+        {
+          "name": "id",
+          "type": "bigint",
+          "key": "PK"
+        },
+        {
+          "name": "customer_id",
+          "type": "bigint",
+          "key": "FK",
+          "references": {
+            "table": "customers",
+            "field": "id"
+          }
+        },
+        {
+          "name": "status",
+          "type": "varchar(24)",
+          "key": ""
+        },
+        {
+          "name": "total_amount",
+          "type": "decimal(12,2)",
+          "key": ""
+        },
+        {
+          "name": "currency",
+          "type": "char(3)",
+          "key": ""
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp",
+          "key": ""
+        }
+      ]
+    },
+    {
+      "id": "order_lines",
+      "label": "order_lines",
+      "kind": "table",
+      "evidence": [
+        "table_order_lines"
+      ],
+      "english": "订单行",
+      "group": "order_data",
+      "fields": [
+        {
+          "name": "id",
+          "type": "bigint",
+          "key": "PK"
+        },
+        {
+          "name": "order_id",
+          "type": "bigint",
+          "key": "FK",
+          "references": {
+            "table": "orders",
+            "field": "id"
+          }
+        },
+        {
+          "name": "variant_id",
+          "type": "bigint",
+          "key": "FK",
+          "references": {
+            "table": "product_variants",
+            "field": "id"
+          }
+        },
+        {
+          "name": "quantity",
+          "type": "integer",
+          "key": ""
+        },
+        {
+          "name": "unit_price",
+          "type": "decimal(12,2)",
+          "key": ""
+        },
+        {
+          "name": "line_amount",
+          "type": "decimal(12,2)",
+          "key": ""
+        }
+      ]
+    },
+    {
+      "id": "payments",
+      "label": "payments",
+      "kind": "table",
+      "evidence": [
+        "table_payments"
+      ],
+      "english": "支付",
+      "group": "payment_data",
+      "fields": [
+        {
+          "name": "id",
+          "type": "bigint",
+          "key": "PK"
+        },
+        {
+          "name": "order_id",
+          "type": "bigint",
+          "key": "FK",
+          "references": {
+            "table": "orders",
+            "field": "id"
+          }
+        },
+        {
+          "name": "amount",
+          "type": "decimal(12,2)",
+          "key": ""
+        },
+        {
+          "name": "currency",
+          "type": "char(3)",
+          "key": ""
+        },
+        {
+          "name": "status",
+          "type": "varchar(24)",
+          "key": ""
+        },
+        {
+          "name": "paid_at",
+          "type": "timestamp",
+          "key": ""
+        }
+      ]
+    },
+    {
+      "id": "payment_attempts",
+      "label": "payment_attempts",
+      "kind": "table",
+      "evidence": [
+        "table_payment_attempts"
+      ],
+      "english": "支付尝试",
+      "group": "payment_data",
+      "fields": [
+        {
+          "name": "id",
+          "type": "bigint",
+          "key": "PK"
+        },
+        {
+          "name": "payment_id",
+          "type": "bigint",
+          "key": "FK",
+          "references": {
+            "table": "payments",
+            "field": "id"
+          }
+        },
+        {
+          "name": "provider_ref",
+          "type": "varchar(96)",
+          "key": ""
+        },
+        {
+          "name": "status",
+          "type": "varchar(24)",
+          "key": ""
+        },
+        {
+          "name": "requested_at",
+          "type": "timestamp",
+          "key": ""
+        },
+        {
+          "name": "response_code",
+          "type": "varchar(40)",
+          "key": ""
+        }
+      ]
+    },
+    {
+      "id": "shipments",
+      "label": "shipments",
+      "kind": "table",
+      "evidence": [
+        "table_shipments"
+      ],
+      "english": "发运单",
+      "group": "fulfillment_data",
+      "fields": [
+        {
+          "name": "id",
+          "type": "bigint",
+          "key": "PK"
+        },
+        {
+          "name": "order_id",
+          "type": "bigint",
+          "key": "FK",
+          "references": {
+            "table": "orders",
+            "field": "id"
+          }
+        },
+        {
+          "name": "status",
+          "type": "varchar(24)",
+          "key": ""
+        },
+        {
+          "name": "carrier",
+          "type": "varchar(80)",
+          "key": ""
+        },
+        {
+          "name": "tracking_number",
+          "type": "varchar(96)",
+          "key": ""
+        },
+        {
+          "name": "shipped_at",
+          "type": "timestamp",
+          "key": ""
+        }
+      ]
+    },
+    {
+      "id": "shipment_parcels",
+      "label": "shipment_parcels",
+      "kind": "table",
+      "evidence": [
+        "table_shipment_parcels"
+      ],
+      "english": "包裹",
+      "group": "fulfillment_data",
+      "fields": [
+        {
+          "name": "id",
+          "type": "bigint",
+          "key": "PK"
+        },
+        {
+          "name": "shipment_id",
+          "type": "bigint",
+          "key": "FK",
+          "references": {
+            "table": "shipments",
+            "field": "id"
+          }
+        },
+        {
+          "name": "parcel_no",
+          "type": "varchar(48)",
+          "key": ""
+        },
+        {
+          "name": "weight_kg",
+          "type": "decimal(10,3)",
+          "key": ""
+        },
+        {
+          "name": "length_cm",
+          "type": "decimal(10,2)",
+          "key": ""
+        },
+        {
+          "name": "width_cm",
+          "type": "decimal(10,2)",
+          "key": ""
+        }
+      ]
+    },
+    {
+      "id": "returns",
+      "label": "returns",
+      "kind": "table",
+      "evidence": [
+        "table_returns"
+      ],
+      "english": "退货单",
+      "group": "order_data",
+      "fields": [
+        {
+          "name": "id",
+          "type": "bigint",
+          "key": "PK"
+        },
+        {
+          "name": "order_id",
+          "type": "bigint",
+          "key": "FK",
+          "references": {
+            "table": "orders",
+            "field": "id"
+          }
+        },
+        {
+          "name": "status",
+          "type": "varchar(24)",
+          "key": ""
+        },
+        {
+          "name": "reason",
+          "type": "varchar(240)",
+          "key": ""
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp",
+          "key": ""
+        },
+        {
+          "name": "approved_at",
+          "type": "timestamp",
+          "key": ""
+        }
+      ]
+    },
+    {
+      "id": "return_lines",
+      "label": "return_lines",
+      "kind": "table",
+      "evidence": [
+        "table_return_lines"
+      ],
+      "english": "退货明细",
+      "group": "order_data",
+      "fields": [
+        {
+          "name": "id",
+          "type": "bigint",
+          "key": "PK"
+        },
+        {
+          "name": "return_id",
+          "type": "bigint",
+          "key": "FK",
+          "references": {
+            "table": "returns",
+            "field": "id"
+          }
+        },
+        {
+          "name": "order_line_id",
+          "type": "bigint",
+          "key": "FK",
+          "references": {
+            "table": "order_lines",
+            "field": "id"
+          }
+        },
+        {
+          "name": "quantity",
+          "type": "integer",
+          "key": ""
+        },
+        {
+          "name": "reason_code",
+          "type": "varchar(40)",
+          "key": ""
+        },
+        {
+          "name": "received_at",
+          "type": "timestamp",
+          "key": ""
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "fk_customer_addresses_customer_id",
+      "from": "customer_addresses",
+      "to": "customers",
+      "kind": "relationship",
+      "label": "customer_id 引用",
+      "evidence": [
+        "key_rules"
+      ],
+      "fromField": "customer_id",
+      "toField": "id",
+      "fromCard": "0..*",
+      "toCard": "1"
+    },
+    {
+      "id": "fk_product_variants_product_id",
+      "from": "product_variants",
+      "to": "products",
+      "kind": "relationship",
+      "label": "product_id 引用",
+      "evidence": [
+        "key_rules"
+      ],
+      "fromField": "product_id",
+      "toField": "id",
+      "fromCard": "0..*",
+      "toCard": "1"
+    },
+    {
+      "id": "fk_stock_lots_variant_id",
+      "from": "stock_lots",
+      "to": "product_variants",
+      "kind": "relationship",
+      "label": "variant_id 引用",
+      "evidence": [
+        "key_rules"
+      ],
+      "fromField": "variant_id",
+      "toField": "id",
+      "fromCard": "0..*",
+      "toCard": "1"
+    },
+    {
+      "id": "fk_stock_lots_warehouse_id",
+      "from": "stock_lots",
+      "to": "warehouses",
+      "kind": "relationship",
+      "label": "warehouse_id 引用",
+      "evidence": [
+        "key_rules"
+      ],
+      "fromField": "warehouse_id",
+      "toField": "id",
+      "fromCard": "0..*",
+      "toCard": "1"
+    },
+    {
+      "id": "fk_orders_customer_id",
+      "from": "orders",
+      "to": "customers",
+      "kind": "relationship",
+      "label": "customer_id 引用",
+      "evidence": [
+        "key_rules"
+      ],
+      "fromField": "customer_id",
+      "toField": "id",
+      "fromCard": "0..*",
+      "toCard": "1"
+    },
+    {
+      "id": "fk_order_lines_order_id",
+      "from": "order_lines",
+      "to": "orders",
+      "kind": "relationship",
+      "label": "order_id 引用",
+      "evidence": [
+        "key_rules"
+      ],
+      "fromField": "order_id",
+      "toField": "id",
+      "fromCard": "0..*",
+      "toCard": "1"
+    },
+    {
+      "id": "fk_order_lines_variant_id",
+      "from": "order_lines",
+      "to": "product_variants",
+      "kind": "relationship",
+      "label": "variant_id 引用",
+      "evidence": [
+        "key_rules"
+      ],
+      "fromField": "variant_id",
+      "toField": "id",
+      "fromCard": "0..*",
+      "toCard": "1"
+    },
+    {
+      "id": "fk_payments_order_id",
+      "from": "payments",
+      "to": "orders",
+      "kind": "relationship",
+      "label": "order_id 引用",
+      "evidence": [
+        "key_rules"
+      ],
+      "fromField": "order_id",
+      "toField": "id",
+      "fromCard": "0..*",
+      "toCard": "1"
+    },
+    {
+      "id": "fk_payment_attempts_payment_id",
+      "from": "payment_attempts",
+      "to": "payments",
+      "kind": "relationship",
+      "label": "payment_id 引用",
+      "evidence": [
+        "key_rules"
+      ],
+      "fromField": "payment_id",
+      "toField": "id",
+      "fromCard": "0..*",
+      "toCard": "1"
+    },
+    {
+      "id": "fk_shipments_order_id",
+      "from": "shipments",
+      "to": "orders",
+      "kind": "relationship",
+      "label": "order_id 引用",
+      "evidence": [
+        "key_rules"
+      ],
+      "fromField": "order_id",
+      "toField": "id",
+      "fromCard": "0..*",
+      "toCard": "1"
+    },
+    {
+      "id": "fk_shipment_parcels_shipment_id",
+      "from": "shipment_parcels",
+      "to": "shipments",
+      "kind": "relationship",
+      "label": "shipment_id 引用",
+      "evidence": [
+        "key_rules"
+      ],
+      "fromField": "shipment_id",
+      "toField": "id",
+      "fromCard": "0..*",
+      "toCard": "1"
+    },
+    {
+      "id": "fk_returns_order_id",
+      "from": "returns",
+      "to": "orders",
+      "kind": "relationship",
+      "label": "order_id 引用",
+      "evidence": [
+        "key_rules"
+      ],
+      "fromField": "order_id",
+      "toField": "id",
+      "fromCard": "0..*",
+      "toCard": "1"
+    },
+    {
+      "id": "fk_return_lines_return_id",
+      "from": "return_lines",
+      "to": "returns",
+      "kind": "relationship",
+      "label": "return_id 引用",
+      "evidence": [
+        "key_rules"
+      ],
+      "fromField": "return_id",
+      "toField": "id",
+      "fromCard": "0..*",
+      "toCard": "1"
+    },
+    {
+      "id": "fk_return_lines_order_line_id",
+      "from": "return_lines",
+      "to": "order_lines",
+      "kind": "relationship",
+      "label": "order_line_id 引用",
+      "evidence": [
+        "key_rules"
+      ],
+      "fromField": "order_line_id",
+      "toField": "id",
+      "fromCard": "0..*",
+      "toCard": "1"
+    }
+  ],
+  "groups": [
+    {
+      "id": "customer_data",
+      "label": "客户资料",
+      "evidence": [
+        "key_rules"
+      ]
+    },
+    {
+      "id": "catalog_data",
+      "label": "商品目录",
+      "evidence": [
+        "key_rules"
+      ]
+    },
+    {
+      "id": "stock_data",
+      "label": "库存仓储",
+      "evidence": [
+        "key_rules"
+      ]
+    },
+    {
+      "id": "order_data",
+      "label": "订单与退货",
+      "evidence": [
+        "key_rules"
+      ]
+    },
+    {
+      "id": "payment_data",
+      "label": "支付记录",
+      "evidence": [
+        "key_rules"
+      ]
+    },
+    {
+      "id": "fulfillment_data",
+      "label": "发运履约",
+      "evidence": [
+        "key_rules"
+      ]
+    }
+  ],
+  "composition": {
+    "density": "high",
+    "focus": [
+      "orders"
+    ],
+    "direction": "RIGHT",
+    "readingWidth": 6000
+  }
+}

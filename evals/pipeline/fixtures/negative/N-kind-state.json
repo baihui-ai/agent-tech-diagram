@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "type": "state",
+  "title": "state：独立显式测试输入",
+  "question": "准确表达测试原文中的对象、关系与约束",
+  "scope": "订单测试范围",
+  "sources": {
+    "s": {
+      "text": "订单生命周期：初始→待支付→结束，转换分别为创建订单、关闭订单。",
+      "location": "independent-synthetic-fixture:state"
+    }
+  },
+  "nodes": [
+    {
+      "id": "initial",
+      "label": "初始",
+      "kind": "made-up-kind",
+      "evidence": [
+        "s"
+      ]
+    },
+    {
+      "id": "waiting",
+      "label": "待支付",
+      "kind": "state",
+      "evidence": [
+        "s"
+      ]
+    },
+    {
+      "id": "final",
+      "label": "结束",
+      "kind": "final",
+      "evidence": [
+        "s"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "s1",
+      "from": "initial",
+      "to": "waiting",
+      "kind": "transition",
+      "label": "创建订单",
+      "evidence": [
+        "s"
+      ]
+    },
+    {
+      "id": "s2",
+      "from": "waiting",
+      "to": "final",
+      "kind": "transition",
+      "label": "关闭订单",
+      "evidence": [
+        "s"
+      ]
+    }
+  ],
+  "groups": [],
+  "composition": {
+    "density": "medium",
+    "focus": [
+      "initial"
+    ],
+    "direction": "RIGHT",
+    "readingWidth": 1200
+  }
+}

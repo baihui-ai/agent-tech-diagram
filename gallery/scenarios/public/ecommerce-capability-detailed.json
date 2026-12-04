@@ -1,0 +1,2153 @@
+{
+  "id": "ecommerce-capability-detailed",
+  "title": "大型电商产品全景｜用户提供图的110模块转写",
+  "subtitle": "用户提供图的模块转写／公开教学，非企业生产架构；保留原图层次与能力名称，不把相邻能力解释为运行调用。",
+  "kind": "capability-map",
+  "sources": {
+    "user-provided-reference-image": {
+      "kind": "user-provided-reference-image",
+      "url": "https://image.yunyingpai.com/wp/2022/02/y7L3YxejUarFhqSJnHVq.jpeg",
+      "location": "用户提供《大型电商产品全景图》完整截图；已独立逐项识读并与文章公开原图核对同一层次/110能力卡片",
+      "summary": "按用户提供参考图的模块转写；图片为公开教学，不代表企业生产架构。",
+      "inspectedLocalPath": "user-provided-reference-image (local evidence retained in workspace)",
+      "imageSha256": "333c18ee79084996ccc70c04de596316d25cbfa175c025a8afc9000ae84b90be",
+      "pixelSize": [
+        2732,
+        2210
+      ],
+      "checkedAt": "2026-11-30",
+      "identityConfirmedByRoot": true,
+      "identityVerification": "root提供截图路径；本Agent已实际查看用户截图及文章原图，结构/110卡片一致"
+    },
+    "original-article": {
+      "kind": "public-tutorial-attribution",
+      "url": "https://www.woshipm.com/pd/5319981.html",
+      "location": "一文读懂电商产品架构，作者道格森咸鱼王，2022-02-17，§三 大型电商产品架构，原第3张图",
+      "summary": "文章与原图出处署名；不是截图中每个小格都由文章正文另行逐项论证。"
+    }
+  },
+  "layers": [
+    {
+      "id": "dense-l-user",
+      "label": "用户端",
+      "evidence": [
+        "user-provided-reference-image"
+      ],
+      "sourceBand": {
+        "y1": 112,
+        "y2": 284
+      },
+      "groups": [
+        {
+          "id": "dense-g-entry",
+          "label": "用户端",
+          "columns": 9,
+          "evidence": [
+            "user-provided-reference-image"
+          ],
+          "items": [
+            {
+              "id": "dense-entry-1",
+              "label": "登录注册",
+              "evidence": [
+                "user-provided-reference-image"
+              ],
+              "transcription": {
+                "status": "readable",
+                "sourceBand": [
+                  112,
+                  284
+                ],
+                "groupLabel": "用户端"
+              }
+            },
+            {
+              "id": "dense-entry-2",
+              "label": "首页",
+              "evidence": [
+                "user-provided-reference-image"
+              ],
+              "transcription": {
+                "status": "readable",
+                "sourceBand": [
+                  112,
+                  284
+                ],
+                "groupLabel": "用户端"
+              }
+            },
+            {
+              "id": "dense-entry-3",
+              "label": "搜索",
+              "evidence": [
+                "user-provided-reference-image"
+              ],
+              "transcription": {
+                "status": "readable",
+                "sourceBand": [
+                  112,
+                  284
+                ],
+                "groupLabel": "用户端"
+              }
+            },
+            {
+              "id": "dense-entry-4",
+              "label": "列表",
+              "evidence": [
+                "user-provided-reference-image"
+              ],
+              "transcription": {
+                "status": "readable",
+                "sourceBand": [
+                  112,
+                  284
+                ],
+                "groupLabel": "用户端"
+              }
+            },
+            {
+              "id": "dense-entry-5",
+              "label": "商详",
+              "evidence": [
+                "user-provided-reference-image"
+              ],
+              "transcription": {
+                "status": "readable",
+                "sourceBand": [
+                  112,
+                  284
+                ],
+                "groupLabel": "用户端"
+              }
+            },
+            {
+              "id": "dense-entry-6",
+              "label": "购物车",
+              "evidence": [
+                "user-provided-reference-image"
+              ],
+              "transcription": {
+                "status": "readable",
+                "sourceBand": [
+                  112,
+                  284
+                ],
+                "groupLabel": "用户端"
+              }
+            },
+            {
+              "id": "dense-entry-7",
+              "label": "提单结算",
+              "evidence": [
+                "user-provided-reference-image"
+              ],
+              "transcription": {
+                "status": "readable",
+                "sourceBand": [
+                  112,
+                  284
+                ],
+                "groupLabel": "用户端"
+              }
+            },
+            {
+              "id": "dense-entry-8",
+              "label": "订单",
+              "evidence": [
+                "user-provided-reference-image"
+              ],
+              "transcription": {
+                "status": "readable",
+                "sourceBand": [
+                  112,
+                  284
+                ],
+                "groupLabel": "用户端"
+              }
+            },
+            {
+              "id": "dense-entry-9",
+              "label": "个人中心",
+              "evidence": [
+                "user-provided-reference-image"
+              ],
+              "transcription": {
+                "status": "readable",
+                "sourceBand": [
+                  112,
+                  284
+                ],
+                "groupLabel": "用户端"
+              }
+            }
+          ],
+          "visualSubsets": [
+            {
+              "label": "黄金流程",
+              "itemIds": [
+                "dense-entry-3",
+                "dense-entry-4",
+                "dense-entry-5",
+                "dense-entry-6",
+                "dense-entry-7",
+                "dense-entry-8"
+              ],
+              "evidence": [
+                "user-provided-reference-image"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dense-l-channel",
+      "label": "终端/渠道",
+      "evidence": [
+        "user-provided-reference-image"
+      ],
+      "sourceBand": {
+        "y1": 292,
+        "y2": 384
+      },
+      "groups": [
+        {
+          "id": "dense-g-terminal",
+          "label": "终端",
+          "columns": 5,
+          "evidence": [
+            "user-provided-reference-image"
+          ],
+          "items": [
+            {
+              "id": "dense-terminal-1",
+              "label": "APP",
+              "evidence": [
+                "user-provided-reference-image"
+              ],
+              "transcription": {
+                "status": "readable",
+                "sourceBand": [
+                  292,
+                  384
+                ],
+                "groupLabel": "终端"
+              }
+            },
+            {
+              "id": "dense-terminal-2",
+              "label": "PC",
+              "evidence": [
+                "user-provided-reference-image"
+              ],
+              "transcription": {
+                "status": "readable",
+                "sourceBand": [
+                  292,
+                  384
+                ],
+                "groupLabel": "终端"
+              }
+            },
+            {
+              "id": "dense-terminal-3",
+              "label": "WAP",
+              "evidence": [
+                "user-provided-reference-image"
+              ],
+              "transcription": {
+                "status": "readable",
+                "sourceBand": [
+                  292,
+                  384
+                ],
+                "groupLabel": "终端"
+              }
+            },
+            {
+              "id": "dense-terminal-4",
+              "label": "H5/小程序",
+              "evidence": [
+                "user-provided-reference-image"
+              ],
+              "transcription": {
+                "status": "readable",
+                "sourceBand": [
+                  292,
+                  384
+                ],
+                "groupLabel": "终端"
+              }
+            },
+            {
+              "id": "dense-terminal-5",
+              "label": "SaaS",
+              "evidence": [
+                "user-provided-reference-image"
+              ],
+              "transcription": {
+                "status": "readable",
+                "sourceBand": [
+                  292,
+                  384
+                ],
+                "groupLabel": "终端"
+              }
+            }
+          ]
+        },
+        {
+          "id": "dense-g-business-channel",
+          "label": "渠道",
+          "columns": 4,
+          "evidence": [
+            "user-provided-reference-image"
+          ],
+          "items": [
+            {
+              "id": "dense-business-channel-1",
+              "label": "零售",
+              "evidence": [
+                "user-provided-reference-image"
+              ],
+              "transcription": {
+                "status": "readable",
+                "sourceBand": [
+                  292,
+                  384
+                ],
+                "groupLabel": "渠道"
+              }
+            },
+            {
+              "id": "dense-business-channel-2",
+              "label": "批发",
+              "evidence": [
+                "user-provided-reference-image"
+              ],
+              "transcription": {
+                "status": "readable",
+                "sourceBand": [
+                  292,
+                  384
+                ],
+                "groupLabel": "渠道"
+              }
+            },
+            {
+              "id": "dense-business-channel-3",
+              "label": "垂直业务",
+              "evidence": [
+                "user-provided-reference-image"
+              ],
+              "transcription": {
+                "status": "readable",
+                "sourceBand": [
+                  292,
+                  384
+                ],
+                "groupLabel": "渠道"
+              }
+            },
+            {
+              "id": "dense-business-channel-4",
+              "label": "其他",
+              "evidence": [
+                "user-provided-reference-image"
+              ],
+              "transcription": {
+                "status": "readable",
+                "sourceBand": [
+                  292,
+                  384
+                ],
+                "groupLabel": "渠道"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dense-l-operations",
+      "label": "业务运营系统",
+      "evidence": [
+        "user-provided-reference-image"
+      ],
+      "sourceBand": {
+        "y1": 456,
+        "y2": 980
+      },
+      "groups": [
+        {
+          "id": "dense-g-customer",
+          "label": "用户中心",
+          "columns": 1,
+          "evidence": [
+            "user-provided-reference-image"
+          ],
+          "items": [
+            {
+              "id": "dense-customer-1",
+              "label": "用户管理",
+              "evidence": [
+                "user-provided-reference-image"
+              ],
+              "transcription": {
+                "status": "readable",
+                "sourceBand": [
+                  456,
+                  980
+                ],
+                "groupLabel": "用户中心"
+              }
+            },
+            {
+              "id": "dense-customer-2",
+              "label": "人群管理",
+              "evidence": [
+                "user-provided-reference-image"
+              ],
+              "transcription": {
+                "status": "readable",
+                "sourceBand": [
+                  456,
+                  980
+                ],
+                "groupLabel": "用户中心"
+              }
+            },
+            {
+              "id": "dense-customer-3",
+              "label": "打标系统",
+              "evidence": [
+                "user-provided-reference-image"
+              ],
+              "transcription": {
+                "status": "readable",
+                "sourceBand": [
+                  456,
+                  980
+                ],
+                "groupLabel": "用户中心"
+              }
+            },
+            {
+              "id": "dense-customer-4",
+              "label": "会员体系",
+              "evidence": [
+                "user-provided-reference-image"
+              ],
+              "transcription": {
+                "status": "readable",
+                "sourceBand": [
+                  456,
+                  980
+                ],
+                "groupLabel": "用户中心"
+              }
+            }
+          ]
+        },
+        {
+          "id": "dense-g-catalog",
+          "label": "商品中心",
+          "columns": 2,
+          "evidence": [
+            "user-provided-reference-image"
+          ],
+          "items": [
+            {
+              "id": "dense-catalog-1",
+              "label": "主数据/SPU",
+              "evidence": [
+                "user-provided-reference-image"
+              ],
+              "transcription": {
+                "status": "readable",
+                "sourceBand": [
+                  456,
+                  980
+                ],
+                "groupLabel": "商品中心"
+              }
+            },
+            {
+              "id": "dense-catalog-2",
+              "label": "商品管理SKU",
+              "evidence": [
+                "user-provided-reference-image"
+              ],
+              "transcription": {
+                "status": "readable",
+                "sourceBand": [
+                  456,
+                  980
+                ],
+                "groupLabel": "商品中心"
+              }
+            },
+            {
+              "id": "dense-catalog-3",
+              "label": "分类管理",
+              "evidence": [
+                "user-provided-reference-image"
+              ],
+              "transcription": {
+                "status": "readable",
+                "sourceBand": [
+                  456,
+                  980
+                ],
+                "groupLabel": "商品中心"
+              }
+            },
+            {
+              "id": "dense-catalog-4",
+              "label": "商品创建",
+              "evidence": [
+                "user-provided-reference-image"
+              ],
+              "transcription": {
+                "status": "readable",
+                "sourceBand": [
+                  456,
+                  980
+                ],
+                "groupLabel": "商品中心"
+              }
+            },
+            {
+              "id": "dense-catalog-5",
+              "label": "品牌管理",
+              "evidence": [
+                "user-provided-reference-image"
+              ],
+              "transcription": {
+                "status": "readable",
+                "sourceBand": [
+                  456,
+                  980
+                ],
+                "groupLabel": "商品中心"
+              }
+            },
+            {
+              "id": "dense-catalog-6",
+              "label": "上下架管理",
+              "evidence": [
+                "user-provided-reference-image"
+              ],
+              "transcription": {
+                "status": "readable",
+                "sourceBand": [
+                  456,
+                  980
+                ],
+                "groupLabel": "商品中心"
+              }
+            },
+            {
+              "id": "dense-catalog-7",
+              "label": "属性管理",
+              "evidence": [
+                "user-provided-reference-image"
+              ],
+              "transcription": {
+                "status": "readable",
+                "sourceBand": [
+                  456,
+                  980
+                ],
+                "groupLabel": "商品中心"
+              }
+            },
+            {
+              "id": "dense-catalog-8",
+              "label": "商品审核",
+              "evidence": [
+                "user-provided-reference-image"
+              ],
+              "transcription": {
+                "status": "readable",
+                "sourceBand": [
+                  456,
+                  980
+                ],
+                "groupLabel": "商品中心"
+              }
+            }
+          ]
+        },
+        {
+          "id": "dense-g-pricing",
+          "label": "价格中心",
+          "columns": 1,
+          "evidence": [
+            "user-provided-reference-image"
+          ],
+          "items": [
+            {
+              "id": "dense-pricing-1",
+              "label": "价格体系",
+              "evidence": [
+                "user-provided-reference-image"
+              ],
+              "transcription": {
+                "status": "readable",
+                "sourceBand": [
+                  456,
+                  980
+                ],
+                "groupLabel": "价格中心"
+              },
+              "description": "零售/批发/渠道/促销/会员·"
+            },
+            {
+              "id": "dense-pricing-2",
+              "label": "定价系统",
+              "evidence": [
+                "user-provided-reference-image"
+              ],
+              "transcription": {
+                "status": "readable",
+                "sourceBand": [
+                  456,
+                  980
+                ],
+                "groupLabel": "价格中心"
+              }
+            },
+            {
+              "id": "dense-pricing-3",
+              "label": "价格计算",
+              "evidence": [
+                "user-provided-reference-image"
+              ],
+              "transcription": {
+                "status": "readable",
+                "sourceBand": [
+                  456,
+                  980
+                ],
+                "groupLabel": "价格中心"
+              }
+            },
+            {
+              "id": "dense-pricing-4",
+              "label": "价格风控",
+              "evidence": [
+                "user-provided-reference-image"
+              ],
+              "transcription": {
+                "status": "readable",
+                "sourceBand": [
+                  456,
+                  980
+                ],
+                "groupLabel": "价格中心"
+              }
+            }
+          ]
+        },
+        {
+          "id": "dense-g-marketing",
+          "label": "营销中心+CMS",
+          "columns": 2,
+          "evidence": [
+            "user-provided-reference-image"
+          ],
+          "items": [
+            {
+              "id": "dense-marketing-1",
+              "label": "营销工具",
+              "evidence": [
+                "user-provided-reference-image"
+              ],
+              "transcription": {
+                "status": "readable",
+                "sourceBand": [
+                  456,
+                  980
+                ],
+                "groupLabel": "营销中心+CMS"
+              }
+            },
+            {
+              "id": "dense-marketing-2",
+              "label": "模板管理",
+              "evidence": [
+                "user-provided-reference-image"
+              ],
+              "transcription": {
+                "status": "readable",
+                "sourceBand": [
+                  456,
+                  980
+                ],
+                "groupLabel": "营销中心+CMS"
+              }
+            },
+            {
+              "id": "dense-marketing-3",
+              "label": "叠加互斥规则",
+              "evidence": [
+                "user-provided-reference-image"
+              ],
+              "transcription": {
+                "status": "readable",
+                "sourceBand": [
+                  456,
+                  980
+                ],
+                "groupLabel": "营销中心+CMS"
+              }
+            },
+            {
+              "id": "dense-marketing-4",
+              "label": "组件管理",
+              "evidence": [
+                "user-provided-reference-image"
+              ],
+              "transcription": {
+                "status": "readable",
+                "sourceBand": [
+                  456,
+                  980
+                ],
+                "groupLabel": "营销中心+CMS"
+              }
+            },
+            {
+              "id": "dense-marketing-5",
+              "label": "促销命中规则",
+              "evidence": [
+                "user-provided-reference-image"
+              ],
+              "transcription": {
+                "status": "readable",
+                "sourceBand": [
+                  456,
+                  980
+                ],
+                "groupLabel": "营销中心+CMS"
+              }
+            },
+            {
+              "id": "dense-marketing-6",
+              "label": "店铺/页面搭建",
+              "evidence": [
+                "user-provided-reference-image"
+              ],
+              "transcription": {
+                "status": "readable",
+                "sourceBand": [
+                  456,
+                  980
+                ],
+                "groupLabel": "营销中心+CMS"
+              }
+            },
+            {
+              "id": "dense-marketing-7",
+              "label": "审核与风控",
+              "evidence": [
+                "user-provided-reference-image"
+              ],
+              "transcription": {
+                "status": "readable",
+                "sourceBand": [
+                  456,
+                  980
+                ],
+                "groupLabel": "营销中心+CMS"
+              }
+            },
+            {
+              "id": "dense-marketing-8",
+              "label": "公告/广告搭建",
+              "evidence": [
+                "user-provided-reference-image"
+              ],
+              "transcription": {
+                "status": "readable",
+                "sourceBand": [
+                  456,
+                  980
+                ],
+                "groupLabel": "营销中心+CMS"
+              }
+            }
+          ]
+        },
+        {
+          "id": "dense-g-subscription",
+          "label": "订阅系统",
+          "columns": 1,
+          "evidence": [
+            "user-provided-reference-image"
+          ],
+          "items": [
+            {
+              "id": "dense-subscription-1",
+              "label": "邮件推送",
+              "evidence": [
+                "user-provided-reference-image"
+              ],
+              "transcription": {
+                "status": "readable",
+                "sourceBand": [
+                  456,
+                  980
+                ],
+                "groupLabel": "订阅系统"
+              }
+            },
+            {
+              "id": "dense-subscription-2",
+              "label": "短信推送",
+              "evidence": [
+                "user-provided-reference-image"
+              ],
+              "transcription": {
+                "status": "readable",
+                "sourceBand": [
+                  456,
+                  980
+                ],
+                "groupLabel": "订阅系统"
+              }
+            },
+            {
+              "id": "dense-subscription-3",
+              "label": "微信营销推送",
+              "evidence": [
+                "user-provided-reference-image"
+              ],
+              "transcription": {
+                "status": "readable",
+                "sourceBand": [
+                  456,
+                  980
+                ],
+                "groupLabel": "订阅系统"
+              }
+            },
+            {
+              "id": "dense-subscription-4",
+              "label": "其他",
+              "evidence": [
+                "user-provided-reference-image"
+              ],
+              "transcription": {
+                "status": "readable",
+                "sourceBand": [
+                  456,
+                  980
+                ],
+                "groupLabel": "订阅系统"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dense-l-transaction",
+      "label": "交易履约系统",
+      "evidence": [
+        "user-provided-reference-image"
+      ],
+      "sourceBand": {
+        "y1": 1052,
+        "y2": 1438
+      },
+      "groups": [
+        {
+          "id": "dense-g-order-model",
+          "label": "订单模型",
+          "columns": 1,
+          "evidence": [
+            "user-provided-reference-image"
+          ],
+          "items": [
+            {
+              "id": "dense-order-model-1",
+              "label": "可变信息",
+              "evidence": [
+                "user-provided-reference-image"
+              ],
+              "transcription": {
+                "status": "readable",
+                "sourceBand": [
+                  1052,
+                  1438
+                ],
+                "groupLabel": "订单模型"
+              },
+              "description": "订单号/类型/用户/发票"
+            },
+            {
+              "id": "dense-order-model-2",
+              "label": "不变信息",
+              "evidence": [
+                "user-provided-reference-image"
+              ],
+              "transcription": {
+                "status": "readable",
+                "sourceBand": [
+                  1052,
+                  1438
+                ],
+                "groupLabel": "订单模型"
+              },
+              "description": "订单标签/状态/配送…"
+            }
+          ],
+          "centerLabel": "订单中心"
+        },
+        {
+          "id": "dense-g-order-service",
+          "label": "订单服务",
+          "columns": 1,
+          "evidence": [
+            "user-provided-reference-image"
+          ],
+          "items": [
+            {
+              "id": "dense-order-service-1",
+              "label": "增/改/取消/暂停",
+              "evidence": [
+                "user-provided-reference-image"
+              ],
+              "transcription": {
+                "status": "readable",
+                "sourceBand": [
+                  1052,
+                  1438
+                ],
+                "groupLabel": "订单服务"
+              }
+            },
+            {
+              "id": "dense-order-service-2",
+              "label": "展示服务",
+              "evidence": [
+                "user-provided-reference-image"
+              ],
+              "transcription": {
+                "status": "readable",
+                "sourceBand": [
+                  1052,
+                  1438
+                ],
+                "groupLabel": "订单服务"
+              }
+            },
+            {
+              "id": "dense-order-service-3",
+              "label": "订单快照",
+              "evidence": [
+                "user-provided-reference-image"
+              ],
+              "transcription": {
+                "status": "readable",
+                "sourceBand": [
+                  1052,
+                  1438
+                ],
+                "groupLabel": "订单服务"
+              }
+            }
+          ],
+          "centerLabel": "订单中心"
+        },
+        {
+          "id": "dense-g-state-design",
+          "label": "状态机设计",
+          "columns": 1,
+          "evidence": [
+            "user-provided-reference-image"
+          ],
+          "items": [
+            {
+              "id": "dense-state-design-1",
+              "label": "前台状态",
+              "evidence": [
+                "user-provided-reference-image"
+              ],
+              "transcription": {
+                "status": "readable",
+                "sourceBand": [
+                  1052,
+                  1438
+                ],
+                "groupLabel": "状态机设计"
+              }
+            },
+            {
+              "id": "dense-state-design-2",
+              "label": "底层（后台）状态",
+              "evidence": [
+                "user-provided-reference-image"
+              ],
+              "transcription": {
+                "status": "readable",
+                "sourceBand": [
+                  1052,
+                  1438
+                ],
+                "groupLabel": "状态机设计"
+              }
+            }
+          ],
+          "centerLabel": "订单中心"
+        },
+        {
+          "id": "dense-g-split",
+          "label": "拆分系统",
+          "columns": 1,
+          "evidence": [
+            "user-provided-reference-image"
+          ],
+          "items": [
+            {
+              "id": "dense-split-1",
+              "label": "订单拆分",
+              "evidence": [
+                "user-provided-reference-image"
+              ],
+              "transcription": {
+                "status": "readable",
+                "sourceBand": [
+                  1052,
+                  1438
+                ],
+                "groupLabel": "拆分系统"
+              },
+              "description": "库存/主体/类型/配送"
+            },
+            {
+              "id": "dense-split-2",
+              "label": "金额拆分",
+              "evidence": [
+                "user-provided-reference-image"
+              ],
+              "transcription": {
+                "status": "readable",
+                "sourceBand": [
+                  1052,
+                  1438
+                ],
+                "groupLabel": "拆分系统"
+              }
+            },
+            {
+              "id": "dense-split-3",
+              "label": "打标系统",
+              "evidence": [
+                "user-provided-reference-image"
+              ],
+              "transcription": {
+                "status": "readable",
+                "sourceBand": [
+                  1052,
+                  1438
+                ],
+                "groupLabel": "拆分系统"
+              }
+            }
+          ],
+          "centerLabel": "寻源履约中心"
+        },
+        {
+          "id": "dense-g-transfer",
+          "label": "转移系统",
+          "columns": 1,
+          "evidence": [
+            "user-provided-reference-image"
+          ],
+          "items": [
+            {
+              "id": "dense-transfer-1",
+              "label": "定位服务",
+              "evidence": [
+                "user-provided-reference-image"
+              ],
+              "transcription": {
+                "status": "readable",
+                "sourceBand": [
+                  1052,
+                  1438
+                ],
+                "groupLabel": "转移系统"
+              }
+            },
+            {
+              "id": "dense-transfer-2",
+              "label": "寻源定仓",
+              "evidence": [
+                "user-provided-reference-image"
+              ],
+              "transcription": {
+                "status": "readable",
+                "sourceBand": [
+                  1052,
+                  1438
+                ],
+                "groupLabel": "转移系统"
+              }
+            },
+            {
+              "id": "dense-transfer-3",
+              "label": "订单转移",
+              "evidence": [
+                "user-provided-reference-image"
+              ],
+              "transcription": {
+                "status": "readable",
+                "sourceBand": [
+                  1052,
+                  1438
+                ],
+                "groupLabel": "转移系统"
+              }
+            }
+          ],
+          "centerLabel": "寻源履约中心"
+        },
+        {
+          "id": "dense-g-fulfillment-control",
+          "label": "履约控制系统",
+          "columns": 1,
+          "evidence": [
+            "user-provided-reference-image"
+          ],
+          "items": [
+            {
+              "id": "dense-fulfillment-control-1",
+              "label": "下传控制",
+              "evidence": [
+                "user-provided-reference-image"
+              ],
+              "transcription": {
+                "status": "readable",
+                "sourceBand": [
+                  1052,
+                  1438
+                ],
+                "groupLabel": "履约控制系统"
+              }
+            },
+            {
+              "id": "dense-fulfillment-control-2",
+              "label": "状态下传/回传",
+              "evidence": [
+                "user-provided-reference-image"
+              ],
+              "transcription": {
+                "status": "readable",
+                "sourceBand": [
+                  1052,
+                  1438
+                ],
+                "groupLabel": "履约控制系统"
+              }
+            },
+            {
+              "id": "dense-fulfillment-control-3",
+              "label": "订单取消/拉回",
+              "evidence": [
+                "user-provided-reference-image"
+              ],
+              "transcription": {
+                "status": "readable",
+                "sourceBand": [
+                  1052,
+                  1438
+                ],
+                "groupLabel": "履约控制系统"
+              }
+            }
+          ],
+          "centerLabel": "寻源履约中心"
+        }
+      ],
+      "centers": [
+        {
+          "id": "dense-center-order",
+          "label": "订单中心",
+          "groupIds": [
+            "dense-g-order-model",
+            "dense-g-order-service",
+            "dense-g-state-design"
+          ],
+          "evidence": [
+            "user-provided-reference-image"
+          ]
+        },
+        {
+          "id": "dense-center-fulfillment",
+          "label": "寻源履约中心",
+          "groupIds": [
+            "dense-g-split",
+            "dense-g-transfer",
+            "dense-g-fulfillment-control"
+          ],
+          "evidence": [
+            "user-provided-reference-image"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dense-l-supply",
+      "label": "供应链与生产系统",
+      "evidence": [
+        "user-provided-reference-image"
+      ],
+      "sourceBand": {
+        "y1": 1468,
+        "y2": 1770
+      },
+      "groups": [
+        {
+          "id": "dense-g-procurement",
+          "label": "采购中心",
+          "columns": 2,
+          "evidence": [
+            "user-provided-reference-image"
+          ],
+          "items": [
+            {
+              "id": "dense-procurement-1",
+              "label": "供应商管理",
+              "evidence": [
+                "user-provided-reference-image"
+              ],
+              "transcription": {
+                "status": "readable",
+                "sourceBand": [
+                  1468,
+                  1770
+                ],
+                "groupLabel": "采购中心"
+              }
+            },
+            {
+              "id": "dense-procurement-2",
+              "label": "采购订单",
+              "evidence": [
+                "user-provided-reference-image"
+              ],
+              "transcription": {
+                "status": "readable",
+                "sourceBand": [
+                  1468,
+                  1770
+                ],
+                "groupLabel": "采购中心"
+              }
+            },
+            {
+              "id": "dense-procurement-3",
+              "label": "合同管理",
+              "evidence": [
+                "user-provided-reference-image"
+              ],
+              "transcription": {
+                "status": "readable",
+                "sourceBand": [
+                  1468,
+                  1770
+                ],
+                "groupLabel": "采购中心"
+              }
+            },
+            {
+              "id": "dense-procurement-4",
+              "label": "退供管理",
+              "evidence": [
+                "user-provided-reference-image"
+              ],
+              "transcription": {
+                "status": "readable",
+                "sourceBand": [
+                  1468,
+                  1770
+                ],
+                "groupLabel": "采购中心"
+              }
+            },
+            {
+              "id": "dense-procurement-5",
+              "label": "采购计划",
+              "evidence": [
+                "user-provided-reference-image"
+              ],
+              "transcription": {
+                "status": "readable",
+                "sourceBand": [
+                  1468,
+                  1770
+                ],
+                "groupLabel": "采购中心"
+              }
+            }
+          ]
+        },
+        {
+          "id": "dense-g-inventory",
+          "label": "库存中心",
+          "columns": 2,
+          "evidence": [
+            "user-provided-reference-image"
+          ],
+          "items": [
+            {
+              "id": "dense-inventory-1",
+              "label": "库存变更",
+              "evidence": [
+                "user-provided-reference-image"
+              ],
+              "transcription": {
+                "status": "readable",
+                "sourceBand": [
+                  1468,
+                  1770
+                ],
+                "groupLabel": "库存中心"
+              }
+            },
+            {
+              "id": "dense-inventory-2",
+              "label": "库存调整",
+              "evidence": [
+                "user-provided-reference-image"
+              ],
+              "transcription": {
+                "status": "readable",
+                "sourceBand": [
+                  1468,
+                  1770
+                ],
+                "groupLabel": "库存中心"
+              }
+            },
+            {
+              "id": "dense-inventory-3",
+              "label": "库存类型",
+              "evidence": [
+                "user-provided-reference-image"
+              ],
+              "transcription": {
+                "status": "readable",
+                "sourceBand": [
+                  1468,
+                  1770
+                ],
+                "groupLabel": "库存中心"
+              }
+            },
+            {
+              "id": "dense-inventory-4",
+              "label": "库存控制",
+              "evidence": [
+                "user-provided-reference-image"
+              ],
+              "transcription": {
+                "status": "readable",
+                "sourceBand": [
+                  1468,
+                  1770
+                ],
+                "groupLabel": "库存中心"
+              }
+            },
+            {
+              "id": "dense-inventory-5",
+              "label": "库存查询",
+              "evidence": [
+                "user-provided-reference-image"
+              ],
+              "transcription": {
+                "status": "readable",
+                "sourceBand": [
+                  1468,
+                  1770
+                ],
+                "groupLabel": "库存中心"
+              }
+            },
+            {
+              "id": "dense-inventory-6",
+              "label": "库存台账",
+              "evidence": [
+                "user-provided-reference-image"
+              ],
+              "transcription": {
+                "status": "readable",
+                "sourceBand": [
+                  1468,
+                  1770
+                ],
+                "groupLabel": "库存中心"
+              }
+            }
+          ]
+        },
+        {
+          "id": "dense-g-warehouse",
+          "label": "WMS",
+          "columns": 1,
+          "evidence": [
+            "user-provided-reference-image"
+          ],
+          "items": [
+            {
+              "id": "dense-warehouse-1",
+              "label": "入库管理",
+              "evidence": [
+                "user-provided-reference-image"
+              ],
+              "transcription": {
+                "status": "readable",
+                "sourceBand": [
+                  1468,
+                  1770
+                ],
+                "groupLabel": "WMS"
+              }
+            },
+            {
+              "id": "dense-warehouse-2",
+              "label": "出库管理",
+              "evidence": [
+                "user-provided-reference-image"
+              ],
+              "transcription": {
+                "status": "readable",
+                "sourceBand": [
+                  1468,
+                  1770
+                ],
+                "groupLabel": "WMS"
+              }
+            },
+            {
+              "id": "dense-warehouse-3",
+              "label": "库内管理",
+              "evidence": [
+                "user-provided-reference-image"
+              ],
+              "transcription": {
+                "status": "readable",
+                "sourceBand": [
+                  1468,
+                  1770
+                ],
+                "groupLabel": "WMS"
+              }
+            }
+          ]
+        },
+        {
+          "id": "dense-g-transport",
+          "label": "TMS",
+          "columns": 1,
+          "evidence": [
+            "user-provided-reference-image"
+          ],
+          "items": [
+            {
+              "id": "dense-transport-1",
+              "label": "订单",
+              "evidence": [
+                "user-provided-reference-image"
+              ],
+              "transcription": {
+                "status": "readable",
+                "sourceBand": [
+                  1468,
+                  1770
+                ],
+                "groupLabel": "TMS"
+              }
+            },
+            {
+              "id": "dense-transport-2",
+              "label": "运输管理",
+              "evidence": [
+                "user-provided-reference-image"
+              ],
+              "transcription": {
+                "status": "readable",
+                "sourceBand": [
+                  1468,
+                  1770
+                ],
+                "groupLabel": "TMS"
+              }
+            },
+            {
+              "id": "dense-transport-3",
+              "label": "调度协同",
+              "evidence": [
+                "user-provided-reference-image"
+              ],
+              "transcription": {
+                "status": "readable",
+                "sourceBand": [
+                  1468,
+                  1770
+                ],
+                "groupLabel": "TMS"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dense-l-foundation",
+      "label": "基础平台",
+      "evidence": [
+        "user-provided-reference-image"
+      ],
+      "sourceBand": {
+        "y1": 1806,
+        "y2": 2192
+      },
+      "groups": [
+        {
+          "id": "dense-g-access",
+          "label": "账号与权限",
+          "columns": 1,
+          "evidence": [
+            "user-provided-reference-image"
+          ],
+          "items": [
+            {
+              "id": "dense-access-1",
+              "label": "角色管理",
+              "evidence": [
+                "user-provided-reference-image"
+              ],
+              "transcription": {
+                "status": "readable",
+                "sourceBand": [
+                  1806,
+                  2192
+                ],
+                "groupLabel": "账号与权限"
+              }
+            },
+            {
+              "id": "dense-access-2",
+              "label": "权限管理",
+              "evidence": [
+                "user-provided-reference-image"
+              ],
+              "transcription": {
+                "status": "readable",
+                "sourceBand": [
+                  1806,
+                  2192
+                ],
+                "groupLabel": "账号与权限"
+              }
+            },
+            {
+              "id": "dense-access-3",
+              "label": "RBAC模型",
+              "evidence": [
+                "user-provided-reference-image"
+              ],
+              "transcription": {
+                "status": "readable",
+                "sourceBand": [
+                  1806,
+                  2192
+                ],
+                "groupLabel": "账号与权限"
+              }
+            }
+          ]
+        },
+        {
+          "id": "dense-g-master-data",
+          "label": "主数据",
+          "columns": 1,
+          "evidence": [
+            "user-provided-reference-image"
+          ],
+          "items": [
+            {
+              "id": "dense-master-data-1",
+              "label": "用户主数据",
+              "evidence": [
+                "user-provided-reference-image"
+              ],
+              "transcription": {
+                "status": "readable",
+                "sourceBand": [
+                  1806,
+                  2192
+                ],
+                "groupLabel": "主数据"
+              }
+            },
+            {
+              "id": "dense-master-data-2",
+              "label": "产品主数据",
+              "evidence": [
+                "user-provided-reference-image"
+              ],
+              "transcription": {
+                "status": "readable",
+                "sourceBand": [
+                  1806,
+                  2192
+                ],
+                "groupLabel": "主数据"
+              }
+            },
+            {
+              "id": "dense-master-data-3",
+              "label": "行业主数据",
+              "evidence": [
+                "user-provided-reference-image"
+              ],
+              "transcription": {
+                "status": "readable",
+                "sourceBand": [
+                  1806,
+                  2192
+                ],
+                "groupLabel": "主数据"
+              }
+            }
+          ]
+        },
+        {
+          "id": "dense-g-finance",
+          "label": "财务结算中心",
+          "columns": 2,
+          "evidence": [
+            "user-provided-reference-image"
+          ],
+          "items": [
+            {
+              "id": "dense-finance-1",
+              "label": "财务管理",
+              "evidence": [
+                "user-provided-reference-image"
+              ],
+              "transcription": {
+                "status": "readable",
+                "sourceBand": [
+                  1806,
+                  2192
+                ],
+                "groupLabel": "财务结算中心"
+              }
+            },
+            {
+              "id": "dense-finance-2",
+              "label": "账户系统",
+              "evidence": [
+                "user-provided-reference-image"
+              ],
+              "transcription": {
+                "status": "readable",
+                "sourceBand": [
+                  1806,
+                  2192
+                ],
+                "groupLabel": "财务结算中心"
+              }
+            },
+            {
+              "id": "dense-finance-3",
+              "label": "清结算系统",
+              "evidence": [
+                "user-provided-reference-image"
+              ],
+              "transcription": {
+                "status": "readable",
+                "sourceBand": [
+                  1806,
+                  2192
+                ],
+                "groupLabel": "财务结算中心"
+              }
+            },
+            {
+              "id": "dense-finance-4",
+              "label": "三方支付",
+              "evidence": [
+                "user-provided-reference-image"
+              ],
+              "transcription": {
+                "status": "readable",
+                "sourceBand": [
+                  1806,
+                  2192
+                ],
+                "groupLabel": "财务结算中心"
+              }
+            },
+            {
+              "id": "dense-finance-5",
+              "label": "发票系统",
+              "evidence": [
+                "user-provided-reference-image"
+              ],
+              "transcription": {
+                "status": "readable",
+                "sourceBand": [
+                  1806,
+                  2192
+                ],
+                "groupLabel": "财务结算中心"
+              }
+            }
+          ]
+        },
+        {
+          "id": "dense-g-merchant",
+          "label": "商家中心",
+          "columns": 1,
+          "evidence": [
+            "user-provided-reference-image"
+          ],
+          "items": [
+            {
+              "id": "dense-merchant-1",
+              "label": "入驻",
+              "evidence": [
+                "user-provided-reference-image"
+              ],
+              "transcription": {
+                "status": "readable",
+                "sourceBand": [
+                  1806,
+                  2192
+                ],
+                "groupLabel": "商家中心"
+              }
+            },
+            {
+              "id": "dense-merchant-2",
+              "label": "退店",
+              "evidence": [
+                "user-provided-reference-image"
+              ],
+              "transcription": {
+                "status": "readable",
+                "sourceBand": [
+                  1806,
+                  2192
+                ],
+                "groupLabel": "商家中心"
+              }
+            },
+            {
+              "id": "dense-merchant-3",
+              "label": "商家管理",
+              "evidence": [
+                "user-provided-reference-image"
+              ],
+              "transcription": {
+                "status": "readable",
+                "sourceBand": [
+                  1806,
+                  2192
+                ],
+                "groupLabel": "商家中心"
+              }
+            }
+          ]
+        },
+        {
+          "id": "dense-g-service-market",
+          "label": "服务市场",
+          "columns": 1,
+          "evidence": [
+            "user-provided-reference-image"
+          ],
+          "items": [
+            {
+              "id": "dense-service-market-1",
+              "label": "服务管理",
+              "evidence": [
+                "user-provided-reference-image"
+              ],
+              "transcription": {
+                "status": "readable",
+                "sourceBand": [
+                  1806,
+                  2192
+                ],
+                "groupLabel": "服务市场"
+              }
+            },
+            {
+              "id": "dense-service-market-2",
+              "label": "商户管理",
+              "evidence": [
+                "user-provided-reference-image"
+              ],
+              "transcription": {
+                "status": "readable",
+                "sourceBand": [
+                  1806,
+                  2192
+                ],
+                "groupLabel": "服务市场"
+              }
+            },
+            {
+              "id": "dense-service-market-3",
+              "label": "交易管理",
+              "evidence": [
+                "user-provided-reference-image"
+              ],
+              "transcription": {
+                "status": "readable",
+                "sourceBand": [
+                  1806,
+                  2192
+                ],
+                "groupLabel": "服务市场"
+              },
+              "description": "订单/账户/服务授权"
+            }
+          ]
+        },
+        {
+          "id": "dense-g-open",
+          "label": "Open API",
+          "columns": 1,
+          "evidence": [
+            "user-provided-reference-image"
+          ],
+          "items": [
+            {
+              "id": "dense-open-1",
+              "label": "API",
+              "evidence": [
+                "user-provided-reference-image"
+              ],
+              "transcription": {
+                "status": "readable",
+                "sourceBand": [
+                  1806,
+                  2192
+                ],
+                "groupLabel": "Open API"
+              }
+            },
+            {
+              "id": "dense-open-2",
+              "label": "EDI",
+              "evidence": [
+                "user-provided-reference-image"
+              ],
+              "transcription": {
+                "status": "readable",
+                "sourceBand": [
+                  1806,
+                  2192
+                ],
+                "groupLabel": "Open API"
+              }
+            },
+            {
+              "id": "dense-open-3",
+              "label": "ISV",
+              "evidence": [
+                "user-provided-reference-image"
+              ],
+              "transcription": {
+                "status": "readable",
+                "sourceBand": [
+                  1806,
+                  2192
+                ],
+                "groupLabel": "Open API"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "sidebar": {
+    "id": "dense-sidebar-bi",
+    "label": "BI",
+    "evidence": [
+      "user-provided-reference-image"
+    ],
+    "groups": [
+      {
+        "id": "dense-bi-data",
+        "label": "数据能力",
+        "editorialLabel": true,
+        "columns": 1,
+        "evidence": [
+          "user-provided-reference-image"
+        ],
+        "items": [
+          {
+            "id": "dense-bi-data-1",
+            "label": "数据采集接入",
+            "evidence": [
+              "user-provided-reference-image"
+            ],
+            "transcription": {
+              "status": "readable",
+              "sourceBand": [
+                112,
+                2192
+              ],
+              "sourceXBand": [
+                2414,
+                2714
+              ]
+            }
+          },
+          {
+            "id": "dense-bi-data-2",
+            "label": "数据处理",
+            "evidence": [
+              "user-provided-reference-image"
+            ],
+            "transcription": {
+              "status": "readable",
+              "sourceBand": [
+                112,
+                2192
+              ],
+              "sourceXBand": [
+                2414,
+                2714
+              ]
+            }
+          },
+          {
+            "id": "dense-bi-data-3",
+            "label": "数据应用",
+            "evidence": [
+              "user-provided-reference-image"
+            ],
+            "transcription": {
+              "status": "readable",
+              "sourceBand": [
+                112,
+                2192
+              ],
+              "sourceXBand": [
+                2414,
+                2714
+              ]
+            }
+          },
+          {
+            "id": "dense-bi-data-4",
+            "label": "数据管理",
+            "evidence": [
+              "user-provided-reference-image"
+            ],
+            "transcription": {
+              "status": "readable",
+              "sourceBand": [
+                112,
+                2192
+              ],
+              "sourceXBand": [
+                2414,
+                2714
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "id": "dense-bi-insight",
+        "label": "分析与监控",
+        "editorialLabel": true,
+        "columns": 1,
+        "evidence": [
+          "user-provided-reference-image"
+        ],
+        "items": [
+          {
+            "id": "dense-bi-insight-1",
+            "label": "实时监控",
+            "evidence": [
+              "user-provided-reference-image"
+            ],
+            "transcription": {
+              "status": "readable",
+              "sourceBand": [
+                112,
+                2192
+              ],
+              "sourceXBand": [
+                2414,
+                2714
+              ]
+            }
+          },
+          {
+            "id": "dense-bi-insight-2",
+            "label": "流量分析",
+            "evidence": [
+              "user-provided-reference-image"
+            ],
+            "transcription": {
+              "status": "readable",
+              "sourceBand": [
+                112,
+                2192
+              ],
+              "sourceXBand": [
+                2414,
+                2714
+              ]
+            }
+          },
+          {
+            "id": "dense-bi-insight-3",
+            "label": "交易分析",
+            "evidence": [
+              "user-provided-reference-image"
+            ],
+            "transcription": {
+              "status": "readable",
+              "sourceBand": [
+                112,
+                2192
+              ],
+              "sourceXBand": [
+                2414,
+                2714
+              ]
+            }
+          },
+          {
+            "id": "dense-bi-insight-4",
+            "label": "营销分析",
+            "evidence": [
+              "user-provided-reference-image"
+            ],
+            "transcription": {
+              "status": "readable",
+              "sourceBand": [
+                112,
+                2192
+              ],
+              "sourceXBand": [
+                2414,
+                2714
+              ]
+            }
+          },
+          {
+            "id": "dense-bi-insight-5",
+            "label": "物流分析",
+            "evidence": [
+              "user-provided-reference-image"
+            ],
+            "transcription": {
+              "status": "readable",
+              "sourceBand": [
+                112,
+                2192
+              ],
+              "sourceXBand": [
+                2414,
+                2714
+              ]
+            }
+          },
+          {
+            "id": "dense-bi-insight-6",
+            "label": "财务分析",
+            "evidence": [
+              "user-provided-reference-image"
+            ],
+            "transcription": {
+              "status": "readable",
+              "sourceBand": [
+                112,
+                2192
+              ],
+              "sourceXBand": [
+                2414,
+                2714
+              ]
+            }
+          },
+          {
+            "id": "dense-bi-insight-7",
+            "label": "业务报表",
+            "evidence": [
+              "user-provided-reference-image"
+            ],
+            "transcription": {
+              "status": "readable",
+              "sourceBand": [
+                112,
+                2192
+              ],
+              "sourceXBand": [
+                2414,
+                2714
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "relations": [],
+  "sourceClassification": "user-provided-public-tutorial-reference-not-enterprise-production",
+  "presentation": {
+    "preferred": "horizontal-business-layers",
+    "withinLayer": "capability-matrix",
+    "sidebar": "cross-cutting-bi",
+    "defaultStyle": "koala-orange",
+    "preserveCenterGroups": true,
+    "preserveOriginalItemOrder": true
+  },
+  "transcriptionSummary": {
+    "totalCards": 110,
+    "businessCards": 99,
+    "biCards": 11,
+    "allReadableLabelsCaptured": true,
+    "uncertain": [],
+    "sourceIdentityPendingRootConfirmation": false,
+    "exclusions": [
+      "原图水印、布局箭头、几何边框、层/组标题不重复计为能力卡片。",
+      "未抄原文正文。",
+      "布局箭头只记为原图视觉元素，未经明确调用/时序证据不转成业务关系边。"
+    ],
+    "verbatimSourceCautions": [
+      {
+        "itemId": "dense-order-model-1",
+        "note": "原图将订单号/类型/用户/发票列在“可变信息”下，按图保留；不是确认所有这些字段在真实业务中可以变更。"
+      },
+      {
+        "itemId": "dense-order-model-2",
+        "note": "原图将订单标签/状态/配送列在“不变信息”下并以省略号结尾，按图保留，不推断省略内容。"
+      },
+      {
+        "itemId": "dense-pricing-1",
+        "note": "原图小字末尾为分隔点，按可见“零售/批发/渠道/促销/会员·”记录，不补后续类别。"
+      }
+    ]
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "type": "usecase",
+  "title": "X-usecase-two-optional-extensions",
+  "question": "保留明确分组以及多关系或合适自环的独立语义",
+  "scope": "独立合成事实，禁止由图型猜业务",
+  "sources": {
+    "facts": {
+      "text": "付款人在支付系统边界外，参与处理付款。额外身份核验是可选扩展用例，向处理付款有两个独立扩展关系：高额付款时在金额确认扩展点触发，跨境付款时在跨境信息确认扩展点触发；两个条件可以分别满足，不能把条件或扩展点合并。扩展点名称只作为输入文字保留，不宣称本模型验证扩展点定义。",
+      "location": "independent-synthetic-fixture:X-usecase-two-optional-extensions"
+    }
+  },
+  "nodes": [
+    {
+      "id": "payer",
+      "label": "付款人",
+      "kind": "actor",
+      "evidence": [
+        "facts"
+      ]
+    },
+    {
+      "id": "payment",
+      "label": "处理付款",
+      "kind": "usecase",
+      "evidence": [
+        "facts"
+      ],
+      "group": "payments"
+    },
+    {
+      "id": "verify",
+      "label": "额外身份核验",
+      "kind": "usecase",
+      "evidence": [
+        "facts"
+      ],
+      "group": "payments"
+    }
+  ],
+  "edges": [
+    {
+      "id": "participates",
+      "from": "payer",
+      "to": "payment",
+      "kind": "association",
+      "label": "办理付款",
+      "evidence": [
+        "facts"
+      ]
+    },
+    {
+      "id": "highvalue",
+      "from": "verify",
+      "to": "payment",
+      "kind": "extend",
+      "label": "条件：高额付款；扩展点：金额确认",
+      "evidence": [
+        "facts"
+      ]
+    },
+    {
+      "id": "crossborder",
+      "from": "verify",
+      "to": "payment",
+      "kind": "extend",
+      "label": "条件：跨境付款；扩展点：跨境信息确认",
+      "evidence": [
+        "facts"
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "id": "payments",
+      "label": "支付系统",
+      "evidence": [
+        "facts"
+      ]
+    }
+  ],
+  "composition": {
+    "density": "medium",
+    "focus": [
+      "payer"
+    ],
+    "direction": "DOWN",
+    "readingWidth": 3000
+  }
+}

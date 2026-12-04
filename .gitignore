@@ -1,0 +1,6 @@
+node_modules/
+.DS_Store
+diagrams/
+.diagram-check/
+*.tmp
+*.log

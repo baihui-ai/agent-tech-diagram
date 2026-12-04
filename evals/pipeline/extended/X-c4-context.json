@@ -1,0 +1,85 @@
+{
+  "version": 1,
+  "type": "c4",
+  "title": "X-c4-context",
+  "question": "完整保留明确的合成业务事实与图型符号",
+  "scope": "独立合成测试；不代表真实生产系统",
+  "sources": {
+    "facts": {
+      "text": "客户使用订单系统提交订单。订单系统调用外部支付系统完成支付；本图只展示系统和人员，不展示内部容器。",
+      "location": "independent-synthetic-fixture:X-c4-context"
+    }
+  },
+  "nodes": [
+    {
+      "id": "customer",
+      "label": "客户",
+      "kind": "person",
+      "evidence": [
+        "facts"
+      ],
+      "description": "提交订单的人"
+    },
+    {
+      "id": "orders",
+      "label": "订单系统",
+      "kind": "software-system",
+      "evidence": [
+        "facts"
+      ],
+      "description": "受理并管理订单",
+      "group": "system"
+    },
+    {
+      "id": "payment",
+      "label": "支付系统",
+      "kind": "software-system",
+      "evidence": [
+        "facts"
+      ],
+      "description": "外部支付服务",
+      "external": true
+    }
+  ],
+  "edges": [
+    {
+      "id": "cx1",
+      "to": "orders",
+      "kind": "uses",
+      "label": "提交订单",
+      "evidence": [
+        "facts"
+      ],
+      "from": "customer"
+    },
+    {
+      "id": "cx2",
+      "to": "payment",
+      "kind": "uses",
+      "label": "支付订单",
+      "evidence": [
+        "facts"
+      ],
+      "from": "orders"
+    }
+  ],
+  "groups": [
+    {
+      "id": "system",
+      "label": "订单系统范围",
+      "evidence": [
+        "facts"
+      ]
+    }
+  ],
+  "composition": {
+    "density": "medium",
+    "focus": [
+      "customer"
+    ],
+    "direction": "RIGHT",
+    "readingWidth": 1800
+  },
+  "level": "context",
+  "boundary": "system"
+}

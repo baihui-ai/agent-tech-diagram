@@ -1,0 +1,694 @@
+{
+  "version": 1,
+  "type": "gantt",
+  "title": "服务交付计划：20项任务、四泳道、显式日历依赖",
+  "question": "设计、实现、验证与发布如何按日历日依赖衔接？",
+  "scope": "完整明确的合成业务样例；不代表用户真实系统",
+  "sources": {
+    "G_Discovery": {
+      "text": "【合成事实】边界Discovery名称为需求与设计。根边界。",
+      "location": "synthetic-gallery:process/gantt/G_Discovery"
+    },
+    "G_Build": {
+      "text": "【合成事实】边界Build名称为开发与集成。根边界。",
+      "location": "synthetic-gallery:process/gantt/G_Build"
+    },
+    "G_Verify": {
+      "text": "【合成事实】边界Verify名称为验证与演练。根边界。",
+      "location": "synthetic-gallery:process/gantt/G_Verify"
+    },
+    "G_Release": {
+      "text": "【合成事实】边界Release名称为发布与交接。根边界。",
+      "location": "synthetic-gallery:process/gantt/G_Release"
+    },
+    "N_Task1": {
+      "text": "【合成事实】需求访谈的类型为task。group=Discovery；start=2026-01-05；end=2026-01-06；description=两日历天；含周末，不推断工作日历",
+      "location": "synthetic-gallery:process/gantt/N_Task1"
+    },
+    "N_Task2": {
+      "text": "【合成事实】确认验收标准的类型为task。group=Discovery；start=2026-01-07；end=2026-01-08；description=两日历天；含周末，不推断工作日历",
+      "location": "synthetic-gallery:process/gantt/N_Task2"
+    },
+    "R_E1": {
+      "text": "【合成事实】Task1 → Task2：前置交付已确认；关系类型dependency；dependencyType=FS；lag=0",
+      "location": "synthetic-gallery:process/gantt/R_E1"
+    },
+    "N_Task3": {
+      "text": "【合成事实】整理接口契约的类型为task。group=Discovery；start=2026-01-09；end=2026-01-10；description=两日历天；含周末，不推断工作日历",
+      "location": "synthetic-gallery:process/gantt/N_Task3"
+    },
+    "R_E2": {
+      "text": "【合成事实】Task2 → Task3：前置交付已确认；关系类型dependency；dependencyType=FS；lag=0",
+      "location": "synthetic-gallery:process/gantt/R_E2"
+    },
+    "N_Task4": {
+      "text": "【合成事实】评审数据模型的类型为task。group=Discovery；start=2026-01-11；end=2026-01-12；description=两日历天；含周末，不推断工作日历",
+      "location": "synthetic-gallery:process/gantt/N_Task4"
+    },
+    "R_E3": {
+      "text": "【合成事实】Task3 → Task4：前置交付已确认；关系类型dependency；dependencyType=FS；lag=0",
+      "location": "synthetic-gallery:process/gantt/R_E3"
+    },
+    "N_Task5": {
+      "text": "【合成事实】冻结技术方案的类型为task。group=Discovery；start=2026-01-13；end=2026-01-14；description=两日历天；含周末，不推断工作日历",
+      "location": "synthetic-gallery:process/gantt/N_Task5"
+    },
+    "R_E4": {
+      "text": "【合成事实】Task4 → Task5：前置交付已确认；关系类型dependency；dependencyType=FS；lag=0",
+      "location": "synthetic-gallery:process/gantt/R_E4"
+    },
+    "N_Task6": {
+      "text": "【合成事实】搭建应用骨架的类型为task。group=Build；start=2026-01-15；end=2026-01-16；description=两日历天；含周末，不推断工作日历",
+      "location": "synthetic-gallery:process/gantt/N_Task6"
+    },
+    "R_E5": {
+      "text": "【合成事实】Task5 → Task6：前置交付已确认；关系类型dependency；dependencyType=FS；lag=0",
+      "location": "synthetic-gallery:process/gantt/R_E5"
+    },
+    "N_Task7": {
+      "text": "【合成事实】实现订单接口的类型为task。group=Build；start=2026-01-17；end=2026-01-18；description=两日历天；含周末，不推断工作日历",
+      "location": "synthetic-gallery:process/gantt/N_Task7"
+    },
+    "R_E6": {
+      "text": "【合成事实】Task6 → Task7：前置交付已确认；关系类型dependency；dependencyType=FS；lag=0",
+      "location": "synthetic-gallery:process/gantt/R_E6"
+    },
+    "N_Task8": {
+      "text": "【合成事实】实现库存适配的类型为task。group=Build；start=2026-01-19；end=2026-01-20；description=两日历天；含周末，不推断工作日历",
+      "location": "synthetic-gallery:process/gantt/N_Task8"
+    },
+    "R_E7": {
+      "text": "【合成事实】Task7 → Task8：前置交付已确认；关系类型dependency；dependencyType=FS；lag=0",
+      "location": "synthetic-gallery:process/gantt/R_E7"
+    },
+    "N_Task9": {
+      "text": "【合成事实】实现支付适配的类型为task。group=Build；start=2026-01-21；end=2026-01-22；description=两日历天；含周末，不推断工作日历",
+      "location": "synthetic-gallery:process/gantt/N_Task9"
+    },
+    "R_E8": {
+      "text": "【合成事实】Task8 → Task9：前置交付已确认；关系类型dependency；dependencyType=FS；lag=0",
+      "location": "synthetic-gallery:process/gantt/R_E8"
+    },
+    "N_Task10": {
+      "text": "【合成事实】完成端到端集成的类型为task。group=Build；start=2026-01-23；end=2026-01-24；description=两日历天；含周末，不推断工作日历",
+      "location": "synthetic-gallery:process/gantt/N_Task10"
+    },
+    "R_E9": {
+      "text": "【合成事实】Task9 → Task10：前置交付已确认；关系类型dependency；dependencyType=FS；lag=0",
+      "location": "synthetic-gallery:process/gantt/R_E9"
+    },
+    "N_Task11": {
+      "text": "【合成事实】准备验收数据的类型为task。group=Verify；start=2026-01-25；end=2026-01-26；description=两日历天；含周末，不推断工作日历",
+      "location": "synthetic-gallery:process/gantt/N_Task11"
+    },
+    "R_E10": {
+      "text": "【合成事实】Task10 → Task11：前置交付已确认；关系类型dependency；dependencyType=FS；lag=0",
+      "location": "synthetic-gallery:process/gantt/R_E10"
+    },
+    "N_Task12": {
+      "text": "【合成事实】执行功能验收的类型为task。group=Verify；start=2026-01-27；end=2026-01-28；description=两日历天；含周末，不推断工作日历",
+      "location": "synthetic-gallery:process/gantt/N_Task12"
+    },
+    "R_E11": {
+      "text": "【合成事实】Task11 → Task12：前置交付已确认；关系类型dependency；dependencyType=FS；lag=0",
+      "location": "synthetic-gallery:process/gantt/R_E11"
+    },
+    "N_Task13": {
+      "text": "【合成事实】执行故障演练的类型为task。group=Verify；start=2026-01-29；end=2026-01-30；description=两日历天；含周末，不推断工作日历",
+      "location": "synthetic-gallery:process/gantt/N_Task13"
+    },
+    "R_E12": {
+      "text": "【合成事实】Task12 → Task13：前置交付已确认；关系类型dependency；dependencyType=FS；lag=0",
+      "location": "synthetic-gallery:process/gantt/R_E12"
+    },
+    "N_Task14": {
+      "text": "【合成事实】修复验收问题的类型为task。group=Verify；start=2026-01-31；end=2026-02-01；description=两日历天；含周末，不推断工作日历",
+      "location": "synthetic-gallery:process/gantt/N_Task14"
+    },
+    "R_E13": {
+      "text": "【合成事实】Task13 → Task14：前置交付已确认；关系类型dependency；dependencyType=FS；lag=0",
+      "location": "synthetic-gallery:process/gantt/R_E13"
+    },
+    "N_Task15": {
+      "text": "【合成事实】回归验证的类型为task。group=Verify；start=2026-02-02；end=2026-02-03；description=两日历天；含周末，不推断工作日历",
+      "location": "synthetic-gallery:process/gantt/N_Task15"
+    },
+    "R_E14": {
+      "text": "【合成事实】Task14 → Task15：前置交付已确认；关系类型dependency；dependencyType=FS；lag=0",
+      "location": "synthetic-gallery:process/gantt/R_E14"
+    },
+    "N_Task16": {
+      "text": "【合成事实】准备发布包的类型为task。group=Release；start=2026-02-04；end=2026-02-05；description=两日历天；含周末，不推断工作日历",
+      "location": "synthetic-gallery:process/gantt/N_Task16"
+    },
+    "R_E15": {
+      "text": "【合成事实】Task15 → Task16：前置交付已确认；关系类型dependency；dependencyType=FS；lag=0",
+      "location": "synthetic-gallery:process/gantt/R_E15"
+    },
+    "N_Task17": {
+      "text": "【合成事实】演练回退流程的类型为task。group=Release；start=2026-02-06；end=2026-02-07；description=两日历天；含周末，不推断工作日历",
+      "location": "synthetic-gallery:process/gantt/N_Task17"
+    },
+    "R_E16": {
+      "text": "【合成事实】Task16 → Task17：前置交付已确认；关系类型dependency；dependencyType=FS；lag=0",
+      "location": "synthetic-gallery:process/gantt/R_E16"
+    },
+    "N_Task18": {
+      "text": "【合成事实】执行发布检查的类型为task。group=Release；start=2026-02-08；end=2026-02-09；description=两日历天；含周末，不推断工作日历",
+      "location": "synthetic-gallery:process/gantt/N_Task18"
+    },
+    "R_E17": {
+      "text": "【合成事实】Task17 → Task18：前置交付已确认；关系类型dependency；dependencyType=FS；lag=0",
+      "location": "synthetic-gallery:process/gantt/R_E17"
+    },
+    "N_Task19": {
+      "text": "【合成事实】发布与观察的类型为task。group=Release；start=2026-02-10；end=2026-02-11；description=两日历天；含周末，不推断工作日历",
+      "location": "synthetic-gallery:process/gantt/N_Task19"
+    },
+    "R_E18": {
+      "text": "【合成事实】Task18 → Task19：前置交付已确认；关系类型dependency；dependencyType=FS；lag=0",
+      "location": "synthetic-gallery:process/gantt/R_E18"
+    },
+    "N_Task20": {
+      "text": "【合成事实】完成运营交接的类型为task。group=Release；start=2026-02-12；end=2026-02-13；description=两日历天；含周末，不推断工作日历",
+      "location": "synthetic-gallery:process/gantt/N_Task20"
+    },
+    "R_E19": {
+      "text": "【合成事实】Task19 → Task20：前置交付已确认；关系类型dependency；dependencyType=FS；lag=0",
+      "location": "synthetic-gallery:process/gantt/R_E19"
+    }
+  },
+  "nodes": [
+    {
+      "id": "Task1",
+      "label": "需求访谈",
+      "kind": "task",
+      "evidence": [
+        "N_Task1"
+      ],
+      "group": "Discovery",
+      "start": "2026-01-05",
+      "end": "2026-01-06",
+      "description": "两日历天；含周末，不推断工作日历"
+    },
+    {
+      "id": "Task2",
+      "label": "确认验收标准",
+      "kind": "task",
+      "evidence": [
+        "N_Task2"
+      ],
+      "group": "Discovery",
+      "start": "2026-01-07",
+      "end": "2026-01-08",
+      "description": "两日历天；含周末，不推断工作日历"
+    },
+    {
+      "id": "Task3",
+      "label": "整理接口契约",
+      "kind": "task",
+      "evidence": [
+        "N_Task3"
+      ],
+      "group": "Discovery",
+      "start": "2026-01-09",
+      "end": "2026-01-10",
+      "description": "两日历天；含周末，不推断工作日历"
+    },
+    {
+      "id": "Task4",
+      "label": "评审数据模型",
+      "kind": "task",
+      "evidence": [
+        "N_Task4"
+      ],
+      "group": "Discovery",
+      "start": "2026-01-11",
+      "end": "2026-01-12",
+      "description": "两日历天；含周末，不推断工作日历"
+    },
+    {
+      "id": "Task5",
+      "label": "冻结技术方案",
+      "kind": "task",
+      "evidence": [
+        "N_Task5"
+      ],
+      "group": "Discovery",
+      "start": "2026-01-13",
+      "end": "2026-01-14",
+      "description": "两日历天；含周末，不推断工作日历"
+    },
+    {
+      "id": "Task6",
+      "label": "搭建应用骨架",
+      "kind": "task",
+      "evidence": [
+        "N_Task6"
+      ],
+      "group": "Build",
+      "start": "2026-01-15",
+      "end": "2026-01-16",
+      "description": "两日历天；含周末，不推断工作日历"
+    },
+    {
+      "id": "Task7",
+      "label": "实现订单接口",
+      "kind": "task",
+      "evidence": [
+        "N_Task7"
+      ],
+      "group": "Build",
+      "start": "2026-01-17",
+      "end": "2026-01-18",
+      "description": "两日历天；含周末，不推断工作日历"
+    },
+    {
+      "id": "Task8",
+      "label": "实现库存适配",
+      "kind": "task",
+      "evidence": [
+        "N_Task8"
+      ],
+      "group": "Build",
+      "start": "2026-01-19",
+      "end": "2026-01-20",
+      "description": "两日历天；含周末，不推断工作日历"
+    },
+    {
+      "id": "Task9",
+      "label": "实现支付适配",
+      "kind": "task",
+      "evidence": [
+        "N_Task9"
+      ],
+      "group": "Build",
+      "start": "2026-01-21",
+      "end": "2026-01-22",
+      "description": "两日历天；含周末，不推断工作日历"
+    },
+    {
+      "id": "Task10",
+      "label": "完成端到端集成",
+      "kind": "task",
+      "evidence": [
+        "N_Task10"
+      ],
+      "group": "Build",
+      "start": "2026-01-23",
+      "end": "2026-01-24",
+      "description": "两日历天；含周末，不推断工作日历"
+    },
+    {
+      "id": "Task11",
+      "label": "准备验收数据",
+      "kind": "task",
+      "evidence": [
+        "N_Task11"
+      ],
+      "group": "Verify",
+      "start": "2026-01-25",
+      "end": "2026-01-26",
+      "description": "两日历天；含周末，不推断工作日历"
+    },
+    {
+      "id": "Task12",
+      "label": "执行功能验收",
+      "kind": "task",
+      "evidence": [
+        "N_Task12"
+      ],
+      "group": "Verify",
+      "start": "2026-01-27",
+      "end": "2026-01-28",
+      "description": "两日历天；含周末，不推断工作日历"
+    },
+    {
+      "id": "Task13",
+      "label": "执行故障演练",
+      "kind": "task",
+      "evidence": [
+        "N_Task13"
+      ],
+      "group": "Verify",
+      "start": "2026-01-29",
+      "end": "2026-01-30",
+      "description": "两日历天；含周末，不推断工作日历"
+    },
+    {
+      "id": "Task14",
+      "label": "修复验收问题",
+      "kind": "task",
+      "evidence": [
+        "N_Task14"
+      ],
+      "group": "Verify",
+      "start": "2026-01-31",
+      "end": "2026-02-01",
+      "description": "两日历天；含周末，不推断工作日历"
+    },
+    {
+      "id": "Task15",
+      "label": "回归验证",
+      "kind": "task",
+      "evidence": [
+        "N_Task15"
+      ],
+      "group": "Verify",
+      "start": "2026-02-02",
+      "end": "2026-02-03",
+      "description": "两日历天；含周末，不推断工作日历"
+    },
+    {
+      "id": "Task16",
+      "label": "准备发布包",
+      "kind": "task",
+      "evidence": [
+        "N_Task16"
+      ],
+      "group": "Release",
+      "start": "2026-02-04",
+      "end": "2026-02-05",
+      "description": "两日历天；含周末，不推断工作日历"
+    },
+    {
+      "id": "Task17",
+      "label": "演练回退流程",
+      "kind": "task",
+      "evidence": [
+        "N_Task17"
+      ],
+      "group": "Release",
+      "start": "2026-02-06",
+      "end": "2026-02-07",
+      "description": "两日历天；含周末，不推断工作日历"
+    },
+    {
+      "id": "Task18",
+      "label": "执行发布检查",
+      "kind": "task",
+      "evidence": [
+        "N_Task18"
+      ],
+      "group": "Release",
+      "start": "2026-02-08",
+      "end": "2026-02-09",
+      "description": "两日历天；含周末，不推断工作日历"
+    },
+    {
+      "id": "Task19",
+      "label": "发布与观察",
+      "kind": "task",
+      "evidence": [
+        "N_Task19"
+      ],
+      "group": "Release",
+      "start": "2026-02-10",
+      "end": "2026-02-11",
+      "description": "两日历天；含周末，不推断工作日历"
+    },
+    {
+      "id": "Task20",
+      "label": "完成运营交接",
+      "kind": "task",
+      "evidence": [
+        "N_Task20"
+      ],
+      "group": "Release",
+      "start": "2026-02-12",
+      "end": "2026-02-13",
+      "description": "两日历天；含周末，不推断工作日历"
+    }
+  ],
+  "edges": [
+    {
+      "id": "E1",
+      "to": "Task2",
+      "label": "前置交付已确认",
+      "kind": "dependency",
+      "evidence": [
+        "R_E1"
+      ],
+      "dependencyType": "FS",
+      "lag": 0,
+      "from": "Task1"
+    },
+    {
+      "id": "E2",
+      "to": "Task3",
+      "label": "前置交付已确认",
+      "kind": "dependency",
+      "evidence": [
+        "R_E2"
+      ],
+      "dependencyType": "FS",
+      "lag": 0,
+      "from": "Task2"
+    },
+    {
+      "id": "E3",
+      "to": "Task4",
+      "label": "前置交付已确认",
+      "kind": "dependency",
+      "evidence": [
+        "R_E3"
+      ],
+      "dependencyType": "FS",
+      "lag": 0,
+      "from": "Task3"
+    },
+    {
+      "id": "E4",
+      "to": "Task5",
+      "label": "前置交付已确认",
+      "kind": "dependency",
+      "evidence": [
+        "R_E4"
+      ],
+      "dependencyType": "FS",
+      "lag": 0,
+      "from": "Task4"
+    },
+    {
+      "id": "E5",
+      "to": "Task6",
+      "label": "前置交付已确认",
+      "kind": "dependency",
+      "evidence": [
+        "R_E5"
+      ],
+      "dependencyType": "FS",
+      "lag": 0,
+      "from": "Task5"
+    },
+    {
+      "id": "E6",
+      "to": "Task7",
+      "label": "前置交付已确认",
+      "kind": "dependency",
+      "evidence": [
+        "R_E6"
+      ],
+      "dependencyType": "FS",
+      "lag": 0,
+      "from": "Task6"
+    },
+    {
+      "id": "E7",
+      "to": "Task8",
+      "label": "前置交付已确认",
+      "kind": "dependency",
+      "evidence": [
+        "R_E7"
+      ],
+      "dependencyType": "FS",
+      "lag": 0,
+      "from": "Task7"
+    },
+    {
+      "id": "E8",
+      "to": "Task9",
+      "label": "前置交付已确认",
+      "kind": "dependency",
+      "evidence": [
+        "R_E8"
+      ],
+      "dependencyType": "FS",
+      "lag": 0,
+      "from": "Task8"
+    },
+    {
+      "id": "E9",
+      "to": "Task10",
+      "label": "前置交付已确认",
+      "kind": "dependency",
+      "evidence": [
+        "R_E9"
+      ],
+      "dependencyType": "FS",
+      "lag": 0,
+      "from": "Task9"
+    },
+    {
+      "id": "E10",
+      "to": "Task11",
+      "label": "前置交付已确认",
+      "kind": "dependency",
+      "evidence": [
+        "R_E10"
+      ],
+      "dependencyType": "FS",
+      "lag": 0,
+      "from": "Task10"
+    },
+    {
+      "id": "E11",
+      "to": "Task12",
+      "label": "前置交付已确认",
+      "kind": "dependency",
+      "evidence": [
+        "R_E11"
+      ],
+      "dependencyType": "FS",
+      "lag": 0,
+      "from": "Task11"
+    },
+    {
+      "id": "E12",
+      "to": "Task13",
+      "label": "前置交付已确认",
+      "kind": "dependency",
+      "evidence": [
+        "R_E12"
+      ],
+      "dependencyType": "FS",
+      "lag": 0,
+      "from": "Task12"
+    },
+    {
+      "id": "E13",
+      "to": "Task14",
+      "label": "前置交付已确认",
+      "kind": "dependency",
+      "evidence": [
+        "R_E13"
+      ],
+      "dependencyType": "FS",
+      "lag": 0,
+      "from": "Task13"
+    },
+    {
+      "id": "E14",
+      "to": "Task15",
+      "label": "前置交付已确认",
+      "kind": "dependency",
+      "evidence": [
+        "R_E14"
+      ],
+      "dependencyType": "FS",
+      "lag": 0,
+      "from": "Task14"
+    },
+    {
+      "id": "E15",
+      "to": "Task16",
+      "label": "前置交付已确认",
+      "kind": "dependency",
+      "evidence": [
+        "R_E15"
+      ],
+      "dependencyType": "FS",
+      "lag": 0,
+      "from": "Task15"
+    },
+    {
+      "id": "E16",
+      "to": "Task17",
+      "label": "前置交付已确认",
+      "kind": "dependency",
+      "evidence": [
+        "R_E16"
+      ],
+      "dependencyType": "FS",
+      "lag": 0,
+      "from": "Task16"
+    },
+    {
+      "id": "E17",
+      "to": "Task18",
+      "label": "前置交付已确认",
+      "kind": "dependency",
+      "evidence": [
+        "R_E17"
+      ],
+      "dependencyType": "FS",
+      "lag": 0,
+      "from": "Task17"
+    },
+    {
+      "id": "E18",
+      "to": "Task19",
+      "label": "前置交付已确认",
+      "kind": "dependency",
+      "evidence": [
+        "R_E18"
+      ],
+      "dependencyType": "FS",
+      "lag": 0,
+      "from": "Task18"
+    },
+    {
+      "id": "E19",
+      "to": "Task20",
+      "label": "前置交付已确认",
+      "kind": "dependency",
+      "evidence": [
+        "R_E19"
+      ],
+      "dependencyType": "FS",
+      "lag": 0,
+      "from": "Task19"
+    }
+  ],
+  "groups": [
+    {
+      "id": "Discovery",
+      "label": "需求与设计",
+      "evidence": [
+        "G_Discovery"
+      ]
+    },
+    {
+      "id": "Build",
+      "label": "开发与集成",
+      "evidence": [
+        "G_Build"
+      ]
+    },
+    {
+      "id": "Verify",
+      "label": "验证与演练",
+      "evidence": [
+        "G_Verify"
+      ]
+    },
+    {
+      "id": "Release",
+      "label": "发布与交接",
+      "evidence": [
+        "G_Release"
+      ]
+    }
+  ],
+  "composition": {
+    "density": "high",
+    "readingWidth": 6000,
+    "direction": "DOWN",
+    "focus": [
+      "Task5",
+      "Task10",
+      "Task15",
+      "Task20"
+    ]
+  }
+}

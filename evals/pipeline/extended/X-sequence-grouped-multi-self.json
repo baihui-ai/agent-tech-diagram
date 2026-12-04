@@ -1,0 +1,130 @@
+{
+  "version": 1,
+  "type": "sequence",
+  "title": "X-sequence-grouped-multi-self",
+  "question": "保留明确分组以及多关系或合适自环的独立语义",
+  "scope": "独立合成事实，禁止由图型猜业务",
+  "sources": {
+    "facts": {
+      "text": "客户界面在前端边界，订单应用在后端边界。按顺序：界面同步提交订单；应用同步自调用校验订单并自返回校验通过；应用回复受理成功；之后界面同步查询订单，应用回复当前订单状态。每个return精确对应先前sync，不代表实际耗时。",
+      "location": "independent-synthetic-fixture:X-sequence-grouped-multi-self"
+    }
+  },
+  "nodes": [
+    {
+      "id": "client",
+      "label": "客户界面",
+      "kind": "actor",
+      "evidence": [
+        "facts"
+      ],
+      "group": "front",
+      "description": "提交与查询订单"
+    },
+    {
+      "id": "app",
+      "label": "订单应用",
+      "kind": "participant",
+      "evidence": [
+        "facts"
+      ],
+      "group": "back",
+      "description": "受理与返回订单"
+    }
+  ],
+  "edges": [
+    {
+      "id": "q1",
+      "from": "client",
+      "to": "app",
+      "kind": "sync",
+      "label": "提交订单",
+      "evidence": [
+        "facts"
+      ],
+      "order": 1
+    },
+    {
+      "id": "q2",
+      "from": "app",
+      "to": "app",
+      "kind": "sync",
+      "label": "校验订单",
+      "evidence": [
+        "facts"
+      ],
+      "order": 2
+    },
+    {
+      "id": "q3",
+      "from": "app",
+      "to": "app",
+      "kind": "return",
+      "label": "校验通过",
+      "evidence": [
+        "facts"
+      ],
+      "order": 3,
+      "replyTo": "q2"
+    },
+    {
+      "id": "q4",
+      "from": "app",
+      "to": "client",
+      "kind": "return",
+      "label": "受理成功",
+      "evidence": [
+        "facts"
+      ],
+      "order": 4,
+      "replyTo": "q1"
+    },
+    {
+      "id": "q5",
+      "from": "client",
+      "to": "app",
+      "kind": "sync",
+      "label": "查询订单",
+      "evidence": [
+        "facts"
+      ],
+      "order": 5
+    },
+    {
+      "id": "q6",
+      "from": "app",
+      "to": "client",
+      "kind": "return",
+      "label": "当前订单状态",
+      "evidence": [
+        "facts"
+      ],
+      "order": 6,
+      "replyTo": "q5"
+    }
+  ],
+  "groups": [
+    {
+      "id": "front",
+      "label": "前端",
+      "evidence": [
+        "facts"
+      ]
+    },
+    {
+      "id": "back",
+      "label": "后端",
+      "evidence": [
+        "facts"
+      ]
+    }
+  ],
+  "composition": {
+    "density": "medium",
+    "focus": [
+      "client"
+    ],
+    "direction": "DOWN",
+    "readingWidth": 3000
+  }
+}

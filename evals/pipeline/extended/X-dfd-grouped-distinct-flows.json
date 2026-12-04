@@ -1,0 +1,101 @@
+{
+  "version": 1,
+  "type": "dfd",
+  "title": "X-dfd-grouped-distinct-flows",
+  "question": "保留明确分组以及多关系或合适自环的独立语义",
+  "scope": "独立合成事实，禁止由图型猜业务",
+  "sources": {
+    "facts": {
+      "text": "申请人在处理域外。申请处理域内，编号1的核验加工分别接收申请人提供的申请材料和身份凭证；加工读取申请档案中的历史申请，核验后把合法申请写入申请档案。申请材料和身份凭证是独立数据流，不合并。",
+      "location": "independent-synthetic-fixture:X-dfd-grouped-distinct-flows"
+    }
+  },
+  "nodes": [
+    {
+      "id": "person",
+      "label": "申请人",
+      "kind": "external",
+      "evidence": [
+        "facts"
+      ]
+    },
+    {
+      "id": "check",
+      "label": "核验申请",
+      "kind": "process",
+      "evidence": [
+        "facts"
+      ],
+      "group": "processing",
+      "number": "1"
+    },
+    {
+      "id": "store",
+      "label": "申请档案",
+      "kind": "store",
+      "evidence": [
+        "facts"
+      ],
+      "group": "processing"
+    }
+  ],
+  "edges": [
+    {
+      "id": "material",
+      "from": "person",
+      "to": "check",
+      "kind": "data",
+      "label": "申请材料",
+      "evidence": [
+        "facts"
+      ]
+    },
+    {
+      "id": "identity",
+      "from": "person",
+      "to": "check",
+      "kind": "data",
+      "label": "身份凭证",
+      "evidence": [
+        "facts"
+      ]
+    },
+    {
+      "id": "history",
+      "from": "store",
+      "to": "check",
+      "kind": "data",
+      "label": "历史申请",
+      "evidence": [
+        "facts"
+      ]
+    },
+    {
+      "id": "save",
+      "from": "check",
+      "to": "store",
+      "kind": "data",
+      "label": "合法申请",
+      "evidence": [
+        "facts"
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "id": "processing",
+      "label": "申请处理域",
+      "evidence": [
+        "facts"
+      ]
+    }
+  ],
+  "composition": {
+    "density": "medium",
+    "focus": [
+      "person"
+    ],
+    "direction": "DOWN",
+    "readingWidth": 3000
+  }
+}

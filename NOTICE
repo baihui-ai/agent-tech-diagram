@@ -1,0 +1,13 @@
+agent-tech-diagram
+Copyright 2026 agent-tech-diagram contributors
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+Third-party components and notices:
+- libavoid-js (LGPL-2.1-or-later, separate unmodified npm dependency):
+  see references/third-party/libavoid-js/NOTICE.md and LICENSE.txt
+- WASI runtime notices:
+  see references/third-party/wasi-runtime/NOTICE.md
+- elkjs (EPL-2.0), playwright (Apache-2.0), z3-solver (MIT)
+- Icon packs (Devicon, RemixIcon, Simple Icons):
+  see assets/icons/LICENSE.*

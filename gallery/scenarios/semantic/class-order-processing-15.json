@@ -1,0 +1,485 @@
+{
+  "version": 1,
+  "type": "class",
+  "title": "订单处理类协作｜15类·六种关系（大图）",
+  "question": "领域对象、应用服务、端口与适配器如何按六类UML关系协作？",
+  "scope": "合成OO教学模型；类型与成员为明确示例，非用户项目实现",
+  "sources": {
+    "class_groups": {
+      "text": "类图分组为领域对象、应用层、端口契约、基础设施适配器、公共基类。分组只组织代码职责，不声称DDD聚合或服务部署边界。",
+      "location": "synthetic-gallery-facts:class_groups"
+    },
+    "class_order": {
+      "text": "Order为class，位于domain_objects。属性/枚举值：id: long；status: OrderStatus。方法：confirm()；cancel()。",
+      "location": "synthetic-gallery-facts:class_order"
+    },
+    "class_line": {
+      "text": "OrderLine为class，位于domain_objects。属性/枚举值：quantity: int；unitPrice: decimal。方法：subtotal()。",
+      "location": "synthetic-gallery-facts:class_line"
+    },
+    "class_money": {
+      "text": "Money为class，位于domain_objects。属性/枚举值：amount: decimal；currency: string。方法：add()。",
+      "location": "synthetic-gallery-facts:class_money"
+    },
+    "class_order_status": {
+      "text": "OrderStatus为enumeration，位于domain_objects。属性/枚举值：NEW；CONFIRMED；CANCELLED。方法：显式为空。",
+      "location": "synthetic-gallery-facts:class_order_status"
+    },
+    "class_customer": {
+      "text": "Customer为class，位于domain_objects。属性/枚举值：id: long；name: string。方法：rename()。",
+      "location": "synthetic-gallery-facts:class_customer"
+    },
+    "class_submitted": {
+      "text": "OrderSubmitted为class，位于domain_objects。属性/枚举值：orderId: long；occurredAt: timestamp。方法：eventName()。",
+      "location": "synthetic-gallery-facts:class_submitted"
+    },
+    "class_application": {
+      "text": "OrderApplicationService为class，位于application_layer。属性/枚举值：显式为空。方法：create()；confirm()。",
+      "location": "synthetic-gallery-facts:class_application"
+    },
+    "class_command": {
+      "text": "CreateOrderCommand为class，位于application_layer。属性/枚举值：customerId: long；requestedItems: list。方法：显式为空。",
+      "location": "synthetic-gallery-facts:class_command"
+    },
+    "class_repository": {
+      "text": "OrderRepository为interface，位于ports。属性/枚举值：显式为空。方法：load()；save()。",
+      "location": "synthetic-gallery-facts:class_repository"
+    },
+    "class_payment_port": {
+      "text": "PaymentPort为interface，位于ports。属性/枚举值：显式为空。方法：authorize()。",
+      "location": "synthetic-gallery-facts:class_payment_port"
+    },
+    "class_event_contract": {
+      "text": "DomainEvent为interface，位于ports。属性/枚举值：显式为空。方法：eventName()。",
+      "location": "synthetic-gallery-facts:class_event_contract"
+    },
+    "class_jdbc_repository": {
+      "text": "JdbcOrderRepository为class，位于adapters。属性/枚举值：显式为空。方法：load()；save()。",
+      "location": "synthetic-gallery-facts:class_jdbc_repository"
+    },
+    "class_payment_adapter": {
+      "text": "PaymentGatewayAdapter为class，位于adapters。属性/枚举值：显式为空。方法：authorize()。",
+      "location": "synthetic-gallery-facts:class_payment_adapter"
+    },
+    "class_connections": {
+      "text": "ConnectionProvider为interface，位于adapters。属性/枚举值：显式为空。方法：open()。",
+      "location": "synthetic-gallery-facts:class_connections"
+    },
+    "class_auditable": {
+      "text": "Auditable为abstract，位于common_base。属性/枚举值：createdAt: timestamp。方法：touch()。",
+      "location": "synthetic-gallery-facts:class_auditable"
+    },
+    "class_relations": {
+      "text": "仅声明以下14条关系：order→auditable，inheritance，继承审计基类；customer→auditable，inheritance，继承审计基类；jdbc_repository→repository，realization，实现仓储端口；payment_adapter→payment_port，realization，实现支付端口；submitted→event_contract，realization，实现事件契约；order→line，composition，订单整体拥有明细；order→money，composition，订单整体拥有金额；order→customer，association，关联下单客户；order→order_status，association，使用订单状态；application→repository，aggregation，聚合外部注入仓储；application→payment_port，aggregation，聚合外部注入支付端口；application→command，dependency，读取创建指令；application→submitted，dependency，创建已提交事件；jdbc_repository→connections，dependency，请求数据库连接。组合from是生命周期整体；聚合from是协作对象整体，仓储/支付端口实例由外部注入且生命周期独立可共享；继承/实现to为父类/接口。属性类型名称不隐含增加未列出的关系。",
+      "location": "synthetic-gallery-facts:class_relations"
+    }
+  },
+  "nodes": [
+    {
+      "id": "order",
+      "label": "Order",
+      "kind": "class",
+      "evidence": [
+        "class_order"
+      ],
+      "group": "domain_objects",
+      "attributes": [
+        "id: long",
+        "status: OrderStatus"
+      ],
+      "methods": [
+        "confirm()",
+        "cancel()"
+      ]
+    },
+    {
+      "id": "line",
+      "label": "OrderLine",
+      "kind": "class",
+      "evidence": [
+        "class_line"
+      ],
+      "group": "domain_objects",
+      "attributes": [
+        "quantity: int",
+        "unitPrice: decimal"
+      ],
+      "methods": [
+        "subtotal()"
+      ]
+    },
+    {
+      "id": "money",
+      "label": "Money",
+      "kind": "class",
+      "evidence": [
+        "class_money"
+      ],
+      "group": "domain_objects",
+      "attributes": [
+        "amount: decimal",
+        "currency: string"
+      ],
+      "methods": [
+        "add()"
+      ]
+    },
+    {
+      "id": "order_status",
+      "label": "OrderStatus",
+      "kind": "enumeration",
+      "evidence": [
+        "class_order_status"
+      ],
+      "group": "domain_objects",
+      "attributes": [
+        "NEW",
+        "CONFIRMED",
+        "CANCELLED"
+      ],
+      "methods": []
+    },
+    {
+      "id": "customer",
+      "label": "Customer",
+      "kind": "class",
+      "evidence": [
+        "class_customer"
+      ],
+      "group": "domain_objects",
+      "attributes": [
+        "id: long",
+        "name: string"
+      ],
+      "methods": [
+        "rename()"
+      ]
+    },
+    {
+      "id": "submitted",
+      "label": "OrderSubmitted",
+      "kind": "class",
+      "evidence": [
+        "class_submitted"
+      ],
+      "group": "domain_objects",
+      "attributes": [
+        "orderId: long",
+        "occurredAt: timestamp"
+      ],
+      "methods": [
+        "eventName()"
+      ]
+    },
+    {
+      "id": "application",
+      "label": "OrderApplicationService",
+      "kind": "class",
+      "evidence": [
+        "class_application"
+      ],
+      "group": "application_layer",
+      "attributes": [],
+      "methods": [
+        "create()",
+        "confirm()"
+      ]
+    },
+    {
+      "id": "command",
+      "label": "CreateOrderCommand",
+      "kind": "class",
+      "evidence": [
+        "class_command"
+      ],
+      "group": "application_layer",
+      "attributes": [
+        "customerId: long",
+        "requestedItems: list"
+      ],
+      "methods": []
+    },
+    {
+      "id": "repository",
+      "label": "OrderRepository",
+      "kind": "interface",
+      "evidence": [
+        "class_repository"
+      ],
+      "group": "ports",
+      "attributes": [],
+      "methods": [
+        "load()",
+        "save()"
+      ]
+    },
+    {
+      "id": "payment_port",
+      "label": "PaymentPort",
+      "kind": "interface",
+      "evidence": [
+        "class_payment_port"
+      ],
+      "group": "ports",
+      "attributes": [],
+      "methods": [
+        "authorize()"
+      ]
+    },
+    {
+      "id": "event_contract",
+      "label": "DomainEvent",
+      "kind": "interface",
+      "evidence": [
+        "class_event_contract"
+      ],
+      "group": "ports",
+      "attributes": [],
+      "methods": [
+        "eventName()"
+      ]
+    },
+    {
+      "id": "jdbc_repository",
+      "label": "JdbcOrderRepository",
+      "kind": "class",
+      "evidence": [
+        "class_jdbc_repository"
+      ],
+      "group": "adapters",
+      "attributes": [],
+      "methods": [
+        "load()",
+        "save()"
+      ]
+    },
+    {
+      "id": "payment_adapter",
+      "label": "PaymentGatewayAdapter",
+      "kind": "class",
+      "evidence": [
+        "class_payment_adapter"
+      ],
+      "group": "adapters",
+      "attributes": [],
+      "methods": [
+        "authorize()"
+      ]
+    },
+    {
+      "id": "connections",
+      "label": "ConnectionProvider",
+      "kind": "interface",
+      "evidence": [
+        "class_connections"
+      ],
+      "group": "adapters",
+      "attributes": [],
+      "methods": [
+        "open()"
+      ]
+    },
+    {
+      "id": "auditable",
+      "label": "Auditable",
+      "kind": "abstract",
+      "evidence": [
+        "class_auditable"
+      ],
+      "group": "common_base",
+      "attributes": [
+        "createdAt: timestamp"
+      ],
+      "methods": [
+        "touch()"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "classrel_0",
+      "from": "order",
+      "to": "auditable",
+      "kind": "inheritance",
+      "label": "继承审计基类",
+      "evidence": [
+        "class_relations"
+      ]
+    },
+    {
+      "id": "classrel_1",
+      "from": "customer",
+      "to": "auditable",
+      "kind": "inheritance",
+      "label": "继承审计基类",
+      "evidence": [
+        "class_relations"
+      ]
+    },
+    {
+      "id": "classrel_2",
+      "from": "jdbc_repository",
+      "to": "repository",
+      "kind": "realization",
+      "label": "实现仓储端口",
+      "evidence": [
+        "class_relations"
+      ]
+    },
+    {
+      "id": "classrel_3",
+      "from": "payment_adapter",
+      "to": "payment_port",
+      "kind": "realization",
+      "label": "实现支付端口",
+      "evidence": [
+        "class_relations"
+      ]
+    },
+    {
+      "id": "classrel_4",
+      "from": "submitted",
+      "to": "event_contract",
+      "kind": "realization",
+      "label": "实现事件契约",
+      "evidence": [
+        "class_relations"
+      ]
+    },
+    {
+      "id": "classrel_5",
+      "from": "order",
+      "to": "line",
+      "kind": "composition",
+      "label": "订单整体拥有明细",
+      "evidence": [
+        "class_relations"
+      ]
+    },
+    {
+      "id": "classrel_6",
+      "from": "order",
+      "to": "money",
+      "kind": "composition",
+      "label": "订单整体拥有金额",
+      "evidence": [
+        "class_relations"
+      ]
+    },
+    {
+      "id": "classrel_7",
+      "from": "order",
+      "to": "customer",
+      "kind": "association",
+      "label": "关联下单客户",
+      "evidence": [
+        "class_relations"
+      ]
+    },
+    {
+      "id": "classrel_8",
+      "from": "order",
+      "to": "order_status",
+      "kind": "association",
+      "label": "使用订单状态",
+      "evidence": [
+        "class_relations"
+      ]
+    },
+    {
+      "id": "classrel_9",
+      "from": "application",
+      "to": "repository",
+      "kind": "aggregation",
+      "label": "聚合外部注入仓储",
+      "evidence": [
+        "class_relations"
+      ]
+    },
+    {
+      "id": "classrel_10",
+      "from": "application",
+      "to": "payment_port",
+      "kind": "aggregation",
+      "label": "聚合外部注入支付端口",
+      "evidence": [
+        "class_relations"
+      ]
+    },
+    {
+      "id": "classrel_11",
+      "from": "application",
+      "to": "command",
+      "kind": "dependency",
+      "label": "读取创建指令",
+      "evidence": [
+        "class_relations"
+      ]
+    },
+    {
+      "id": "classrel_12",
+      "from": "application",
+      "to": "submitted",
+      "kind": "dependency",
+      "label": "创建已提交事件",
+      "evidence": [
+        "class_relations"
+      ]
+    },
+    {
+      "id": "classrel_13",
+      "from": "jdbc_repository",
+      "to": "connections",
+      "kind": "dependency",
+      "label": "请求数据库连接",
+      "evidence": [
+        "class_relations"
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "id": "domain_objects",
+      "label": "领域对象",
+      "evidence": [
+        "class_groups"
+      ]
+    },
+    {
+      "id": "application_layer",
+      "label": "应用层",
+      "evidence": [
+        "class_groups"
+      ]
+    },
+    {
+      "id": "ports",
+      "label": "端口契约",
+      "evidence": [
+        "class_groups"
+      ]
+    },
+    {
+      "id": "adapters",
+      "label": "基础设施适配器",
+      "evidence": [
+        "class_groups"
+      ]
+    },
+    {
+      "id": "common_base",
+      "label": "公共基类",
+      "evidence": [
+        "class_groups"
+      ]
+    }
+  ],
+  "composition": {
+    "density": "high",
+    "focus": [
+      "order"
+    ],
+    "direction": "RIGHT",
+    "readingWidth": 6000
+  }
+}

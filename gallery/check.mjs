@@ -1,0 +1,21 @@
+#!/usr/bin/env node
+import assert from 'node:assert/strict';
+import {readFile,mkdir,writeFile} from 'node:fs/promises';
+import {resolve} from 'node:path';
+import {createHash} from 'node:crypto';
+import {parseArgs} from 'node:util';
+import {renderDiagram} from '../scripts/diagram.mjs';
+import {validateModel} from '../scripts/model.mjs';
+import {layoutModel} from '../scripts/layout.mjs';
+import {auditLayout,QualityBrowser} from '../scripts/quality.mjs';
+import {animatedSvg} from './motion.mjs';
+const {values}=parseArgs({options:{out:{type:'string'}}}),out=resolve(values.out??'diagrams/gallery-checks');await mkdir(out,{recursive:true});const browser=await QualityBrowser.create(),checks=[];
+async function check(name,fn){try{checks.push({name,status:'passed',evidence:await fn()});}catch(e){checks.push({name,status:'failed',error:String(e.stack)});}}
+try{for(const file of ['business/partial-refund','semantic/class-order-processing-15']){const raw=JSON.parse(await readFile(new URL('./scenarios/'+file+'.json',import.meta.url))),m=validateModel({...raw,composition:{...raw.composition,crossings:'bridge',minFontSize:12}}).model,l=await layoutModel(m);let svg;
+await check(file+'显式安全桥与完整内容',async()=>{assert(auditLayout(m,l).ok);const r=await renderDiagram(m,resolve(out,file.split('/').at(-1)),{png:true,qualityBrowser:browser});assert(r.ok,JSON.stringify(r.errors));svg=await readFile(r.output.svg,'utf8');assert(l.bridges.length>0);assert(r.visual.effectiveMinFont>=12-.001);return {bridges:l.bridges.length,report:resolve(out,file.split('/').at(-1)+'.report.json'),nodes:m.nodes.length,edges:m.edges.length};});
+for(const [name,mutate]of [['缺桥记录',x=>x.bridges=[]],['重复桥记录',x=>x.bridges.push({...x.bridges[0]})],['错交叉坐标',x=>x.bridges[0].x+=20],['遮挡文字',x=>x.edges[0].labels.push({x:x.bridges[0].x-10,y:x.bridges[0].y-10,width:30,height:30,text:'遮挡'})]])await check(file+name,async()=>{const copy=structuredClone(l);mutate(copy);assert(!auditLayout(m,copy).ok);return '拒绝';});
+if(svg)for(const [name,change]of [['漏过桥隔离',s=>s.replace(/<g data-bridge="[\s\S]*?<\/g>/g,'')],['过宽遮罩',s=>s.replace(/stroke-width="6"/g,'stroke-width="100"')],['过桥漂移',s=>s.replace(/(<g data-bridge="[^"]+")/g,'$1 transform="translate(15 0)"')]])await check(file+name,async()=>{const r=await browser.inspect(change(svg),m);assert(!r.ok);return r.findings.map(f=>f.code);});
+await check(file+'默认交叉仍拒绝',async()=>{const r=await renderDiagram(raw,resolve(out,file.split('/').at(-1)+'-default'),{qualityBrowser:browser});assert(!r.ok);assert(r.errors.some(e=>e.code==='ROUTE_CROSSING'));return '拒绝而非删边';});}
+await check('SVG动效保留静态语义且尊重减少动态',async()=>{const m=JSON.parse(await readFile(new URL('../evals/pipeline/cases/c4.json',import.meta.url))),r=await renderDiagram(m,resolve(out,'motion-source'),{style:'tech',png:true,qualityBrowser:browser});assert(r.ok);const staticSvg=await readFile(r.output.svg,'utf8'),motion=animatedSvg(staticSvg,m),page=await browser.context.newPage();try{await page.setContent(motion.svg);assert(await page.locator('.flow-cue').count()>0);const a=await page.locator('.flow-cue').first().evaluate(e=>getComputedStyle(e).strokeDashoffset);await page.waitForTimeout(120);const b=await page.locator('.flow-cue').first().evaluate(e=>getComputedStyle(e).strokeDashoffset);assert.notEqual(a,b);await page.emulateMedia({reducedMotion:'reduce'});assert.equal(await page.locator('.flow-cue').first().evaluate(e=>getComputedStyle(e).animationName),'none');assert.equal(await page.locator('.flow-cue').first().evaluate(e=>getComputedStyle(e).visibility),'hidden');assert(!staticSvg.includes('flow-cue'));await writeFile(resolve(out,'motion.svg'),motion.svg);return {animatedEdges:motion.animatedEdges,staticPng:r.output.png};}finally{await page.close();}});
+}finally{await browser.close();}
+const fingerprints={};for(const f of ['model','layout','svg','quality','diagram'])fingerprints[f]=createHash('sha256').update(await readFile(new URL('../scripts/'+f+'.mjs',import.meta.url))).digest('hex');const result={passed:checks.filter(c=>c.status==='passed').length,failed:checks.filter(c=>c.status==='failed').length,fingerprints,checks};await writeFile(resolve(out,'results.json'),JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify({out,passed:result.passed,failed:result.failed}));if(result.failed)process.exitCode=1;

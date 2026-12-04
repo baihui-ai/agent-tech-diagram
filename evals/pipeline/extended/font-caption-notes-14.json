@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "type": "class",
+  "title": "领域类",
+  "question": "核对静态文字与字号",
+  "scope": "合成排版回归",
+  "sources": {
+    "s": {
+      "text": "合成用例：订单类；标题强调、说明文字、风险说明；发生失败时重新处理。状态完成仅作已给定排版测试。",
+      "location": "synthetic:font-caption-regression"
+    }
+  },
+  "nodes": [
+    {
+      "id": "A",
+      "kind": "class",
+      "label": "订单",
+      "attributes": [],
+      "methods": [],
+      "evidence": [
+        "s"
+      ]
+    }
+  ],
+  "edges": [],
+  "groups": [],
+  "composition": {
+    "readingWidth": 4000,
+    "minFontSize": 14
+  },
+  "caption": {
+    "title": "标题强调",
+    "text": "说明文字",
+    "focus": [
+      "强调"
+    ],
+    "evidence": [
+      "s"
+    ]
+  },
+  "notes": [
+    {
+      "id": "Note1",
+      "kind": "risk",
+      "text": "风险说明",
+      "trigger": "发生失败",
+      "impact": "重新处理",
+      "evidence": [
+        "s"
+      ]
+    }
+  ]
+}

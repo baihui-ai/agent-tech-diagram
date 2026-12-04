@@ -1,0 +1,9 @@
+# Development-only visual reference screenshots & showcase (~16MB)
+# Preserved in repo for docs/audit; excluded when packaging runtime skill bundle.
+assets/*-reference.png
+assets/event-storming-cn-grouped.png
+assets/domain-model-cn-er.jpg
+showcase/
+docs/
+.diagram-check/
+diagrams/

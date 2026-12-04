@@ -1,0 +1,100 @@
+{
+  "version": 1,
+  "type": "c4",
+  "title": "X-c4-two-database-operations",
+  "question": "保留明确分组以及多关系或合适自环的独立语义",
+  "scope": "独立合成事实，禁止由图型猜业务",
+  "sources": {
+    "facts": {
+      "text": "订单系统内部有Java订单应用与PostgreSQL订单库，外部客户用HTTPS提交请求。应用用SQL写入订单，也用SQL读取订单，写入和读取是分开的两条调用意图，不合并；数据库负责订单持久化。",
+      "location": "independent-synthetic-fixture:X-c4-two-database-operations"
+    }
+  },
+  "nodes": [
+    {
+      "id": "client",
+      "label": "客户",
+      "kind": "person",
+      "evidence": [
+        "facts"
+      ],
+      "description": "提交订单的外部人员"
+    },
+    {
+      "id": "app",
+      "label": "订单应用",
+      "kind": "container",
+      "evidence": [
+        "facts"
+      ],
+      "group": "system",
+      "description": "受理并处理订单",
+      "technology": "Java"
+    },
+    {
+      "id": "db",
+      "label": "订单库",
+      "kind": "container",
+      "evidence": [
+        "facts"
+      ],
+      "group": "system",
+      "description": "持久化订单",
+      "technology": "PostgreSQL"
+    }
+  ],
+  "edges": [
+    {
+      "id": "call",
+      "from": "client",
+      "to": "app",
+      "kind": "uses",
+      "label": "提交请求",
+      "evidence": [
+        "facts"
+      ],
+      "protocol": "HTTPS"
+    },
+    {
+      "id": "write",
+      "from": "app",
+      "to": "db",
+      "kind": "uses",
+      "label": "写入订单",
+      "evidence": [
+        "facts"
+      ],
+      "protocol": "SQL"
+    },
+    {
+      "id": "read",
+      "from": "app",
+      "to": "db",
+      "kind": "uses",
+      "label": "读取订单",
+      "evidence": [
+        "facts"
+      ],
+      "protocol": "SQL"
+    }
+  ],
+  "groups": [
+    {
+      "id": "system",
+      "label": "订单系统",
+      "evidence": [
+        "facts"
+      ]
+    }
+  ],
+  "composition": {
+    "density": "medium",
+    "focus": [
+      "client"
+    ],
+    "direction": "DOWN",
+    "readingWidth": 3000
+  },
+  "level": "container",
+  "boundary": "system"
+}

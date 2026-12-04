@@ -1,0 +1,127 @@
+{
+  "version": 1,
+  "type": "flowchart",
+  "title": "X-flow-decision-loop-grouped",
+  "question": "核对分组、条件和回流或扩展方向是否完整",
+  "scope": "独立明确合成业务事实",
+  "sources": {
+    "facts": {
+      "text": "材料受理区收到待归档材料，交归档审核区判断完整性。材料目录、签名和必填字段均完整时直接归档；否则回材料受理区补齐缺失材料，然后重新审核全部材料。不得跳过核验，不新增其他分支。",
+      "location": "independent-synthetic-fixture:X-flow-decision-loop-grouped"
+    }
+  },
+  "nodes": [
+    {
+      "id": "start",
+      "label": "收到待归档材料",
+      "kind": "start",
+      "evidence": [
+        "facts"
+      ],
+      "group": "intake"
+    },
+    {
+      "id": "check",
+      "label": "材料是否满足完整性要求",
+      "kind": "decision",
+      "evidence": [
+        "facts"
+      ],
+      "group": "review"
+    },
+    {
+      "id": "fix",
+      "label": "补齐缺失材料",
+      "kind": "process",
+      "evidence": [
+        "facts"
+      ],
+      "group": "intake"
+    },
+    {
+      "id": "end",
+      "label": "材料归档完成",
+      "kind": "end",
+      "evidence": [
+        "facts"
+      ],
+      "group": "review"
+    }
+  ],
+  "edges": [
+    {
+      "id": "f1",
+      "from": "start",
+      "to": "check",
+      "kind": "flow",
+      "label": "发起完整性审核",
+      "evidence": [
+        "facts"
+      ]
+    },
+    {
+      "id": "f2",
+      "from": "check",
+      "to": "end",
+      "kind": "flow",
+      "label": "是：材料目录、签名和必填字段均完整，直接归档",
+      "evidence": [
+        "facts"
+      ]
+    },
+    {
+      "id": "f3",
+      "from": "check",
+      "to": "fix",
+      "kind": "flow",
+      "label": "否：仍存在材料缺项，返回补齐并再次送审，不允许跳过检查",
+      "evidence": [
+        "facts"
+      ]
+    },
+    {
+      "id": "f4",
+      "from": "fix",
+      "to": "check",
+      "kind": "flow",
+      "label": "补齐后重新审核全部材料",
+      "evidence": [
+        "facts"
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "id": "intake",
+      "label": "材料受理区",
+      "evidence": [
+        "facts"
+      ]
+    },
+    {
+      "id": "review",
+      "label": "归档审核区",
+      "evidence": [
+        "facts"
+      ]
+    }
+  ],
+  "composition": {
+    "density": "medium",
+    "focus": [
+      "check"
+    ],
+    "direction": "DOWN",
+    "readingWidth": 2400
+  },
+  "lockText": [
+    "收到待归档材料",
+    "材料是否满足完整性要求",
+    "补齐缺失材料",
+    "材料归档完成",
+    "发起完整性审核",
+    "是：材料目录、签名和必填字段均完整，直接归档",
+    "否：仍存在材料缺项，返回补齐并再次送审，不允许跳过检查",
+    "补齐后重新审核全部材料"
+  ]
+}

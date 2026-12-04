@@ -1,0 +1,574 @@
+{
+  "id": "public-ecommerce-capabilities",
+  "title": "自营电商能力全景｜公开教学归纳",
+  "subtitle": "依据公开教学文章重新归纳；横向业务分层与右侧BI为展示方式，不代表京东或其他企业的生产架构。",
+  "kind": "capability-map",
+  "sources": {
+    "a-front": {
+      "url": "https://www.woshipm.com/pd/5319981.html",
+      "location": "一文读懂电商产品架构 §三；§二.3，正文L197–206/L228–230",
+      "summary": "公开教学：选购与交易入口能力",
+      "text": "公开教学：选购与交易入口能力",
+      "kind": "public-tutorial",
+      "checkedAt": "2026-11-30"
+    },
+    "a-ops": {
+      "url": "https://www.woshipm.com/pd/5319981.html",
+      "location": "§二.2；§三 运营系统，正文L190–196/L232",
+      "summary": "公开教学：运营能力分类",
+      "text": "公开教学：运营能力分类",
+      "kind": "public-tutorial",
+      "checkedAt": "2026-11-30"
+    },
+    "a-order": {
+      "url": "https://www.woshipm.com/pd/5319981.html",
+      "location": "§二.3–4，正文L203–216；§三L234",
+      "summary": "公开教学：交易与寻源履约职责",
+      "text": "公开教学：交易与寻源履约职责",
+      "kind": "public-tutorial",
+      "checkedAt": "2026-11-30"
+    },
+    "a-supply": {
+      "url": "https://www.woshipm.com/pd/5319981.html",
+      "location": "§二.1/L187–189；§二.4/L215；§三L235",
+      "summary": "公开教学：采仓配能力",
+      "text": "公开教学：采仓配能力",
+      "kind": "public-tutorial",
+      "checkedAt": "2026-11-30"
+    },
+    "a-base": {
+      "url": "https://www.woshipm.com/pd/5319981.html",
+      "location": "§三 基础平台，正文L237",
+      "summary": "公开教学：共用管理平台",
+      "text": "公开教学：共用管理平台",
+      "kind": "public-tutorial",
+      "checkedAt": "2026-11-30"
+    },
+    "a-bi": {
+      "url": "https://www.woshipm.com/pd/5319981.html",
+      "location": "§三 BI系统，正文L239",
+      "summary": "公开教学：平行分析能力",
+      "text": "公开教学：平行分析能力",
+      "kind": "public-tutorial",
+      "checkedAt": "2026-11-30"
+    }
+  },
+  "layers": [
+    {
+      "id": "public-ecommerce-capabilities-l1",
+      "label": "用户选购与交易入口",
+      "evidence": [
+        "a-front"
+      ],
+      "groups": [
+        {
+          "id": "public-ecommerce-capabilities-g1-1",
+          "label": "账户入口",
+          "evidence": [
+            "a-front"
+          ],
+          "items": [
+            {
+              "id": "public-ecommerce-capabilities-n1-1-1",
+              "label": "注册与登录",
+              "evidence": [
+                "a-front"
+              ]
+            },
+            {
+              "id": "public-ecommerce-capabilities-n1-1-2",
+              "label": "个人中心",
+              "evidence": [
+                "a-front"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "public-ecommerce-capabilities-g1-2",
+          "label": "选购动线",
+          "evidence": [
+            "a-front"
+          ],
+          "items": [
+            {
+              "id": "public-ecommerce-capabilities-n1-2-1",
+              "label": "搜索",
+              "evidence": [
+                "a-front"
+              ]
+            },
+            {
+              "id": "public-ecommerce-capabilities-n1-2-2",
+              "label": "商品列表",
+              "evidence": [
+                "a-front"
+              ]
+            },
+            {
+              "id": "public-ecommerce-capabilities-n1-2-3",
+              "label": "商品详情",
+              "evidence": [
+                "a-front"
+              ]
+            },
+            {
+              "id": "public-ecommerce-capabilities-n1-2-4",
+              "label": "购物车",
+              "evidence": [
+                "a-front"
+              ]
+            },
+            {
+              "id": "public-ecommerce-capabilities-n1-2-5",
+              "label": "提单",
+              "evidence": [
+                "a-front"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "public-ecommerce-capabilities-g1-3",
+          "label": "支付入口",
+          "evidence": [
+            "a-front"
+          ],
+          "items": [
+            {
+              "id": "public-ecommerce-capabilities-n1-3-1",
+              "label": "收银台",
+              "evidence": [
+                "a-front"
+              ]
+            },
+            {
+              "id": "public-ecommerce-capabilities-n1-3-2",
+              "label": "在线支付",
+              "evidence": [
+                "a-front"
+              ]
+            },
+            {
+              "id": "public-ecommerce-capabilities-n1-3-3",
+              "label": "货到付款",
+              "evidence": [
+                "a-front"
+              ]
+            },
+            {
+              "id": "public-ecommerce-capabilities-n1-3-4",
+              "label": "对公转账",
+              "evidence": [
+                "a-front"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "public-ecommerce-capabilities-l2",
+      "label": "业务运营",
+      "evidence": [
+        "a-ops"
+      ],
+      "groups": [
+        {
+          "id": "public-ecommerce-capabilities-g2-1",
+          "label": "用户与商品",
+          "evidence": [
+            "a-ops"
+          ],
+          "items": [
+            {
+              "id": "public-ecommerce-capabilities-n2-1-1",
+              "label": "用户管理",
+              "evidence": [
+                "a-ops"
+              ]
+            },
+            {
+              "id": "public-ecommerce-capabilities-n2-1-2",
+              "label": "商品管理",
+              "evidence": [
+                "a-ops"
+              ]
+            },
+            {
+              "id": "public-ecommerce-capabilities-n2-1-3",
+              "label": "上下架",
+              "evidence": [
+                "a-ops"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "public-ecommerce-capabilities-g2-2",
+          "label": "价格与营销",
+          "evidence": [
+            "a-ops"
+          ],
+          "items": [
+            {
+              "id": "public-ecommerce-capabilities-n2-2-1",
+              "label": "销售定价",
+              "evidence": [
+                "a-ops"
+              ]
+            },
+            {
+              "id": "public-ecommerce-capabilities-n2-2-2",
+              "label": "价格中心",
+              "evidence": [
+                "a-ops"
+              ]
+            },
+            {
+              "id": "public-ecommerce-capabilities-n2-2-3",
+              "label": "促销规则",
+              "evidence": [
+                "a-ops"
+              ]
+            },
+            {
+              "id": "public-ecommerce-capabilities-n2-2-4",
+              "label": "优惠券",
+              "evidence": [
+                "a-ops"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "public-ecommerce-capabilities-g2-3",
+          "label": "内容运营",
+          "evidence": [
+            "a-ops"
+          ],
+          "items": [
+            {
+              "id": "public-ecommerce-capabilities-n2-3-1",
+              "label": "CMS专题页",
+              "evidence": [
+                "a-ops"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "public-ecommerce-capabilities-l3",
+      "label": "交易与履约编排",
+      "evidence": [
+        "a-order"
+      ],
+      "groups": [
+        {
+          "id": "public-ecommerce-capabilities-g3-1",
+          "label": "交易管理",
+          "evidence": [
+            "a-order"
+          ],
+          "items": [
+            {
+              "id": "public-ecommerce-capabilities-n3-1-1",
+              "label": "订单创建",
+              "evidence": [
+                "a-order"
+              ]
+            },
+            {
+              "id": "public-ecommerce-capabilities-n3-1-2",
+              "label": "库存预占",
+              "evidence": [
+                "a-order"
+              ]
+            },
+            {
+              "id": "public-ecommerce-capabilities-n3-1-3",
+              "label": "支付对账",
+              "evidence": [
+                "a-order"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "public-ecommerce-capabilities-g3-2",
+          "label": "寻源履约",
+          "evidence": [
+            "a-order"
+          ],
+          "items": [
+            {
+              "id": "public-ecommerce-capabilities-n3-2-1",
+              "label": "订单拆分",
+              "evidence": [
+                "a-order"
+              ]
+            },
+            {
+              "id": "public-ecommerce-capabilities-n3-2-2",
+              "label": "金额分摊",
+              "evidence": [
+                "a-order"
+              ]
+            },
+            {
+              "id": "public-ecommerce-capabilities-n3-2-3",
+              "label": "订单转移",
+              "evidence": [
+                "a-order"
+              ]
+            },
+            {
+              "id": "public-ecommerce-capabilities-n3-2-4",
+              "label": "履约控制",
+              "evidence": [
+                "a-order"
+              ]
+            },
+            {
+              "id": "public-ecommerce-capabilities-n3-2-5",
+              "label": "订单下传",
+              "evidence": [
+                "a-order"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "public-ecommerce-capabilities-l4",
+      "label": "供应链与生产",
+      "evidence": [
+        "a-supply"
+      ],
+      "groups": [
+        {
+          "id": "public-ecommerce-capabilities-g4-1",
+          "label": "采购与库存",
+          "evidence": [
+            "a-supply"
+          ],
+          "items": [
+            {
+              "id": "public-ecommerce-capabilities-n4-1-1",
+              "label": "采购订单",
+              "evidence": [
+                "a-supply"
+              ]
+            },
+            {
+              "id": "public-ecommerce-capabilities-n4-1-2",
+              "label": "供应商发货",
+              "evidence": [
+                "a-supply"
+              ]
+            },
+            {
+              "id": "public-ecommerce-capabilities-n4-1-3",
+              "label": "在途库存",
+              "evidence": [
+                "a-supply"
+              ]
+            },
+            {
+              "id": "public-ecommerce-capabilities-n4-1-4",
+              "label": "实物库存",
+              "evidence": [
+                "a-supply"
+              ]
+            },
+            {
+              "id": "public-ecommerce-capabilities-n4-1-5",
+              "label": "可售库存",
+              "evidence": [
+                "a-supply"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "public-ecommerce-capabilities-g4-2",
+          "label": "仓储与运输",
+          "evidence": [
+            "a-supply"
+          ],
+          "items": [
+            {
+              "id": "public-ecommerce-capabilities-n4-2-1",
+              "label": "WMS仓储",
+              "evidence": [
+                "a-supply"
+              ]
+            },
+            {
+              "id": "public-ecommerce-capabilities-n4-2-2",
+              "label": "拣货与复核",
+              "evidence": [
+                "a-supply"
+              ]
+            },
+            {
+              "id": "public-ecommerce-capabilities-n4-2-3",
+              "label": "打包出库",
+              "evidence": [
+                "a-supply"
+              ]
+            },
+            {
+              "id": "public-ecommerce-capabilities-n4-2-4",
+              "label": "TMS运输",
+              "evidence": [
+                "a-supply"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "public-ecommerce-capabilities-l5",
+      "label": "共用业务平台",
+      "evidence": [
+        "a-base"
+      ],
+      "groups": [
+        {
+          "id": "public-ecommerce-capabilities-g5-1",
+          "label": "组织与基础数据",
+          "evidence": [
+            "a-base"
+          ],
+          "items": [
+            {
+              "id": "public-ecommerce-capabilities-n5-1-1",
+              "label": "员工账号",
+              "evidence": [
+                "a-base"
+              ]
+            },
+            {
+              "id": "public-ecommerce-capabilities-n5-1-2",
+              "label": "主数据",
+              "evidence": [
+                "a-base"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "public-ecommerce-capabilities-g5-2",
+          "label": "经营支撑",
+          "evidence": [
+            "a-base"
+          ],
+          "items": [
+            {
+              "id": "public-ecommerce-capabilities-n5-2-1",
+              "label": "财务系统",
+              "evidence": [
+                "a-base"
+              ]
+            },
+            {
+              "id": "public-ecommerce-capabilities-n5-2-2",
+              "label": "商家管理",
+              "evidence": [
+                "a-base"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "public-ecommerce-capabilities-g5-3",
+          "label": "开放协作",
+          "evidence": [
+            "a-base"
+          ],
+          "items": [
+            {
+              "id": "public-ecommerce-capabilities-n5-3-1",
+              "label": "服务市场",
+              "evidence": [
+                "a-base"
+              ]
+            },
+            {
+              "id": "public-ecommerce-capabilities-n5-3-2",
+              "label": "开放平台",
+              "evidence": [
+                "a-base"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "relations": [],
+  "presentation": {
+    "preferred": "horizontal-business-layers",
+    "withinLayer": "capability-matrix",
+    "sidebar": "cross-cutting-analysis",
+    "relationshipMeaning": "分组为能力分类；无运行调用或时序含义",
+    "defaultStyle": "koala-orange"
+  },
+  "sidebar": {
+    "id": "public-ecommerce-capabilities-sidebar",
+    "label": "BI分析",
+    "evidence": [
+      "a-bi"
+    ],
+    "groups": [
+      {
+        "id": "public-ecommerce-capabilities-bi",
+        "label": "贯穿各业务域",
+        "evidence": [
+          "a-bi"
+        ],
+        "items": [
+          {
+            "id": "public-ecommerce-capabilities-bi-1",
+            "label": "数据采集",
+            "evidence": [
+              "a-bi"
+            ]
+          },
+          {
+            "id": "public-ecommerce-capabilities-bi-2",
+            "label": "数据加工",
+            "evidence": [
+              "a-bi"
+            ]
+          },
+          {
+            "id": "public-ecommerce-capabilities-bi-3",
+            "label": "分析输出",
+            "evidence": [
+              "a-bi"
+            ]
+          },
+          {
+            "id": "public-ecommerce-capabilities-bi-4",
+            "label": "业务反馈",
+            "evidence": [
+              "a-bi"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "sourceClassification": "public-tutorial-not-enterprise-production",
+  "userReference": {
+    "purpose": "用户提供大图的横向层级/矩阵/右侧BI构图偏好",
+    "exactLabelsTranscribed": false,
+    "note": "本文件节点仅由已读取正文逐项支撑；未声称逐字复刻未在本子任务独立读取的用户截图。"
+  }
+}

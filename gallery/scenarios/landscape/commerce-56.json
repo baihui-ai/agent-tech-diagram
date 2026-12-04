@@ -1,0 +1,2199 @@
+{
+  "version": 1,
+  "type": "domain-landscape",
+  "synthetic": true,
+  "title": "商业协作领域模型全景",
+  "subtitle": "56个领域对象 · 8个限界上下文 · 合成教学模型，非生产事实；跨域只表示明确ID引用或事件契约",
+  "sources": {
+    "Context_Catalog": {
+      "text": "【合成教学事实】Catalog（商品）为独立限界上下文，包含3个聚合和七个领域对象；教学边界不声称适合所有真实系统。",
+      "location": "synthetic-commerce-landscape:Context_Catalog"
+    },
+    "Context_Inventory": {
+      "text": "【合成教学事实】Inventory（库存）为独立限界上下文，包含2个聚合和七个领域对象；教学边界不声称适合所有真实系统。",
+      "location": "synthetic-commerce-landscape:Context_Inventory"
+    },
+    "Context_Order": {
+      "text": "【合成教学事实】Order（订单）为独立限界上下文，包含2个聚合和七个领域对象；教学边界不声称适合所有真实系统。",
+      "location": "synthetic-commerce-landscape:Context_Order"
+    },
+    "Context_Payments": {
+      "text": "【合成教学事实】Payments（支付退款）为独立限界上下文，包含2个聚合和七个领域对象；教学边界不声称适合所有真实系统。",
+      "location": "synthetic-commerce-landscape:Context_Payments"
+    },
+    "Context_Fulfillment": {
+      "text": "【合成教学事实】Fulfillment（履约）为独立限界上下文，包含2个聚合和七个领域对象；教学边界不声称适合所有真实系统。",
+      "location": "synthetic-commerce-landscape:Context_Fulfillment"
+    },
+    "Context_AfterSales": {
+      "text": "【合成教学事实】AfterSales（售后）为独立限界上下文，包含2个聚合和七个领域对象；教学边界不声称适合所有真实系统。",
+      "location": "synthetic-commerce-landscape:Context_AfterSales"
+    },
+    "Context_Promotion": {
+      "text": "【合成教学事实】Promotion（营销）为独立限界上下文，包含3个聚合和七个领域对象；教学边界不声称适合所有真实系统。",
+      "location": "synthetic-commerce-landscape:Context_Promotion"
+    },
+    "Context_Customer": {
+      "text": "【合成教学事实】Customer（客户）为独立限界上下文，包含2个聚合和七个领域对象；教学边界不声称适合所有真实系统。",
+      "location": "synthetic-commerce-landscape:Context_Customer"
+    },
+    "Cross_X01": {
+      "text": "【合成教学事实】Order_OrderLine到Catalog_SKU明确采用id-reference契约SKUId。这是合成的上下文间契约，不表示SQL外键、组合所有权、同步调用或事件顺序。",
+      "location": "synthetic-commerce-landscape:Cross_X01"
+    },
+    "Cross_X02": {
+      "text": "【合成教学事实】Inventory_StockReservation到Order_Order明确采用id-reference契约OrderId。这是合成的上下文间契约，不表示SQL外键、组合所有权、同步调用或事件顺序。",
+      "location": "synthetic-commerce-landscape:Cross_X02"
+    },
+    "Cross_X03": {
+      "text": "【合成教学事实】Order_Order到Customer_Customer明确采用id-reference契约CustomerId。这是合成的上下文间契约，不表示SQL外键、组合所有权、同步调用或事件顺序。",
+      "location": "synthetic-commerce-landscape:Cross_X03"
+    },
+    "Cross_X04": {
+      "text": "【合成教学事实】Order_Order到Promotion_Coupon明确采用id-reference契约CouponId。这是合成的上下文间契约，不表示SQL外键、组合所有权、同步调用或事件顺序。",
+      "location": "synthetic-commerce-landscape:Cross_X04"
+    },
+    "Cross_X05": {
+      "text": "【合成教学事实】Payments_Payment到Order_Order明确采用id-reference契约OrderId。这是合成的上下文间契约，不表示SQL外键、组合所有权、同步调用或事件顺序。",
+      "location": "synthetic-commerce-landscape:Cross_X05"
+    },
+    "Cross_X06": {
+      "text": "【合成教学事实】Payments_Refund到AfterSales_ReturnOrder明确采用id-reference契约ReturnOrderId。这是合成的上下文间契约，不表示SQL外键、组合所有权、同步调用或事件顺序。",
+      "location": "synthetic-commerce-landscape:Cross_X06"
+    },
+    "Cross_X07": {
+      "text": "【合成教学事实】Fulfillment_FulfillmentOrder到Order_Order明确采用id-reference契约OrderId。这是合成的上下文间契约，不表示SQL外键、组合所有权、同步调用或事件顺序。",
+      "location": "synthetic-commerce-landscape:Cross_X07"
+    },
+    "Cross_X08": {
+      "text": "【合成教学事实】AfterSales_ServiceCase到Order_Order明确采用id-reference契约OrderId。这是合成的上下文间契约，不表示SQL外键、组合所有权、同步调用或事件顺序。",
+      "location": "synthetic-commerce-landscape:Cross_X08"
+    },
+    "Cross_X09": {
+      "text": "【合成教学事实】Catalog_Product到Inventory_StockItem明确采用event-contract契约ProductPublished.v1。这是合成的上下文间契约，不表示SQL外键、组合所有权、同步调用或事件顺序。",
+      "location": "synthetic-commerce-landscape:Cross_X09"
+    },
+    "Cross_X10": {
+      "text": "【合成教学事实】Inventory_StockItem到Order_OrderSubmission明确采用event-contract契约StockAvailabilityChanged.v1。这是合成的上下文间契约，不表示SQL外键、组合所有权、同步调用或事件顺序。",
+      "location": "synthetic-commerce-landscape:Cross_X10"
+    },
+    "Cross_X11": {
+      "text": "【合成教学事实】Order_Order到Inventory_StockItem明确采用event-contract契约OrderConfirmed.v1。这是合成的上下文间契约，不表示SQL外键、组合所有权、同步调用或事件顺序。",
+      "location": "synthetic-commerce-landscape:Cross_X11"
+    },
+    "Cross_X12": {
+      "text": "【合成教学事实】Payments_Payment到Fulfillment_FulfillmentOrder明确采用event-contract契约PaymentCaptured.v1。这是合成的上下文间契约，不表示SQL外键、组合所有权、同步调用或事件顺序。",
+      "location": "synthetic-commerce-landscape:Cross_X12"
+    },
+    "Cross_X13": {
+      "text": "【合成教学事实】Fulfillment_Shipment到AfterSales_ServiceCase明确采用event-contract契约ShipmentDelivered.v1。这是合成的上下文间契约，不表示SQL外键、组合所有权、同步调用或事件顺序。",
+      "location": "synthetic-commerce-landscape:Cross_X13"
+    },
+    "Cross_X14": {
+      "text": "【合成教学事实】AfterSales_ReturnOrder到Payments_Refund明确采用event-contract契约ReturnAccepted.v1。这是合成的上下文间契约，不表示SQL外键、组合所有权、同步调用或事件顺序。",
+      "location": "synthetic-commerce-landscape:Cross_X14"
+    },
+    "Cross_X15": {
+      "text": "【合成教学事实】Promotion_Campaign到Order_OrderSubmission明确采用event-contract契约CampaignRulesPublished.v1。这是合成的上下文间契约，不表示SQL外键、组合所有权、同步调用或事件顺序。",
+      "location": "synthetic-commerce-landscape:Cross_X15"
+    },
+    "Cross_X16": {
+      "text": "【合成教学事实】Customer_Customer到Order_OrderSubmission明确采用event-contract契约CustomerEligibilityChanged.v1。这是合成的上下文间契约，不表示SQL外键、组合所有权、同步调用或事件顺序。",
+      "location": "synthetic-commerce-landscape:Cross_X16"
+    }
+  },
+  "contexts": [
+    {
+      "id": "Catalog",
+      "label": "商品",
+      "english": "Catalog",
+      "evidence": [
+        "Context_Catalog"
+      ],
+      "model": {
+        "version": 1,
+        "type": "domain-model",
+        "title": "Catalog / 商品",
+        "question": "该上下文中的聚合边界、根与成员是什么？",
+        "scope": "合成教学；仅商品上下文",
+        "context": "Catalog",
+        "sources": {
+          "G_Catalog_ProductAggregate": {
+            "text": "【合成教学事实】Catalog_ProductAggregate是Catalog上下文的不嵌套聚合；名称Product Aggregate / 产品聚合，唯一根为Product。",
+            "location": "synthetic-commerce-landscape:G_Catalog_ProductAggregate"
+          },
+          "N_Catalog_Product": {
+            "text": "【合成教学事实】Product（产品）是Catalog上下文ProductAggregate聚合的root。它不是数据库表定义，不提供字段或方法。",
+            "location": "synthetic-commerce-landscape:N_Catalog_Product"
+          },
+          "N_Catalog_ProductSpecification": {
+            "text": "【合成教学事实】ProductSpecification（产品规格）是Catalog上下文ProductAggregate聚合的value-object。它不是数据库表定义，不提供字段或方法。",
+            "location": "synthetic-commerce-landscape:N_Catalog_ProductSpecification"
+          },
+          "N_Catalog_ProductAttribute": {
+            "text": "【合成教学事实】ProductAttribute（产品属性）是Catalog上下文ProductAggregate聚合的value-object。它不是数据库表定义，不提供字段或方法。",
+            "location": "synthetic-commerce-landscape:N_Catalog_ProductAttribute"
+          },
+          "R_Contains_Catalog_ProductSpecification": {
+            "text": "【合成教学事实】Catalog_Product作为整体组合Catalog_ProductSpecification，根端数量1，成员端数量1。",
+            "location": "synthetic-commerce-landscape:R_Contains_Catalog_ProductSpecification"
+          },
+          "R_Contains_Catalog_ProductAttribute": {
+            "text": "【合成教学事实】Catalog_Product作为整体组合Catalog_ProductAttribute，根端数量1，成员端数量1。",
+            "location": "synthetic-commerce-landscape:R_Contains_Catalog_ProductAttribute"
+          },
+          "G_Catalog_CategoryAggregate": {
+            "text": "【合成教学事实】Catalog_CategoryAggregate是Catalog上下文的不嵌套聚合；名称Category Aggregate / 类目聚合，唯一根为Category。",
+            "location": "synthetic-commerce-landscape:G_Catalog_CategoryAggregate"
+          },
+          "N_Catalog_Category": {
+            "text": "【合成教学事实】Category（类目）是Catalog上下文CategoryAggregate聚合的root。它不是数据库表定义，不提供字段或方法。",
+            "location": "synthetic-commerce-landscape:N_Catalog_Category"
+          },
+          "N_Catalog_CategoryAssignment": {
+            "text": "【合成教学事实】CategoryAssignment（类目归属）是Catalog上下文CategoryAggregate聚合的entity。它不是数据库表定义，不提供字段或方法。",
+            "location": "synthetic-commerce-landscape:N_Catalog_CategoryAssignment"
+          },
+          "N_Catalog_CategoryPath": {
+            "text": "【合成教学事实】CategoryPath（类目路径）是Catalog上下文CategoryAggregate聚合的value-object。它不是数据库表定义，不提供字段或方法。",
+            "location": "synthetic-commerce-landscape:N_Catalog_CategoryPath"
+          },
+          "R_Contains_Catalog_CategoryAssignment": {
+            "text": "【合成教学事实】Catalog_Category作为整体组合Catalog_CategoryAssignment，根端数量1，成员端数量0..*。",
+            "location": "synthetic-commerce-landscape:R_Contains_Catalog_CategoryAssignment"
+          },
+          "R_Contains_Catalog_CategoryPath": {
+            "text": "【合成教学事实】Catalog_Category作为整体组合Catalog_CategoryPath，根端数量1，成员端数量1。",
+            "location": "synthetic-commerce-landscape:R_Contains_Catalog_CategoryPath"
+          },
+          "G_Catalog_SKUAggregate": {
+            "text": "【合成教学事实】Catalog_SKUAggregate是Catalog上下文的不嵌套聚合；名称SKU Aggregate / 销售规格聚合，唯一根为SKU。",
+            "location": "synthetic-commerce-landscape:G_Catalog_SKUAggregate"
+          },
+          "N_Catalog_SKU": {
+            "text": "【合成教学事实】SKU（销售规格）是Catalog上下文SKUAggregate聚合的root。它不是数据库表定义，不提供字段或方法。",
+            "location": "synthetic-commerce-landscape:N_Catalog_SKU"
+          },
+          "R_LocalRef_Catalog": {
+            "text": "【合成教学事实】Catalog上下文中SKU仅按CategoryId引用Category；跨聚合不组合、不表示FK。",
+            "location": "synthetic-commerce-landscape:R_LocalRef_Catalog"
+          }
+        },
+        "nodes": [
+          {
+            "id": "Catalog_Product",
+            "label": "产品",
+            "english": "Product",
+            "kind": "root",
+            "group": "Catalog_ProductAggregate",
+            "evidence": [
+              "N_Catalog_Product"
+            ]
+          },
+          {
+            "id": "Catalog_ProductSpecification",
+            "label": "产品规格",
+            "english": "ProductSpecification",
+            "kind": "value-object",
+            "group": "Catalog_ProductAggregate",
+            "evidence": [
+              "N_Catalog_ProductSpecification"
+            ]
+          },
+          {
+            "id": "Catalog_ProductAttribute",
+            "label": "产品属性",
+            "english": "ProductAttribute",
+            "kind": "value-object",
+            "group": "Catalog_ProductAggregate",
+            "evidence": [
+              "N_Catalog_ProductAttribute"
+            ]
+          },
+          {
+            "id": "Catalog_Category",
+            "label": "类目",
+            "english": "Category",
+            "kind": "root",
+            "group": "Catalog_CategoryAggregate",
+            "evidence": [
+              "N_Catalog_Category"
+            ]
+          },
+          {
+            "id": "Catalog_CategoryAssignment",
+            "label": "类目归属",
+            "english": "CategoryAssignment",
+            "kind": "entity",
+            "group": "Catalog_CategoryAggregate",
+            "evidence": [
+              "N_Catalog_CategoryAssignment"
+            ]
+          },
+          {
+            "id": "Catalog_CategoryPath",
+            "label": "类目路径",
+            "english": "CategoryPath",
+            "kind": "value-object",
+            "group": "Catalog_CategoryAggregate",
+            "evidence": [
+              "N_Catalog_CategoryPath"
+            ]
+          },
+          {
+            "id": "Catalog_SKU",
+            "label": "销售规格",
+            "english": "SKU",
+            "kind": "root",
+            "group": "Catalog_SKUAggregate",
+            "evidence": [
+              "N_Catalog_SKU"
+            ]
+          }
+        ],
+        "groups": [
+          {
+            "id": "Catalog_ProductAggregate",
+            "label": "Product Aggregate / 产品聚合",
+            "kind": "aggregate",
+            "evidence": [
+              "G_Catalog_ProductAggregate"
+            ]
+          },
+          {
+            "id": "Catalog_CategoryAggregate",
+            "label": "Category Aggregate / 类目聚合",
+            "kind": "aggregate",
+            "evidence": [
+              "G_Catalog_CategoryAggregate"
+            ]
+          },
+          {
+            "id": "Catalog_SKUAggregate",
+            "label": "SKU Aggregate / 销售规格聚合",
+            "kind": "aggregate",
+            "evidence": [
+              "G_Catalog_SKUAggregate"
+            ]
+          }
+        ],
+        "edges": [
+          {
+            "id": "Contains_Catalog_ProductSpecification",
+            "to": "Catalog_ProductSpecification",
+            "kind": "composition",
+            "fromCard": "1",
+            "toCard": "1",
+            "evidence": [
+              "R_Contains_Catalog_ProductSpecification"
+            ],
+            "from": "Catalog_Product"
+          },
+          {
+            "id": "Contains_Catalog_ProductAttribute",
+            "to": "Catalog_ProductAttribute",
+            "kind": "composition",
+            "fromCard": "1",
+            "toCard": "1",
+            "evidence": [
+              "R_Contains_Catalog_ProductAttribute"
+            ],
+            "from": "Catalog_Product"
+          },
+          {
+            "id": "Contains_Catalog_CategoryAssignment",
+            "to": "Catalog_CategoryAssignment",
+            "kind": "composition",
+            "fromCard": "1",
+            "toCard": "0..*",
+            "evidence": [
+              "R_Contains_Catalog_CategoryAssignment"
+            ],
+            "from": "Catalog_Category"
+          },
+          {
+            "id": "Contains_Catalog_CategoryPath",
+            "to": "Catalog_CategoryPath",
+            "kind": "composition",
+            "fromCard": "1",
+            "toCard": "1",
+            "evidence": [
+              "R_Contains_Catalog_CategoryPath"
+            ],
+            "from": "Catalog_Category"
+          },
+          {
+            "id": "LocalRef_Catalog",
+            "to": "Catalog_Category",
+            "kind": "id-reference",
+            "fromCard": "0..*",
+            "toCard": "1",
+            "reference": "CategoryId",
+            "evidence": [
+              "R_LocalRef_Catalog"
+            ],
+            "from": "Catalog_SKU"
+          }
+        ],
+        "composition": {
+          "density": "high",
+          "direction": "DOWN",
+          "readingWidth": 2200
+        }
+      }
+    },
+    {
+      "id": "Inventory",
+      "label": "库存",
+      "english": "Inventory",
+      "evidence": [
+        "Context_Inventory"
+      ],
+      "model": {
+        "version": 1,
+        "type": "domain-model",
+        "title": "Inventory / 库存",
+        "question": "该上下文中的聚合边界、根与成员是什么？",
+        "scope": "合成教学；仅库存上下文",
+        "context": "Inventory",
+        "sources": {
+          "G_Inventory_StockItemAggregate": {
+            "text": "【合成教学事实】Inventory_StockItemAggregate是Inventory上下文的不嵌套聚合；名称Stock Item Aggregate / 库存项聚合，唯一根为StockItem。",
+            "location": "synthetic-commerce-landscape:G_Inventory_StockItemAggregate"
+          },
+          "N_Inventory_StockItem": {
+            "text": "【合成教学事实】StockItem（库存项）是Inventory上下文StockItemAggregate聚合的root。它不是数据库表定义，不提供字段或方法。",
+            "location": "synthetic-commerce-landscape:N_Inventory_StockItem"
+          },
+          "N_Inventory_StockReservation": {
+            "text": "【合成教学事实】StockReservation（库存预占）是Inventory上下文StockItemAggregate聚合的entity。它不是数据库表定义，不提供字段或方法。",
+            "location": "synthetic-commerce-landscape:N_Inventory_StockReservation"
+          },
+          "N_Inventory_StockQuantity": {
+            "text": "【合成教学事实】StockQuantity（库存数量）是Inventory上下文StockItemAggregate聚合的value-object。它不是数据库表定义，不提供字段或方法。",
+            "location": "synthetic-commerce-landscape:N_Inventory_StockQuantity"
+          },
+          "R_Contains_Inventory_StockReservation": {
+            "text": "【合成教学事实】Inventory_StockItem作为整体组合Inventory_StockReservation，根端数量1，成员端数量0..*。",
+            "location": "synthetic-commerce-landscape:R_Contains_Inventory_StockReservation"
+          },
+          "R_Contains_Inventory_StockQuantity": {
+            "text": "【合成教学事实】Inventory_StockItem作为整体组合Inventory_StockQuantity，根端数量1，成员端数量1。",
+            "location": "synthetic-commerce-landscape:R_Contains_Inventory_StockQuantity"
+          },
+          "G_Inventory_WarehouseStockAggregate": {
+            "text": "【合成教学事实】Inventory_WarehouseStockAggregate是Inventory上下文的不嵌套聚合；名称Warehouse Stock Aggregate / 仓库库存聚合，唯一根为WarehouseStock。",
+            "location": "synthetic-commerce-landscape:G_Inventory_WarehouseStockAggregate"
+          },
+          "N_Inventory_WarehouseStock": {
+            "text": "【合成教学事实】WarehouseStock（仓库库存）是Inventory上下文WarehouseStockAggregate聚合的root。它不是数据库表定义，不提供字段或方法。",
+            "location": "synthetic-commerce-landscape:N_Inventory_WarehouseStock"
+          },
+          "N_Inventory_StorageBin": {
+            "text": "【合成教学事实】StorageBin（储位）是Inventory上下文WarehouseStockAggregate聚合的entity。它不是数据库表定义，不提供字段或方法。",
+            "location": "synthetic-commerce-landscape:N_Inventory_StorageBin"
+          },
+          "N_Inventory_WarehouseCode": {
+            "text": "【合成教学事实】WarehouseCode（仓库编码）是Inventory上下文WarehouseStockAggregate聚合的value-object。它不是数据库表定义，不提供字段或方法。",
+            "location": "synthetic-commerce-landscape:N_Inventory_WarehouseCode"
+          },
+          "N_Inventory_ReplenishmentPolicy": {
+            "text": "【合成教学事实】ReplenishmentPolicy（补货策略）是Inventory上下文WarehouseStockAggregate聚合的value-object。它不是数据库表定义，不提供字段或方法。",
+            "location": "synthetic-commerce-landscape:N_Inventory_ReplenishmentPolicy"
+          },
+          "R_Contains_Inventory_StorageBin": {
+            "text": "【合成教学事实】Inventory_WarehouseStock作为整体组合Inventory_StorageBin，根端数量1，成员端数量0..*。",
+            "location": "synthetic-commerce-landscape:R_Contains_Inventory_StorageBin"
+          },
+          "R_Contains_Inventory_WarehouseCode": {
+            "text": "【合成教学事实】Inventory_WarehouseStock作为整体组合Inventory_WarehouseCode，根端数量1，成员端数量1。",
+            "location": "synthetic-commerce-landscape:R_Contains_Inventory_WarehouseCode"
+          },
+          "R_Contains_Inventory_ReplenishmentPolicy": {
+            "text": "【合成教学事实】Inventory_WarehouseStock作为整体组合Inventory_ReplenishmentPolicy，根端数量1，成员端数量1。",
+            "location": "synthetic-commerce-landscape:R_Contains_Inventory_ReplenishmentPolicy"
+          },
+          "R_LocalRef_Inventory": {
+            "text": "【合成教学事实】Inventory上下文中StockItem仅按WarehouseStockId引用WarehouseStock；跨聚合不组合、不表示FK。",
+            "location": "synthetic-commerce-landscape:R_LocalRef_Inventory"
+          }
+        },
+        "nodes": [
+          {
+            "id": "Inventory_StockItem",
+            "label": "库存项",
+            "english": "StockItem",
+            "kind": "root",
+            "group": "Inventory_StockItemAggregate",
+            "evidence": [
+              "N_Inventory_StockItem"
+            ]
+          },
+          {
+            "id": "Inventory_StockReservation",
+            "label": "库存预占",
+            "english": "StockReservation",
+            "kind": "entity",
+            "group": "Inventory_StockItemAggregate",
+            "evidence": [
+              "N_Inventory_StockReservation"
+            ]
+          },
+          {
+            "id": "Inventory_StockQuantity",
+            "label": "库存数量",
+            "english": "StockQuantity",
+            "kind": "value-object",
+            "group": "Inventory_StockItemAggregate",
+            "evidence": [
+              "N_Inventory_StockQuantity"
+            ]
+          },
+          {
+            "id": "Inventory_WarehouseStock",
+            "label": "仓库库存",
+            "english": "WarehouseStock",
+            "kind": "root",
+            "group": "Inventory_WarehouseStockAggregate",
+            "evidence": [
+              "N_Inventory_WarehouseStock"
+            ]
+          },
+          {
+            "id": "Inventory_StorageBin",
+            "label": "储位",
+            "english": "StorageBin",
+            "kind": "entity",
+            "group": "Inventory_WarehouseStockAggregate",
+            "evidence": [
+              "N_Inventory_StorageBin"
+            ]
+          },
+          {
+            "id": "Inventory_WarehouseCode",
+            "label": "仓库编码",
+            "english": "WarehouseCode",
+            "kind": "value-object",
+            "group": "Inventory_WarehouseStockAggregate",
+            "evidence": [
+              "N_Inventory_WarehouseCode"
+            ]
+          },
+          {
+            "id": "Inventory_ReplenishmentPolicy",
+            "label": "补货策略",
+            "english": "ReplenishmentPolicy",
+            "kind": "value-object",
+            "group": "Inventory_WarehouseStockAggregate",
+            "evidence": [
+              "N_Inventory_ReplenishmentPolicy"
+            ]
+          }
+        ],
+        "groups": [
+          {
+            "id": "Inventory_StockItemAggregate",
+            "label": "Stock Item Aggregate / 库存项聚合",
+            "kind": "aggregate",
+            "evidence": [
+              "G_Inventory_StockItemAggregate"
+            ]
+          },
+          {
+            "id": "Inventory_WarehouseStockAggregate",
+            "label": "Warehouse Stock Aggregate / 仓库库存聚合",
+            "kind": "aggregate",
+            "evidence": [
+              "G_Inventory_WarehouseStockAggregate"
+            ]
+          }
+        ],
+        "edges": [
+          {
+            "id": "Contains_Inventory_StockReservation",
+            "to": "Inventory_StockReservation",
+            "kind": "composition",
+            "fromCard": "1",
+            "toCard": "0..*",
+            "evidence": [
+              "R_Contains_Inventory_StockReservation"
+            ],
+            "from": "Inventory_StockItem"
+          },
+          {
+            "id": "Contains_Inventory_StockQuantity",
+            "to": "Inventory_StockQuantity",
+            "kind": "composition",
+            "fromCard": "1",
+            "toCard": "1",
+            "evidence": [
+              "R_Contains_Inventory_StockQuantity"
+            ],
+            "from": "Inventory_StockItem"
+          },
+          {
+            "id": "Contains_Inventory_StorageBin",
+            "to": "Inventory_StorageBin",
+            "kind": "composition",
+            "fromCard": "1",
+            "toCard": "0..*",
+            "evidence": [
+              "R_Contains_Inventory_StorageBin"
+            ],
+            "from": "Inventory_WarehouseStock"
+          },
+          {
+            "id": "Contains_Inventory_WarehouseCode",
+            "to": "Inventory_WarehouseCode",
+            "kind": "composition",
+            "fromCard": "1",
+            "toCard": "1",
+            "evidence": [
+              "R_Contains_Inventory_WarehouseCode"
+            ],
+            "from": "Inventory_WarehouseStock"
+          },
+          {
+            "id": "Contains_Inventory_ReplenishmentPolicy",
+            "to": "Inventory_ReplenishmentPolicy",
+            "kind": "composition",
+            "fromCard": "1",
+            "toCard": "1",
+            "evidence": [
+              "R_Contains_Inventory_ReplenishmentPolicy"
+            ],
+            "from": "Inventory_WarehouseStock"
+          },
+          {
+            "id": "LocalRef_Inventory",
+            "to": "Inventory_WarehouseStock",
+            "kind": "id-reference",
+            "fromCard": "0..*",
+            "toCard": "1",
+            "reference": "WarehouseStockId",
+            "evidence": [
+              "R_LocalRef_Inventory"
+            ],
+            "from": "Inventory_StockItem"
+          }
+        ],
+        "composition": {
+          "density": "high",
+          "direction": "DOWN",
+          "readingWidth": 2200
+        }
+      }
+    },
+    {
+      "id": "Order",
+      "label": "订单",
+      "english": "Order",
+      "evidence": [
+        "Context_Order"
+      ],
+      "model": {
+        "version": 1,
+        "type": "domain-model",
+        "title": "Order / 订单",
+        "question": "该上下文中的聚合边界、根与成员是什么？",
+        "scope": "合成教学；仅订单上下文",
+        "context": "Order",
+        "sources": {
+          "G_Order_OrderAggregate": {
+            "text": "【合成教学事实】Order_OrderAggregate是Order上下文的不嵌套聚合；名称Order Aggregate / 订单聚合，唯一根为Order。",
+            "location": "synthetic-commerce-landscape:G_Order_OrderAggregate"
+          },
+          "N_Order_Order": {
+            "text": "【合成教学事实】Order（订单）是Order上下文OrderAggregate聚合的root。它不是数据库表定义，不提供字段或方法。",
+            "location": "synthetic-commerce-landscape:N_Order_Order"
+          },
+          "N_Order_OrderLine": {
+            "text": "【合成教学事实】OrderLine（订单行）是Order上下文OrderAggregate聚合的entity。它不是数据库表定义，不提供字段或方法。",
+            "location": "synthetic-commerce-landscape:N_Order_OrderLine"
+          },
+          "N_Order_OrderPrice": {
+            "text": "【合成教学事实】OrderPrice（订单价格）是Order上下文OrderAggregate聚合的value-object。它不是数据库表定义，不提供字段或方法。",
+            "location": "synthetic-commerce-landscape:N_Order_OrderPrice"
+          },
+          "N_Order_DeliveryAddress": {
+            "text": "【合成教学事实】DeliveryAddress（交付地址）是Order上下文OrderAggregate聚合的value-object。它不是数据库表定义，不提供字段或方法。",
+            "location": "synthetic-commerce-landscape:N_Order_DeliveryAddress"
+          },
+          "R_Contains_Order_OrderLine": {
+            "text": "【合成教学事实】Order_Order作为整体组合Order_OrderLine，根端数量1，成员端数量0..*。",
+            "location": "synthetic-commerce-landscape:R_Contains_Order_OrderLine"
+          },
+          "R_Contains_Order_OrderPrice": {
+            "text": "【合成教学事实】Order_Order作为整体组合Order_OrderPrice，根端数量1，成员端数量1。",
+            "location": "synthetic-commerce-landscape:R_Contains_Order_OrderPrice"
+          },
+          "R_Contains_Order_DeliveryAddress": {
+            "text": "【合成教学事实】Order_Order作为整体组合Order_DeliveryAddress，根端数量1，成员端数量1。",
+            "location": "synthetic-commerce-landscape:R_Contains_Order_DeliveryAddress"
+          },
+          "G_Order_SubmissionAggregate": {
+            "text": "【合成教学事实】Order_SubmissionAggregate是Order上下文的不嵌套聚合；名称Submission Aggregate / 提交聚合，唯一根为OrderSubmission。",
+            "location": "synthetic-commerce-landscape:G_Order_SubmissionAggregate"
+          },
+          "N_Order_OrderSubmission": {
+            "text": "【合成教学事实】OrderSubmission（订单提交）是Order上下文SubmissionAggregate聚合的root。它不是数据库表定义，不提供字段或方法。",
+            "location": "synthetic-commerce-landscape:N_Order_OrderSubmission"
+          },
+          "N_Order_SubmissionAttempt": {
+            "text": "【合成教学事实】SubmissionAttempt（提交尝试）是Order上下文SubmissionAggregate聚合的entity。它不是数据库表定义，不提供字段或方法。",
+            "location": "synthetic-commerce-landscape:N_Order_SubmissionAttempt"
+          },
+          "N_Order_IdempotencyKey": {
+            "text": "【合成教学事实】IdempotencyKey（幂等标识）是Order上下文SubmissionAggregate聚合的value-object。它不是数据库表定义，不提供字段或方法。",
+            "location": "synthetic-commerce-landscape:N_Order_IdempotencyKey"
+          },
+          "R_Contains_Order_SubmissionAttempt": {
+            "text": "【合成教学事实】Order_OrderSubmission作为整体组合Order_SubmissionAttempt，根端数量1，成员端数量0..*。",
+            "location": "synthetic-commerce-landscape:R_Contains_Order_SubmissionAttempt"
+          },
+          "R_Contains_Order_IdempotencyKey": {
+            "text": "【合成教学事实】Order_OrderSubmission作为整体组合Order_IdempotencyKey，根端数量1，成员端数量1。",
+            "location": "synthetic-commerce-landscape:R_Contains_Order_IdempotencyKey"
+          },
+          "R_LocalRef_Order": {
+            "text": "【合成教学事实】Order上下文中Order仅按SubmissionId引用OrderSubmission；跨聚合不组合、不表示FK。",
+            "location": "synthetic-commerce-landscape:R_LocalRef_Order"
+          }
+        },
+        "nodes": [
+          {
+            "id": "Order_Order",
+            "label": "订单",
+            "english": "Order",
+            "kind": "root",
+            "group": "Order_OrderAggregate",
+            "evidence": [
+              "N_Order_Order"
+            ]
+          },
+          {
+            "id": "Order_OrderLine",
+            "label": "订单行",
+            "english": "OrderLine",
+            "kind": "entity",
+            "group": "Order_OrderAggregate",
+            "evidence": [
+              "N_Order_OrderLine"
+            ]
+          },
+          {
+            "id": "Order_OrderPrice",
+            "label": "订单价格",
+            "english": "OrderPrice",
+            "kind": "value-object",
+            "group": "Order_OrderAggregate",
+            "evidence": [
+              "N_Order_OrderPrice"
+            ]
+          },
+          {
+            "id": "Order_DeliveryAddress",
+            "label": "交付地址",
+            "english": "DeliveryAddress",
+            "kind": "value-object",
+            "group": "Order_OrderAggregate",
+            "evidence": [
+              "N_Order_DeliveryAddress"
+            ]
+          },
+          {
+            "id": "Order_OrderSubmission",
+            "label": "订单提交",
+            "english": "OrderSubmission",
+            "kind": "root",
+            "group": "Order_SubmissionAggregate",
+            "evidence": [
+              "N_Order_OrderSubmission"
+            ]
+          },
+          {
+            "id": "Order_SubmissionAttempt",
+            "label": "提交尝试",
+            "english": "SubmissionAttempt",
+            "kind": "entity",
+            "group": "Order_SubmissionAggregate",
+            "evidence": [
+              "N_Order_SubmissionAttempt"
+            ]
+          },
+          {
+            "id": "Order_IdempotencyKey",
+            "label": "幂等标识",
+            "english": "IdempotencyKey",
+            "kind": "value-object",
+            "group": "Order_SubmissionAggregate",
+            "evidence": [
+              "N_Order_IdempotencyKey"
+            ]
+          }
+        ],
+        "groups": [
+          {
+            "id": "Order_OrderAggregate",
+            "label": "Order Aggregate / 订单聚合",
+            "kind": "aggregate",
+            "evidence": [
+              "G_Order_OrderAggregate"
+            ]
+          },
+          {
+            "id": "Order_SubmissionAggregate",
+            "label": "Submission Aggregate / 提交聚合",
+            "kind": "aggregate",
+            "evidence": [
+              "G_Order_SubmissionAggregate"
+            ]
+          }
+        ],
+        "edges": [
+          {
+            "id": "Contains_Order_OrderLine",
+            "to": "Order_OrderLine",
+            "kind": "composition",
+            "fromCard": "1",
+            "toCard": "0..*",
+            "evidence": [
+              "R_Contains_Order_OrderLine"
+            ],
+            "from": "Order_Order"
+          },
+          {
+            "id": "Contains_Order_OrderPrice",
+            "to": "Order_OrderPrice",
+            "kind": "composition",
+            "fromCard": "1",
+            "toCard": "1",
+            "evidence": [
+              "R_Contains_Order_OrderPrice"
+            ],
+            "from": "Order_Order"
+          },
+          {
+            "id": "Contains_Order_DeliveryAddress",
+            "to": "Order_DeliveryAddress",
+            "kind": "composition",
+            "fromCard": "1",
+            "toCard": "1",
+            "evidence": [
+              "R_Contains_Order_DeliveryAddress"
+            ],
+            "from": "Order_Order"
+          },
+          {
+            "id": "Contains_Order_SubmissionAttempt",
+            "to": "Order_SubmissionAttempt",
+            "kind": "composition",
+            "fromCard": "1",
+            "toCard": "0..*",
+            "evidence": [
+              "R_Contains_Order_SubmissionAttempt"
+            ],
+            "from": "Order_OrderSubmission"
+          },
+          {
+            "id": "Contains_Order_IdempotencyKey",
+            "to": "Order_IdempotencyKey",
+            "kind": "composition",
+            "fromCard": "1",
+            "toCard": "1",
+            "evidence": [
+              "R_Contains_Order_IdempotencyKey"
+            ],
+            "from": "Order_OrderSubmission"
+          },
+          {
+            "id": "LocalRef_Order",
+            "to": "Order_OrderSubmission",
+            "kind": "id-reference",
+            "fromCard": "0..*",
+            "toCard": "1",
+            "reference": "SubmissionId",
+            "evidence": [
+              "R_LocalRef_Order"
+            ],
+            "from": "Order_Order"
+          }
+        ],
+        "composition": {
+          "density": "high",
+          "direction": "DOWN",
+          "readingWidth": 2200
+        }
+      }
+    },
+    {
+      "id": "Payments",
+      "label": "支付退款",
+      "english": "Payments",
+      "evidence": [
+        "Context_Payments"
+      ],
+      "model": {
+        "version": 1,
+        "type": "domain-model",
+        "title": "Payments / 支付退款",
+        "question": "该上下文中的聚合边界、根与成员是什么？",
+        "scope": "合成教学；仅支付退款上下文",
+        "context": "Payments",
+        "sources": {
+          "G_Payments_PaymentAggregate": {
+            "text": "【合成教学事实】Payments_PaymentAggregate是Payments上下文的不嵌套聚合；名称Payment Aggregate / 支付聚合，唯一根为Payment。",
+            "location": "synthetic-commerce-landscape:G_Payments_PaymentAggregate"
+          },
+          "N_Payments_Payment": {
+            "text": "【合成教学事实】Payment（支付）是Payments上下文PaymentAggregate聚合的root。它不是数据库表定义，不提供字段或方法。",
+            "location": "synthetic-commerce-landscape:N_Payments_Payment"
+          },
+          "N_Payments_PaymentAttempt": {
+            "text": "【合成教学事实】PaymentAttempt（支付尝试）是Payments上下文PaymentAggregate聚合的entity。它不是数据库表定义，不提供字段或方法。",
+            "location": "synthetic-commerce-landscape:N_Payments_PaymentAttempt"
+          },
+          "N_Payments_Money": {
+            "text": "【合成教学事实】Money（金额）是Payments上下文PaymentAggregate聚合的value-object。它不是数据库表定义，不提供字段或方法。",
+            "location": "synthetic-commerce-landscape:N_Payments_Money"
+          },
+          "R_Contains_Payments_PaymentAttempt": {
+            "text": "【合成教学事实】Payments_Payment作为整体组合Payments_PaymentAttempt，根端数量1，成员端数量0..*。",
+            "location": "synthetic-commerce-landscape:R_Contains_Payments_PaymentAttempt"
+          },
+          "R_Contains_Payments_Money": {
+            "text": "【合成教学事实】Payments_Payment作为整体组合Payments_Money，根端数量1，成员端数量1。",
+            "location": "synthetic-commerce-landscape:R_Contains_Payments_Money"
+          },
+          "G_Payments_RefundAggregate": {
+            "text": "【合成教学事实】Payments_RefundAggregate是Payments上下文的不嵌套聚合；名称Refund Aggregate / 退款聚合，唯一根为Refund。",
+            "location": "synthetic-commerce-landscape:G_Payments_RefundAggregate"
+          },
+          "N_Payments_Refund": {
+            "text": "【合成教学事实】Refund（退款）是Payments上下文RefundAggregate聚合的root。它不是数据库表定义，不提供字段或方法。",
+            "location": "synthetic-commerce-landscape:N_Payments_Refund"
+          },
+          "N_Payments_RefundLine": {
+            "text": "【合成教学事实】RefundLine（退款明细）是Payments上下文RefundAggregate聚合的entity。它不是数据库表定义，不提供字段或方法。",
+            "location": "synthetic-commerce-landscape:N_Payments_RefundLine"
+          },
+          "N_Payments_RefundReason": {
+            "text": "【合成教学事实】RefundReason（退款原因）是Payments上下文RefundAggregate聚合的value-object。它不是数据库表定义，不提供字段或方法。",
+            "location": "synthetic-commerce-landscape:N_Payments_RefundReason"
+          },
+          "N_Payments_RefundAmount": {
+            "text": "【合成教学事实】RefundAmount（退款金额）是Payments上下文RefundAggregate聚合的value-object。它不是数据库表定义，不提供字段或方法。",
+            "location": "synthetic-commerce-landscape:N_Payments_RefundAmount"
+          },
+          "R_Contains_Payments_RefundLine": {
+            "text": "【合成教学事实】Payments_Refund作为整体组合Payments_RefundLine，根端数量1，成员端数量0..*。",
+            "location": "synthetic-commerce-landscape:R_Contains_Payments_RefundLine"
+          },
+          "R_Contains_Payments_RefundReason": {
+            "text": "【合成教学事实】Payments_Refund作为整体组合Payments_RefundReason，根端数量1，成员端数量1。",
+            "location": "synthetic-commerce-landscape:R_Contains_Payments_RefundReason"
+          },
+          "R_Contains_Payments_RefundAmount": {
+            "text": "【合成教学事实】Payments_Refund作为整体组合Payments_RefundAmount，根端数量1，成员端数量1。",
+            "location": "synthetic-commerce-landscape:R_Contains_Payments_RefundAmount"
+          },
+          "R_LocalRef_Payments": {
+            "text": "【合成教学事实】Payments上下文中Refund仅按PaymentId引用Payment；跨聚合不组合、不表示FK。",
+            "location": "synthetic-commerce-landscape:R_LocalRef_Payments"
+          }
+        },
+        "nodes": [
+          {
+            "id": "Payments_Payment",
+            "label": "支付",
+            "english": "Payment",
+            "kind": "root",
+            "group": "Payments_PaymentAggregate",
+            "evidence": [
+              "N_Payments_Payment"
+            ]
+          },
+          {
+            "id": "Payments_PaymentAttempt",
+            "label": "支付尝试",
+            "english": "PaymentAttempt",
+            "kind": "entity",
+            "group": "Payments_PaymentAggregate",
+            "evidence": [
+              "N_Payments_PaymentAttempt"
+            ]
+          },
+          {
+            "id": "Payments_Money",
+            "label": "金额",
+            "english": "Money",
+            "kind": "value-object",
+            "group": "Payments_PaymentAggregate",
+            "evidence": [
+              "N_Payments_Money"
+            ]
+          },
+          {
+            "id": "Payments_Refund",
+            "label": "退款",
+            "english": "Refund",
+            "kind": "root",
+            "group": "Payments_RefundAggregate",
+            "evidence": [
+              "N_Payments_Refund"
+            ]
+          },
+          {
+            "id": "Payments_RefundLine",
+            "label": "退款明细",
+            "english": "RefundLine",
+            "kind": "entity",
+            "group": "Payments_RefundAggregate",
+            "evidence": [
+              "N_Payments_RefundLine"
+            ]
+          },
+          {
+            "id": "Payments_RefundReason",
+            "label": "退款原因",
+            "english": "RefundReason",
+            "kind": "value-object",
+            "group": "Payments_RefundAggregate",
+            "evidence": [
+              "N_Payments_RefundReason"
+            ]
+          },
+          {
+            "id": "Payments_RefundAmount",
+            "label": "退款金额",
+            "english": "RefundAmount",
+            "kind": "value-object",
+            "group": "Payments_RefundAggregate",
+            "evidence": [
+              "N_Payments_RefundAmount"
+            ]
+          }
+        ],
+        "groups": [
+          {
+            "id": "Payments_PaymentAggregate",
+            "label": "Payment Aggregate / 支付聚合",
+            "kind": "aggregate",
+            "evidence": [
+              "G_Payments_PaymentAggregate"
+            ]
+          },
+          {
+            "id": "Payments_RefundAggregate",
+            "label": "Refund Aggregate / 退款聚合",
+            "kind": "aggregate",
+            "evidence": [
+              "G_Payments_RefundAggregate"
+            ]
+          }
+        ],
+        "edges": [
+          {
+            "id": "Contains_Payments_PaymentAttempt",
+            "to": "Payments_PaymentAttempt",
+            "kind": "composition",
+            "fromCard": "1",
+            "toCard": "0..*",
+            "evidence": [
+              "R_Contains_Payments_PaymentAttempt"
+            ],
+            "from": "Payments_Payment"
+          },
+          {
+            "id": "Contains_Payments_Money",
+            "to": "Payments_Money",
+            "kind": "composition",
+            "fromCard": "1",
+            "toCard": "1",
+            "evidence": [
+              "R_Contains_Payments_Money"
+            ],
+            "from": "Payments_Payment"
+          },
+          {
+            "id": "Contains_Payments_RefundLine",
+            "to": "Payments_RefundLine",
+            "kind": "composition",
+            "fromCard": "1",
+            "toCard": "0..*",
+            "evidence": [
+              "R_Contains_Payments_RefundLine"
+            ],
+            "from": "Payments_Refund"
+          },
+          {
+            "id": "Contains_Payments_RefundReason",
+            "to": "Payments_RefundReason",
+            "kind": "composition",
+            "fromCard": "1",
+            "toCard": "1",
+            "evidence": [
+              "R_Contains_Payments_RefundReason"
+            ],
+            "from": "Payments_Refund"
+          },
+          {
+            "id": "Contains_Payments_RefundAmount",
+            "to": "Payments_RefundAmount",
+            "kind": "composition",
+            "fromCard": "1",
+            "toCard": "1",
+            "evidence": [
+              "R_Contains_Payments_RefundAmount"
+            ],
+            "from": "Payments_Refund"
+          },
+          {
+            "id": "LocalRef_Payments",
+            "to": "Payments_Payment",
+            "kind": "id-reference",
+            "fromCard": "0..*",
+            "toCard": "1",
+            "reference": "PaymentId",
+            "evidence": [
+              "R_LocalRef_Payments"
+            ],
+            "from": "Payments_Refund"
+          }
+        ],
+        "composition": {
+          "density": "high",
+          "direction": "DOWN",
+          "readingWidth": 2200
+        }
+      }
+    },
+    {
+      "id": "Fulfillment",
+      "label": "履约",
+      "english": "Fulfillment",
+      "evidence": [
+        "Context_Fulfillment"
+      ],
+      "model": {
+        "version": 1,
+        "type": "domain-model",
+        "title": "Fulfillment / 履约",
+        "question": "该上下文中的聚合边界、根与成员是什么？",
+        "scope": "合成教学；仅履约上下文",
+        "context": "Fulfillment",
+        "sources": {
+          "G_Fulfillment_FulfillmentAggregate": {
+            "text": "【合成教学事实】Fulfillment_FulfillmentAggregate是Fulfillment上下文的不嵌套聚合；名称Fulfillment Aggregate / 履约聚合，唯一根为FulfillmentOrder。",
+            "location": "synthetic-commerce-landscape:G_Fulfillment_FulfillmentAggregate"
+          },
+          "N_Fulfillment_FulfillmentOrder": {
+            "text": "【合成教学事实】FulfillmentOrder（履约单）是Fulfillment上下文FulfillmentAggregate聚合的root。它不是数据库表定义，不提供字段或方法。",
+            "location": "synthetic-commerce-landscape:N_Fulfillment_FulfillmentOrder"
+          },
+          "N_Fulfillment_FulfillmentLine": {
+            "text": "【合成教学事实】FulfillmentLine（履约明细）是Fulfillment上下文FulfillmentAggregate聚合的entity。它不是数据库表定义，不提供字段或方法。",
+            "location": "synthetic-commerce-landscape:N_Fulfillment_FulfillmentLine"
+          },
+          "N_Fulfillment_PickingPlan": {
+            "text": "【合成教学事实】PickingPlan（拣货计划）是Fulfillment上下文FulfillmentAggregate聚合的value-object。它不是数据库表定义，不提供字段或方法。",
+            "location": "synthetic-commerce-landscape:N_Fulfillment_PickingPlan"
+          },
+          "R_Contains_Fulfillment_FulfillmentLine": {
+            "text": "【合成教学事实】Fulfillment_FulfillmentOrder作为整体组合Fulfillment_FulfillmentLine，根端数量1，成员端数量0..*。",
+            "location": "synthetic-commerce-landscape:R_Contains_Fulfillment_FulfillmentLine"
+          },
+          "R_Contains_Fulfillment_PickingPlan": {
+            "text": "【合成教学事实】Fulfillment_FulfillmentOrder作为整体组合Fulfillment_PickingPlan，根端数量1，成员端数量1。",
+            "location": "synthetic-commerce-landscape:R_Contains_Fulfillment_PickingPlan"
+          },
+          "G_Fulfillment_ShipmentAggregate": {
+            "text": "【合成教学事实】Fulfillment_ShipmentAggregate是Fulfillment上下文的不嵌套聚合；名称Shipment Aggregate / 运单聚合，唯一根为Shipment。",
+            "location": "synthetic-commerce-landscape:G_Fulfillment_ShipmentAggregate"
+          },
+          "N_Fulfillment_Shipment": {
+            "text": "【合成教学事实】Shipment（运单）是Fulfillment上下文ShipmentAggregate聚合的root。它不是数据库表定义，不提供字段或方法。",
+            "location": "synthetic-commerce-landscape:N_Fulfillment_Shipment"
+          },
+          "N_Fulfillment_ShipmentPackage": {
+            "text": "【合成教学事实】ShipmentPackage（包裹）是Fulfillment上下文ShipmentAggregate聚合的entity。它不是数据库表定义，不提供字段或方法。",
+            "location": "synthetic-commerce-landscape:N_Fulfillment_ShipmentPackage"
+          },
+          "N_Fulfillment_TrackingNumber": {
+            "text": "【合成教学事实】TrackingNumber（物流单号）是Fulfillment上下文ShipmentAggregate聚合的value-object。它不是数据库表定义，不提供字段或方法。",
+            "location": "synthetic-commerce-landscape:N_Fulfillment_TrackingNumber"
+          },
+          "N_Fulfillment_CarrierCode": {
+            "text": "【合成教学事实】CarrierCode（承运商编码）是Fulfillment上下文ShipmentAggregate聚合的value-object。它不是数据库表定义，不提供字段或方法。",
+            "location": "synthetic-commerce-landscape:N_Fulfillment_CarrierCode"
+          },
+          "R_Contains_Fulfillment_ShipmentPackage": {
+            "text": "【合成教学事实】Fulfillment_Shipment作为整体组合Fulfillment_ShipmentPackage，根端数量1，成员端数量0..*。",
+            "location": "synthetic-commerce-landscape:R_Contains_Fulfillment_ShipmentPackage"
+          },
+          "R_Contains_Fulfillment_TrackingNumber": {
+            "text": "【合成教学事实】Fulfillment_Shipment作为整体组合Fulfillment_TrackingNumber，根端数量1，成员端数量1。",
+            "location": "synthetic-commerce-landscape:R_Contains_Fulfillment_TrackingNumber"
+          },
+          "R_Contains_Fulfillment_CarrierCode": {
+            "text": "【合成教学事实】Fulfillment_Shipment作为整体组合Fulfillment_CarrierCode，根端数量1，成员端数量1。",
+            "location": "synthetic-commerce-landscape:R_Contains_Fulfillment_CarrierCode"
+          },
+          "R_LocalRef_Fulfillment": {
+            "text": "【合成教学事实】Fulfillment上下文中Shipment仅按FulfillmentOrderId引用FulfillmentOrder；跨聚合不组合、不表示FK。",
+            "location": "synthetic-commerce-landscape:R_LocalRef_Fulfillment"
+          }
+        },
+        "nodes": [
+          {
+            "id": "Fulfillment_FulfillmentOrder",
+            "label": "履约单",
+            "english": "FulfillmentOrder",
+            "kind": "root",
+            "group": "Fulfillment_FulfillmentAggregate",
+            "evidence": [
+              "N_Fulfillment_FulfillmentOrder"
+            ]
+          },
+          {
+            "id": "Fulfillment_FulfillmentLine",
+            "label": "履约明细",
+            "english": "FulfillmentLine",
+            "kind": "entity",
+            "group": "Fulfillment_FulfillmentAggregate",
+            "evidence": [
+              "N_Fulfillment_FulfillmentLine"
+            ]
+          },
+          {
+            "id": "Fulfillment_PickingPlan",
+            "label": "拣货计划",
+            "english": "PickingPlan",
+            "kind": "value-object",
+            "group": "Fulfillment_FulfillmentAggregate",
+            "evidence": [
+              "N_Fulfillment_PickingPlan"
+            ]
+          },
+          {
+            "id": "Fulfillment_Shipment",
+            "label": "运单",
+            "english": "Shipment",
+            "kind": "root",
+            "group": "Fulfillment_ShipmentAggregate",
+            "evidence": [
+              "N_Fulfillment_Shipment"
+            ]
+          },
+          {
+            "id": "Fulfillment_ShipmentPackage",
+            "label": "包裹",
+            "english": "ShipmentPackage",
+            "kind": "entity",
+            "group": "Fulfillment_ShipmentAggregate",
+            "evidence": [
+              "N_Fulfillment_ShipmentPackage"
+            ]
+          },
+          {
+            "id": "Fulfillment_TrackingNumber",
+            "label": "物流单号",
+            "english": "TrackingNumber",
+            "kind": "value-object",
+            "group": "Fulfillment_ShipmentAggregate",
+            "evidence": [
+              "N_Fulfillment_TrackingNumber"
+            ]
+          },
+          {
+            "id": "Fulfillment_CarrierCode",
+            "label": "承运商编码",
+            "english": "CarrierCode",
+            "kind": "value-object",
+            "group": "Fulfillment_ShipmentAggregate",
+            "evidence": [
+              "N_Fulfillment_CarrierCode"
+            ]
+          }
+        ],
+        "groups": [
+          {
+            "id": "Fulfillment_FulfillmentAggregate",
+            "label": "Fulfillment Aggregate / 履约聚合",
+            "kind": "aggregate",
+            "evidence": [
+              "G_Fulfillment_FulfillmentAggregate"
+            ]
+          },
+          {
+            "id": "Fulfillment_ShipmentAggregate",
+            "label": "Shipment Aggregate / 运单聚合",
+            "kind": "aggregate",
+            "evidence": [
+              "G_Fulfillment_ShipmentAggregate"
+            ]
+          }
+        ],
+        "edges": [
+          {
+            "id": "Contains_Fulfillment_FulfillmentLine",
+            "to": "Fulfillment_FulfillmentLine",
+            "kind": "composition",
+            "fromCard": "1",
+            "toCard": "0..*",
+            "evidence": [
+              "R_Contains_Fulfillment_FulfillmentLine"
+            ],
+            "from": "Fulfillment_FulfillmentOrder"
+          },
+          {
+            "id": "Contains_Fulfillment_PickingPlan",
+            "to": "Fulfillment_PickingPlan",
+            "kind": "composition",
+            "fromCard": "1",
+            "toCard": "1",
+            "evidence": [
+              "R_Contains_Fulfillment_PickingPlan"
+            ],
+            "from": "Fulfillment_FulfillmentOrder"
+          },
+          {
+            "id": "Contains_Fulfillment_ShipmentPackage",
+            "to": "Fulfillment_ShipmentPackage",
+            "kind": "composition",
+            "fromCard": "1",
+            "toCard": "0..*",
+            "evidence": [
+              "R_Contains_Fulfillment_ShipmentPackage"
+            ],
+            "from": "Fulfillment_Shipment"
+          },
+          {
+            "id": "Contains_Fulfillment_TrackingNumber",
+            "to": "Fulfillment_TrackingNumber",
+            "kind": "composition",
+            "fromCard": "1",
+            "toCard": "1",
+            "evidence": [
+              "R_Contains_Fulfillment_TrackingNumber"
+            ],
+            "from": "Fulfillment_Shipment"
+          },
+          {
+            "id": "Contains_Fulfillment_CarrierCode",
+            "to": "Fulfillment_CarrierCode",
+            "kind": "composition",
+            "fromCard": "1",
+            "toCard": "1",
+            "evidence": [
+              "R_Contains_Fulfillment_CarrierCode"
+            ],
+            "from": "Fulfillment_Shipment"
+          },
+          {
+            "id": "LocalRef_Fulfillment",
+            "to": "Fulfillment_FulfillmentOrder",
+            "kind": "id-reference",
+            "fromCard": "0..*",
+            "toCard": "1",
+            "reference": "FulfillmentOrderId",
+            "evidence": [
+              "R_LocalRef_Fulfillment"
+            ],
+            "from": "Fulfillment_Shipment"
+          }
+        ],
+        "composition": {
+          "density": "high",
+          "direction": "DOWN",
+          "readingWidth": 2200
+        }
+      }
+    },
+    {
+      "id": "AfterSales",
+      "label": "售后",
+      "english": "AfterSales",
+      "evidence": [
+        "Context_AfterSales"
+      ],
+      "model": {
+        "version": 1,
+        "type": "domain-model",
+        "title": "AfterSales / 售后",
+        "question": "该上下文中的聚合边界、根与成员是什么？",
+        "scope": "合成教学；仅售后上下文",
+        "context": "AfterSales",
+        "sources": {
+          "G_AfterSales_ServiceCaseAggregate": {
+            "text": "【合成教学事实】AfterSales_ServiceCaseAggregate是AfterSales上下文的不嵌套聚合；名称Service Case Aggregate / 服务聚合，唯一根为ServiceCase。",
+            "location": "synthetic-commerce-landscape:G_AfterSales_ServiceCaseAggregate"
+          },
+          "N_AfterSales_ServiceCase": {
+            "text": "【合成教学事实】ServiceCase（服务单）是AfterSales上下文ServiceCaseAggregate聚合的root。它不是数据库表定义，不提供字段或方法。",
+            "location": "synthetic-commerce-landscape:N_AfterSales_ServiceCase"
+          },
+          "N_AfterSales_CaseEvidence": {
+            "text": "【合成教学事实】CaseEvidence（问题凭证）是AfterSales上下文ServiceCaseAggregate聚合的entity。它不是数据库表定义，不提供字段或方法。",
+            "location": "synthetic-commerce-landscape:N_AfterSales_CaseEvidence"
+          },
+          "N_AfterSales_ServiceReason": {
+            "text": "【合成教学事实】ServiceReason（服务原因）是AfterSales上下文ServiceCaseAggregate聚合的value-object。它不是数据库表定义，不提供字段或方法。",
+            "location": "synthetic-commerce-landscape:N_AfterSales_ServiceReason"
+          },
+          "R_Contains_AfterSales_CaseEvidence": {
+            "text": "【合成教学事实】AfterSales_ServiceCase作为整体组合AfterSales_CaseEvidence，根端数量1，成员端数量0..*。",
+            "location": "synthetic-commerce-landscape:R_Contains_AfterSales_CaseEvidence"
+          },
+          "R_Contains_AfterSales_ServiceReason": {
+            "text": "【合成教学事实】AfterSales_ServiceCase作为整体组合AfterSales_ServiceReason，根端数量1，成员端数量1。",
+            "location": "synthetic-commerce-landscape:R_Contains_AfterSales_ServiceReason"
+          },
+          "G_AfterSales_ReturnAggregate": {
+            "text": "【合成教学事实】AfterSales_ReturnAggregate是AfterSales上下文的不嵌套聚合；名称Return Aggregate / 退货聚合，唯一根为ReturnOrder。",
+            "location": "synthetic-commerce-landscape:G_AfterSales_ReturnAggregate"
+          },
+          "N_AfterSales_ReturnOrder": {
+            "text": "【合成教学事实】ReturnOrder（退货单）是AfterSales上下文ReturnAggregate聚合的root。它不是数据库表定义，不提供字段或方法。",
+            "location": "synthetic-commerce-landscape:N_AfterSales_ReturnOrder"
+          },
+          "N_AfterSales_ReturnLine": {
+            "text": "【合成教学事实】ReturnLine（退货明细）是AfterSales上下文ReturnAggregate聚合的entity。它不是数据库表定义，不提供字段或方法。",
+            "location": "synthetic-commerce-landscape:N_AfterSales_ReturnLine"
+          },
+          "N_AfterSales_ReturnCondition": {
+            "text": "【合成教学事实】ReturnCondition（退货条件）是AfterSales上下文ReturnAggregate聚合的value-object。它不是数据库表定义，不提供字段或方法。",
+            "location": "synthetic-commerce-landscape:N_AfterSales_ReturnCondition"
+          },
+          "N_AfterSales_ReturnAddress": {
+            "text": "【合成教学事实】ReturnAddress（退货地址）是AfterSales上下文ReturnAggregate聚合的value-object。它不是数据库表定义，不提供字段或方法。",
+            "location": "synthetic-commerce-landscape:N_AfterSales_ReturnAddress"
+          },
+          "R_Contains_AfterSales_ReturnLine": {
+            "text": "【合成教学事实】AfterSales_ReturnOrder作为整体组合AfterSales_ReturnLine，根端数量1，成员端数量0..*。",
+            "location": "synthetic-commerce-landscape:R_Contains_AfterSales_ReturnLine"
+          },
+          "R_Contains_AfterSales_ReturnCondition": {
+            "text": "【合成教学事实】AfterSales_ReturnOrder作为整体组合AfterSales_ReturnCondition，根端数量1，成员端数量1。",
+            "location": "synthetic-commerce-landscape:R_Contains_AfterSales_ReturnCondition"
+          },
+          "R_Contains_AfterSales_ReturnAddress": {
+            "text": "【合成教学事实】AfterSales_ReturnOrder作为整体组合AfterSales_ReturnAddress，根端数量1，成员端数量1。",
+            "location": "synthetic-commerce-landscape:R_Contains_AfterSales_ReturnAddress"
+          },
+          "R_LocalRef_AfterSales": {
+            "text": "【合成教学事实】AfterSales上下文中ReturnOrder仅按ServiceCaseId引用ServiceCase；跨聚合不组合、不表示FK。",
+            "location": "synthetic-commerce-landscape:R_LocalRef_AfterSales"
+          }
+        },
+        "nodes": [
+          {
+            "id": "AfterSales_ServiceCase",
+            "label": "服务单",
+            "english": "ServiceCase",
+            "kind": "root",
+            "group": "AfterSales_ServiceCaseAggregate",
+            "evidence": [
+              "N_AfterSales_ServiceCase"
+            ]
+          },
+          {
+            "id": "AfterSales_CaseEvidence",
+            "label": "问题凭证",
+            "english": "CaseEvidence",
+            "kind": "entity",
+            "group": "AfterSales_ServiceCaseAggregate",
+            "evidence": [
+              "N_AfterSales_CaseEvidence"
+            ]
+          },
+          {
+            "id": "AfterSales_ServiceReason",
+            "label": "服务原因",
+            "english": "ServiceReason",
+            "kind": "value-object",
+            "group": "AfterSales_ServiceCaseAggregate",
+            "evidence": [
+              "N_AfterSales_ServiceReason"
+            ]
+          },
+          {
+            "id": "AfterSales_ReturnOrder",
+            "label": "退货单",
+            "english": "ReturnOrder",
+            "kind": "root",
+            "group": "AfterSales_ReturnAggregate",
+            "evidence": [
+              "N_AfterSales_ReturnOrder"
+            ]
+          },
+          {
+            "id": "AfterSales_ReturnLine",
+            "label": "退货明细",
+            "english": "ReturnLine",
+            "kind": "entity",
+            "group": "AfterSales_ReturnAggregate",
+            "evidence": [
+              "N_AfterSales_ReturnLine"
+            ]
+          },
+          {
+            "id": "AfterSales_ReturnCondition",
+            "label": "退货条件",
+            "english": "ReturnCondition",
+            "kind": "value-object",
+            "group": "AfterSales_ReturnAggregate",
+            "evidence": [
+              "N_AfterSales_ReturnCondition"
+            ]
+          },
+          {
+            "id": "AfterSales_ReturnAddress",
+            "label": "退货地址",
+            "english": "ReturnAddress",
+            "kind": "value-object",
+            "group": "AfterSales_ReturnAggregate",
+            "evidence": [
+              "N_AfterSales_ReturnAddress"
+            ]
+          }
+        ],
+        "groups": [
+          {
+            "id": "AfterSales_ServiceCaseAggregate",
+            "label": "Service Case Aggregate / 服务聚合",
+            "kind": "aggregate",
+            "evidence": [
+              "G_AfterSales_ServiceCaseAggregate"
+            ]
+          },
+          {
+            "id": "AfterSales_ReturnAggregate",
+            "label": "Return Aggregate / 退货聚合",
+            "kind": "aggregate",
+            "evidence": [
+              "G_AfterSales_ReturnAggregate"
+            ]
+          }
+        ],
+        "edges": [
+          {
+            "id": "Contains_AfterSales_CaseEvidence",
+            "to": "AfterSales_CaseEvidence",
+            "kind": "composition",
+            "fromCard": "1",
+            "toCard": "0..*",
+            "evidence": [
+              "R_Contains_AfterSales_CaseEvidence"
+            ],
+            "from": "AfterSales_ServiceCase"
+          },
+          {
+            "id": "Contains_AfterSales_ServiceReason",
+            "to": "AfterSales_ServiceReason",
+            "kind": "composition",
+            "fromCard": "1",
+            "toCard": "1",
+            "evidence": [
+              "R_Contains_AfterSales_ServiceReason"
+            ],
+            "from": "AfterSales_ServiceCase"
+          },
+          {
+            "id": "Contains_AfterSales_ReturnLine",
+            "to": "AfterSales_ReturnLine",
+            "kind": "composition",
+            "fromCard": "1",
+            "toCard": "0..*",
+            "evidence": [
+              "R_Contains_AfterSales_ReturnLine"
+            ],
+            "from": "AfterSales_ReturnOrder"
+          },
+          {
+            "id": "Contains_AfterSales_ReturnCondition",
+            "to": "AfterSales_ReturnCondition",
+            "kind": "composition",
+            "fromCard": "1",
+            "toCard": "1",
+            "evidence": [
+              "R_Contains_AfterSales_ReturnCondition"
+            ],
+            "from": "AfterSales_ReturnOrder"
+          },
+          {
+            "id": "Contains_AfterSales_ReturnAddress",
+            "to": "AfterSales_ReturnAddress",
+            "kind": "composition",
+            "fromCard": "1",
+            "toCard": "1",
+            "evidence": [
+              "R_Contains_AfterSales_ReturnAddress"
+            ],
+            "from": "AfterSales_ReturnOrder"
+          },
+          {
+            "id": "LocalRef_AfterSales",
+            "to": "AfterSales_ServiceCase",
+            "kind": "id-reference",
+            "fromCard": "0..*",
+            "toCard": "1",
+            "reference": "ServiceCaseId",
+            "evidence": [
+              "R_LocalRef_AfterSales"
+            ],
+            "from": "AfterSales_ReturnOrder"
+          }
+        ],
+        "composition": {
+          "density": "high",
+          "direction": "DOWN",
+          "readingWidth": 2200
+        }
+      }
+    },
+    {
+      "id": "Promotion",
+      "label": "营销",
+      "english": "Promotion",
+      "evidence": [
+        "Context_Promotion"
+      ],
+      "model": {
+        "version": 1,
+        "type": "domain-model",
+        "title": "Promotion / 营销",
+        "question": "该上下文中的聚合边界、根与成员是什么？",
+        "scope": "合成教学；仅营销上下文",
+        "context": "Promotion",
+        "sources": {
+          "G_Promotion_CampaignAggregate": {
+            "text": "【合成教学事实】Promotion_CampaignAggregate是Promotion上下文的不嵌套聚合；名称Campaign Aggregate / 活动聚合，唯一根为Campaign。",
+            "location": "synthetic-commerce-landscape:G_Promotion_CampaignAggregate"
+          },
+          "N_Promotion_Campaign": {
+            "text": "【合成教学事实】Campaign（营销活动）是Promotion上下文CampaignAggregate聚合的root。它不是数据库表定义，不提供字段或方法。",
+            "location": "synthetic-commerce-landscape:N_Promotion_Campaign"
+          },
+          "N_Promotion_CampaignRule": {
+            "text": "【合成教学事实】CampaignRule（活动规则）是Promotion上下文CampaignAggregate聚合的entity。它不是数据库表定义，不提供字段或方法。",
+            "location": "synthetic-commerce-landscape:N_Promotion_CampaignRule"
+          },
+          "N_Promotion_CampaignWindow": {
+            "text": "【合成教学事实】CampaignWindow（活动时段）是Promotion上下文CampaignAggregate聚合的value-object。它不是数据库表定义，不提供字段或方法。",
+            "location": "synthetic-commerce-landscape:N_Promotion_CampaignWindow"
+          },
+          "R_Contains_Promotion_CampaignRule": {
+            "text": "【合成教学事实】Promotion_Campaign作为整体组合Promotion_CampaignRule，根端数量1，成员端数量0..*。",
+            "location": "synthetic-commerce-landscape:R_Contains_Promotion_CampaignRule"
+          },
+          "R_Contains_Promotion_CampaignWindow": {
+            "text": "【合成教学事实】Promotion_Campaign作为整体组合Promotion_CampaignWindow，根端数量1，成员端数量1。",
+            "location": "synthetic-commerce-landscape:R_Contains_Promotion_CampaignWindow"
+          },
+          "G_Promotion_CouponAggregate": {
+            "text": "【合成教学事实】Promotion_CouponAggregate是Promotion上下文的不嵌套聚合；名称Coupon Batch Aggregate / 券批次聚合，唯一根为CouponBatch。",
+            "location": "synthetic-commerce-landscape:G_Promotion_CouponAggregate"
+          },
+          "N_Promotion_CouponBatch": {
+            "text": "【合成教学事实】CouponBatch（券批次）是Promotion上下文CouponAggregate聚合的root。它不是数据库表定义，不提供字段或方法。",
+            "location": "synthetic-commerce-landscape:N_Promotion_CouponBatch"
+          },
+          "G_Promotion_CouponIdentityAggregate": {
+            "text": "【合成教学事实】Promotion_CouponIdentityAggregate是Promotion上下文的不嵌套聚合；名称Coupon Identity Aggregate / 券身份聚合，唯一根为Coupon。",
+            "location": "synthetic-commerce-landscape:G_Promotion_CouponIdentityAggregate"
+          },
+          "N_Promotion_Coupon": {
+            "text": "【合成教学事实】Coupon（优惠券）是Promotion上下文CouponIdentityAggregate聚合的root。它不是数据库表定义，不提供字段或方法。",
+            "location": "synthetic-commerce-landscape:N_Promotion_Coupon"
+          },
+          "N_Promotion_CouponCode": {
+            "text": "【合成教学事实】CouponCode（优惠券码）是Promotion上下文CouponIdentityAggregate聚合的value-object。它不是数据库表定义，不提供字段或方法。",
+            "location": "synthetic-commerce-landscape:N_Promotion_CouponCode"
+          },
+          "N_Promotion_CouponEligibility": {
+            "text": "【合成教学事实】CouponEligibility（适用条件）是Promotion上下文CouponIdentityAggregate聚合的value-object。它不是数据库表定义，不提供字段或方法。",
+            "location": "synthetic-commerce-landscape:N_Promotion_CouponEligibility"
+          },
+          "R_Contains_Promotion_CouponCode": {
+            "text": "【合成教学事实】Promotion_Coupon作为整体组合Promotion_CouponCode，根端数量1，成员端数量1。",
+            "location": "synthetic-commerce-landscape:R_Contains_Promotion_CouponCode"
+          },
+          "R_Contains_Promotion_CouponEligibility": {
+            "text": "【合成教学事实】Promotion_Coupon作为整体组合Promotion_CouponEligibility，根端数量1，成员端数量1。",
+            "location": "synthetic-commerce-landscape:R_Contains_Promotion_CouponEligibility"
+          },
+          "R_LocalRef_Promotion": {
+            "text": "【合成教学事实】Promotion上下文中Coupon仅按CampaignId引用Campaign；跨聚合不组合、不表示FK。",
+            "location": "synthetic-commerce-landscape:R_LocalRef_Promotion"
+          }
+        },
+        "nodes": [
+          {
+            "id": "Promotion_Campaign",
+            "label": "营销活动",
+            "english": "Campaign",
+            "kind": "root",
+            "group": "Promotion_CampaignAggregate",
+            "evidence": [
+              "N_Promotion_Campaign"
+            ]
+          },
+          {
+            "id": "Promotion_CampaignRule",
+            "label": "活动规则",
+            "english": "CampaignRule",
+            "kind": "entity",
+            "group": "Promotion_CampaignAggregate",
+            "evidence": [
+              "N_Promotion_CampaignRule"
+            ]
+          },
+          {
+            "id": "Promotion_CampaignWindow",
+            "label": "活动时段",
+            "english": "CampaignWindow",
+            "kind": "value-object",
+            "group": "Promotion_CampaignAggregate",
+            "evidence": [
+              "N_Promotion_CampaignWindow"
+            ]
+          },
+          {
+            "id": "Promotion_CouponBatch",
+            "label": "券批次",
+            "english": "CouponBatch",
+            "kind": "root",
+            "group": "Promotion_CouponAggregate",
+            "evidence": [
+              "N_Promotion_CouponBatch"
+            ]
+          },
+          {
+            "id": "Promotion_Coupon",
+            "label": "优惠券",
+            "english": "Coupon",
+            "kind": "root",
+            "group": "Promotion_CouponIdentityAggregate",
+            "evidence": [
+              "N_Promotion_Coupon"
+            ]
+          },
+          {
+            "id": "Promotion_CouponCode",
+            "label": "优惠券码",
+            "english": "CouponCode",
+            "kind": "value-object",
+            "group": "Promotion_CouponIdentityAggregate",
+            "evidence": [
+              "N_Promotion_CouponCode"
+            ]
+          },
+          {
+            "id": "Promotion_CouponEligibility",
+            "label": "适用条件",
+            "english": "CouponEligibility",
+            "kind": "value-object",
+            "group": "Promotion_CouponIdentityAggregate",
+            "evidence": [
+              "N_Promotion_CouponEligibility"
+            ]
+          }
+        ],
+        "groups": [
+          {
+            "id": "Promotion_CampaignAggregate",
+            "label": "Campaign Aggregate / 活动聚合",
+            "kind": "aggregate",
+            "evidence": [
+              "G_Promotion_CampaignAggregate"
+            ]
+          },
+          {
+            "id": "Promotion_CouponAggregate",
+            "label": "Coupon Batch Aggregate / 券批次聚合",
+            "kind": "aggregate",
+            "evidence": [
+              "G_Promotion_CouponAggregate"
+            ]
+          },
+          {
+            "id": "Promotion_CouponIdentityAggregate",
+            "label": "Coupon Identity Aggregate / 券身份聚合",
+            "kind": "aggregate",
+            "evidence": [
+              "G_Promotion_CouponIdentityAggregate"
+            ]
+          }
+        ],
+        "edges": [
+          {
+            "id": "Contains_Promotion_CampaignRule",
+            "to": "Promotion_CampaignRule",
+            "kind": "composition",
+            "fromCard": "1",
+            "toCard": "0..*",
+            "evidence": [
+              "R_Contains_Promotion_CampaignRule"
+            ],
+            "from": "Promotion_Campaign"
+          },
+          {
+            "id": "Contains_Promotion_CampaignWindow",
+            "to": "Promotion_CampaignWindow",
+            "kind": "composition",
+            "fromCard": "1",
+            "toCard": "1",
+            "evidence": [
+              "R_Contains_Promotion_CampaignWindow"
+            ],
+            "from": "Promotion_Campaign"
+          },
+          {
+            "id": "Contains_Promotion_CouponCode",
+            "to": "Promotion_CouponCode",
+            "kind": "composition",
+            "fromCard": "1",
+            "toCard": "1",
+            "evidence": [
+              "R_Contains_Promotion_CouponCode"
+            ],
+            "from": "Promotion_Coupon"
+          },
+          {
+            "id": "Contains_Promotion_CouponEligibility",
+            "to": "Promotion_CouponEligibility",
+            "kind": "composition",
+            "fromCard": "1",
+            "toCard": "1",
+            "evidence": [
+              "R_Contains_Promotion_CouponEligibility"
+            ],
+            "from": "Promotion_Coupon"
+          },
+          {
+            "id": "LocalRef_Promotion",
+            "to": "Promotion_Campaign",
+            "kind": "id-reference",
+            "fromCard": "0..*",
+            "toCard": "1",
+            "reference": "CampaignId",
+            "evidence": [
+              "R_LocalRef_Promotion"
+            ],
+            "from": "Promotion_Coupon"
+          }
+        ],
+        "composition": {
+          "density": "high",
+          "direction": "DOWN",
+          "readingWidth": 2200
+        }
+      }
+    },
+    {
+      "id": "Customer",
+      "label": "客户",
+      "english": "Customer",
+      "evidence": [
+        "Context_Customer"
+      ],
+      "model": {
+        "version": 1,
+        "type": "domain-model",
+        "title": "Customer / 客户",
+        "question": "该上下文中的聚合边界、根与成员是什么？",
+        "scope": "合成教学；仅客户上下文",
+        "context": "Customer",
+        "sources": {
+          "G_Customer_CustomerAggregate": {
+            "text": "【合成教学事实】Customer_CustomerAggregate是Customer上下文的不嵌套聚合；名称Customer Aggregate / 客户聚合，唯一根为Customer。",
+            "location": "synthetic-commerce-landscape:G_Customer_CustomerAggregate"
+          },
+          "N_Customer_Customer": {
+            "text": "【合成教学事实】Customer（客户）是Customer上下文CustomerAggregate聚合的root。它不是数据库表定义，不提供字段或方法。",
+            "location": "synthetic-commerce-landscape:N_Customer_Customer"
+          },
+          "N_Customer_ContactPoint": {
+            "text": "【合成教学事实】ContactPoint（联系方式）是Customer上下文CustomerAggregate聚合的entity。它不是数据库表定义，不提供字段或方法。",
+            "location": "synthetic-commerce-landscape:N_Customer_ContactPoint"
+          },
+          "N_Customer_CustomerIdentity": {
+            "text": "【合成教学事实】CustomerIdentity（客户身份）是Customer上下文CustomerAggregate聚合的value-object。它不是数据库表定义，不提供字段或方法。",
+            "location": "synthetic-commerce-landscape:N_Customer_CustomerIdentity"
+          },
+          "N_Customer_CustomerPreference": {
+            "text": "【合成教学事实】CustomerPreference（客户偏好）是Customer上下文CustomerAggregate聚合的value-object。它不是数据库表定义，不提供字段或方法。",
+            "location": "synthetic-commerce-landscape:N_Customer_CustomerPreference"
+          },
+          "R_Contains_Customer_ContactPoint": {
+            "text": "【合成教学事实】Customer_Customer作为整体组合Customer_ContactPoint，根端数量1，成员端数量0..*。",
+            "location": "synthetic-commerce-landscape:R_Contains_Customer_ContactPoint"
+          },
+          "R_Contains_Customer_CustomerIdentity": {
+            "text": "【合成教学事实】Customer_Customer作为整体组合Customer_CustomerIdentity，根端数量1，成员端数量1。",
+            "location": "synthetic-commerce-landscape:R_Contains_Customer_CustomerIdentity"
+          },
+          "R_Contains_Customer_CustomerPreference": {
+            "text": "【合成教学事实】Customer_Customer作为整体组合Customer_CustomerPreference，根端数量1，成员端数量1。",
+            "location": "synthetic-commerce-landscape:R_Contains_Customer_CustomerPreference"
+          },
+          "G_Customer_AccountAggregate": {
+            "text": "【合成教学事实】Customer_AccountAggregate是Customer上下文的不嵌套聚合；名称Account Aggregate / 账户聚合，唯一根为CustomerAccount。",
+            "location": "synthetic-commerce-landscape:G_Customer_AccountAggregate"
+          },
+          "N_Customer_CustomerAccount": {
+            "text": "【合成教学事实】CustomerAccount（客户账户）是Customer上下文AccountAggregate聚合的root。它不是数据库表定义，不提供字段或方法。",
+            "location": "synthetic-commerce-landscape:N_Customer_CustomerAccount"
+          },
+          "N_Customer_AccountCredential": {
+            "text": "【合成教学事实】AccountCredential（账户凭证）是Customer上下文AccountAggregate聚合的entity。它不是数据库表定义，不提供字段或方法。",
+            "location": "synthetic-commerce-landscape:N_Customer_AccountCredential"
+          },
+          "N_Customer_AccountStatus": {
+            "text": "【合成教学事实】AccountStatus（账户状态）是Customer上下文AccountAggregate聚合的value-object。它不是数据库表定义，不提供字段或方法。",
+            "location": "synthetic-commerce-landscape:N_Customer_AccountStatus"
+          },
+          "R_Contains_Customer_AccountCredential": {
+            "text": "【合成教学事实】Customer_CustomerAccount作为整体组合Customer_AccountCredential，根端数量1，成员端数量0..*。",
+            "location": "synthetic-commerce-landscape:R_Contains_Customer_AccountCredential"
+          },
+          "R_Contains_Customer_AccountStatus": {
+            "text": "【合成教学事实】Customer_CustomerAccount作为整体组合Customer_AccountStatus，根端数量1，成员端数量1。",
+            "location": "synthetic-commerce-landscape:R_Contains_Customer_AccountStatus"
+          },
+          "R_LocalRef_Customer": {
+            "text": "【合成教学事实】Customer上下文中CustomerAccount仅按CustomerId引用Customer；跨聚合不组合、不表示FK。",
+            "location": "synthetic-commerce-landscape:R_LocalRef_Customer"
+          }
+        },
+        "nodes": [
+          {
+            "id": "Customer_Customer",
+            "label": "客户",
+            "english": "Customer",
+            "kind": "root",
+            "group": "Customer_CustomerAggregate",
+            "evidence": [
+              "N_Customer_Customer"
+            ]
+          },
+          {
+            "id": "Customer_ContactPoint",
+            "label": "联系方式",
+            "english": "ContactPoint",
+            "kind": "entity",
+            "group": "Customer_CustomerAggregate",
+            "evidence": [
+              "N_Customer_ContactPoint"
+            ]
+          },
+          {
+            "id": "Customer_CustomerIdentity",
+            "label": "客户身份",
+            "english": "CustomerIdentity",
+            "kind": "value-object",
+            "group": "Customer_CustomerAggregate",
+            "evidence": [
+              "N_Customer_CustomerIdentity"
+            ]
+          },
+          {
+            "id": "Customer_CustomerPreference",
+            "label": "客户偏好",
+            "english": "CustomerPreference",
+            "kind": "value-object",
+            "group": "Customer_CustomerAggregate",
+            "evidence": [
+              "N_Customer_CustomerPreference"
+            ]
+          },
+          {
+            "id": "Customer_CustomerAccount",
+            "label": "客户账户",
+            "english": "CustomerAccount",
+            "kind": "root",
+            "group": "Customer_AccountAggregate",
+            "evidence": [
+              "N_Customer_CustomerAccount"
+            ]
+          },
+          {
+            "id": "Customer_AccountCredential",
+            "label": "账户凭证",
+            "english": "AccountCredential",
+            "kind": "entity",
+            "group": "Customer_AccountAggregate",
+            "evidence": [
+              "N_Customer_AccountCredential"
+            ]
+          },
+          {
+            "id": "Customer_AccountStatus",
+            "label": "账户状态",
+            "english": "AccountStatus",
+            "kind": "value-object",
+            "group": "Customer_AccountAggregate",
+            "evidence": [
+              "N_Customer_AccountStatus"
+            ]
+          }
+        ],
+        "groups": [
+          {
+            "id": "Customer_CustomerAggregate",
+            "label": "Customer Aggregate / 客户聚合",
+            "kind": "aggregate",
+            "evidence": [
+              "G_Customer_CustomerAggregate"
+            ]
+          },
+          {
+            "id": "Customer_AccountAggregate",
+            "label": "Account Aggregate / 账户聚合",
+            "kind": "aggregate",
+            "evidence": [
+              "G_Customer_AccountAggregate"
+            ]
+          }
+        ],
+        "edges": [
+          {
+            "id": "Contains_Customer_ContactPoint",
+            "to": "Customer_ContactPoint",
+            "kind": "composition",
+            "fromCard": "1",
+            "toCard": "0..*",
+            "evidence": [
+              "R_Contains_Customer_ContactPoint"
+            ],
+            "from": "Customer_Customer"
+          },
+          {
+            "id": "Contains_Customer_CustomerIdentity",
+            "to": "Customer_CustomerIdentity",
+            "kind": "composition",
+            "fromCard": "1",
+            "toCard": "1",
+            "evidence": [
+              "R_Contains_Customer_CustomerIdentity"
+            ],
+            "from": "Customer_Customer"
+          },
+          {
+            "id": "Contains_Customer_CustomerPreference",
+            "to": "Customer_CustomerPreference",
+            "kind": "composition",
+            "fromCard": "1",
+            "toCard": "1",
+            "evidence": [
+              "R_Contains_Customer_CustomerPreference"
+            ],
+            "from": "Customer_Customer"
+          },
+          {
+            "id": "Contains_Customer_AccountCredential",
+            "to": "Customer_AccountCredential",
+            "kind": "composition",
+            "fromCard": "1",
+            "toCard": "0..*",
+            "evidence": [
+              "R_Contains_Customer_AccountCredential"
+            ],
+            "from": "Customer_CustomerAccount"
+          },
+          {
+            "id": "Contains_Customer_AccountStatus",
+            "to": "Customer_AccountStatus",
+            "kind": "composition",
+            "fromCard": "1",
+            "toCard": "1",
+            "evidence": [
+              "R_Contains_Customer_AccountStatus"
+            ],
+            "from": "Customer_CustomerAccount"
+          },
+          {
+            "id": "LocalRef_Customer",
+            "to": "Customer_Customer",
+            "kind": "id-reference",
+            "fromCard": "0..*",
+            "toCard": "1",
+            "reference": "CustomerId",
+            "evidence": [
+              "R_LocalRef_Customer"
+            ],
+            "from": "Customer_CustomerAccount"
+          }
+        ],
+        "composition": {
+          "density": "high",
+          "direction": "DOWN",
+          "readingWidth": 2200
+        }
+      }
+    }
+  ],
+  "crossRelations": [
+    {
+      "id": "X01",
+      "to": "Catalog_SKU",
+      "kind": "id-reference",
+      "contract": "SKUId",
+      "evidence": [
+        "Cross_X01"
+      ],
+      "from": "Order_OrderLine"
+    },
+    {
+      "id": "X02",
+      "to": "Order_Order",
+      "kind": "id-reference",
+      "contract": "OrderId",
+      "evidence": [
+        "Cross_X02"
+      ],
+      "from": "Inventory_StockReservation"
+    },
+    {
+      "id": "X03",
+      "to": "Customer_Customer",
+      "kind": "id-reference",
+      "contract": "CustomerId",
+      "evidence": [
+        "Cross_X03"
+      ],
+      "from": "Order_Order"
+    },
+    {
+      "id": "X04",
+      "to": "Promotion_Coupon",
+      "kind": "id-reference",
+      "contract": "CouponId",
+      "evidence": [
+        "Cross_X04"
+      ],
+      "from": "Order_Order"
+    },
+    {
+      "id": "X05",
+      "to": "Order_Order",
+      "kind": "id-reference",
+      "contract": "OrderId",
+      "evidence": [
+        "Cross_X05"
+      ],
+      "from": "Payments_Payment"
+    },
+    {
+      "id": "X06",
+      "to": "AfterSales_ReturnOrder",
+      "kind": "id-reference",
+      "contract": "ReturnOrderId",
+      "evidence": [
+        "Cross_X06"
+      ],
+      "from": "Payments_Refund"
+    },
+    {
+      "id": "X07",
+      "to": "Order_Order",
+      "kind": "id-reference",
+      "contract": "OrderId",
+      "evidence": [
+        "Cross_X07"
+      ],
+      "from": "Fulfillment_FulfillmentOrder"
+    },
+    {
+      "id": "X08",
+      "to": "Order_Order",
+      "kind": "id-reference",
+      "contract": "OrderId",
+      "evidence": [
+        "Cross_X08"
+      ],
+      "from": "AfterSales_ServiceCase"
+    },
+    {
+      "id": "X09",
+      "to": "Inventory_StockItem",
+      "kind": "event-contract",
+      "contract": "ProductPublished.v1",
+      "evidence": [
+        "Cross_X09"
+      ],
+      "from": "Catalog_Product"
+    },
+    {
+      "id": "X10",
+      "to": "Order_OrderSubmission",
+      "kind": "event-contract",
+      "contract": "StockAvailabilityChanged.v1",
+      "evidence": [
+        "Cross_X10"
+      ],
+      "from": "Inventory_StockItem"
+    },
+    {
+      "id": "X11",
+      "to": "Inventory_StockItem",
+      "kind": "event-contract",
+      "contract": "OrderConfirmed.v1",
+      "evidence": [
+        "Cross_X11"
+      ],
+      "from": "Order_Order"
+    },
+    {
+      "id": "X12",
+      "to": "Fulfillment_FulfillmentOrder",
+      "kind": "event-contract",
+      "contract": "PaymentCaptured.v1",
+      "evidence": [
+        "Cross_X12"
+      ],
+      "from": "Payments_Payment"
+    },
+    {
+      "id": "X13",
+      "to": "AfterSales_ServiceCase",
+      "kind": "event-contract",
+      "contract": "ShipmentDelivered.v1",
+      "evidence": [
+        "Cross_X13"
+      ],
+      "from": "Fulfillment_Shipment"
+    },
+    {
+      "id": "X14",
+      "to": "Payments_Refund",
+      "kind": "event-contract",
+      "contract": "ReturnAccepted.v1",
+      "evidence": [
+        "Cross_X14"
+      ],
+      "from": "AfterSales_ReturnOrder"
+    },
+    {
+      "id": "X15",
+      "to": "Order_OrderSubmission",
+      "kind": "event-contract",
+      "contract": "CampaignRulesPublished.v1",
+      "evidence": [
+        "Cross_X15"
+      ],
+      "from": "Promotion_Campaign"
+    },
+    {
+      "id": "X16",
+      "to": "Order_OrderSubmission",
+      "kind": "event-contract",
+      "contract": "CustomerEligibilityChanged.v1",
+      "evidence": [
+        "Cross_X16"
+      ],
+      "from": "Customer_Customer"
+    }
+  ]
+}

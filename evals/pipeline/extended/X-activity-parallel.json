@@ -1,0 +1,146 @@
+{
+  "version": 1,
+  "type": "activity",
+  "title": "X-activity-parallel",
+  "question": "完整保留明确的合成业务事实与图型符号",
+  "scope": "独立合成测试；不代表真实生产系统",
+  "sources": {
+    "facts": {
+      "text": "受理后同时校验库存与额度，两个分支均完成后才结束。这是并行fork/join而非二选一判断；处理节点属于订单服务泳道。",
+      "location": "independent-synthetic-fixture:X-activity-parallel"
+    }
+  },
+  "nodes": [
+    {
+      "id": "start",
+      "label": "开始",
+      "kind": "start",
+      "evidence": [
+        "facts"
+      ]
+    },
+    {
+      "id": "split",
+      "label": "同时启动",
+      "kind": "fork",
+      "evidence": [
+        "facts"
+      ],
+      "group": "ops"
+    },
+    {
+      "id": "stock",
+      "label": "校验库存",
+      "kind": "process",
+      "evidence": [
+        "facts"
+      ],
+      "group": "ops"
+    },
+    {
+      "id": "credit",
+      "label": "校验额度",
+      "kind": "process",
+      "evidence": [
+        "facts"
+      ],
+      "group": "ops"
+    },
+    {
+      "id": "merge",
+      "label": "等待两项完成",
+      "kind": "join",
+      "evidence": [
+        "facts"
+      ],
+      "group": "ops"
+    },
+    {
+      "id": "end",
+      "label": "结束",
+      "kind": "end",
+      "evidence": [
+        "facts"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "a1",
+      "to": "split",
+      "kind": "flow",
+      "label": "受理",
+      "evidence": [
+        "facts"
+      ],
+      "from": "start"
+    },
+    {
+      "id": "a2",
+      "to": "stock",
+      "kind": "flow",
+      "label": "库存分支",
+      "evidence": [
+        "facts"
+      ],
+      "from": "split"
+    },
+    {
+      "id": "a3",
+      "to": "credit",
+      "kind": "flow",
+      "label": "额度分支",
+      "evidence": [
+        "facts"
+      ],
+      "from": "split"
+    },
+    {
+      "id": "a4",
+      "to": "merge",
+      "kind": "flow",
+      "label": "库存完成",
+      "evidence": [
+        "facts"
+      ],
+      "from": "stock"
+    },
+    {
+      "id": "a5",
+      "to": "merge",
+      "kind": "flow",
+      "label": "额度完成",
+      "evidence": [
+        "facts"
+      ],
+      "from": "credit"
+    },
+    {
+      "id": "a6",
+      "to": "end",
+      "kind": "flow",
+      "label": "两项均完成",
+      "evidence": [
+        "facts"
+      ],
+      "from": "merge"
+    }
+  ],
+  "groups": [
+    {
+      "id": "ops",
+      "label": "订单服务",
+      "evidence": [
+        "facts"
+      ]
+    }
+  ],
+  "composition": {
+    "density": "medium",
+    "focus": [
+      "start"
+    ],
+    "direction": "RIGHT",
+    "readingWidth": 1800
+  }
+}

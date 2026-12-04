@@ -1,0 +1,228 @@
+{
+  "version": 1,
+  "type": "class",
+  "title": "商品、库存与订单对象关系｜Shopify公开API",
+  "question": "已公开API对象如何通过导航字段关联？",
+  "scope": "Shopify Admin GraphQL文档2026-10快照中的7对象、8导航字段子集；普通概念关联，不是DDD聚合、数据库ER或客户生产实现。 仅展示导航关系，属性/方法省略，不声明对象没有成员。",
+  "sources": {
+    "s-product": {
+      "text": "product: Product!；变体所属商品。",
+      "location": "https://shopify.dev/docs/api/admin-graphql/2026-10/objects/ProductVariant#field-ProductVariant.fields.product ; ProductVariant.product；页面显示2026-10 latest；L665–673"
+    },
+    "s-variant": {
+      "text": "inventoryItem: InventoryItem!。",
+      "location": "https://shopify.dev/docs/api/admin-graphql/2026-10/objects/ProductVariant#field-ProductVariant.fields.inventoryItem ; ProductVariant.inventoryItem；字段列表L136"
+    },
+    "s-item": {
+      "text": "库存项提供库存级别连接和引用该库存项的变体连接。",
+      "location": "https://shopify.dev/docs/api/admin-graphql/2026-10/objects/InventoryItem ; InventoryItem overview L107–108；inventoryLevels L277–285；variants L481–487"
+    },
+    "s-level": {
+      "text": "每个库存级别引用一个库存项及一个地点。",
+      "location": "https://shopify.dev/docs/api/admin-graphql/2026-10/objects/InventoryLevel ; InventoryLevel overview L107；item/location fields L173–191"
+    },
+    "s-location": {
+      "text": "地点存储并履约库存。",
+      "location": "https://shopify.dev/docs/api/admin-graphql/2026-10/objects/Location ; Location overview L107–108"
+    },
+    "s-order": {
+      "text": "订单的lineItems为LineItemConnection!。",
+      "location": "https://shopify.dev/docs/api/admin-graphql/2026-10/objects/Order#field-Order.fields.lineItems ; Order overview L107；lineItems L1199–1207"
+    },
+    "s-line": {
+      "text": "订单行关联商品与变体，两个导航字段可空。",
+      "location": "https://shopify.dev/docs/api/admin-graphql/2026-10/objects/LineItem ; LineItem overview L106；product L396–402；variant L611–617"
+    },
+    "s-guide-conflict": {
+      "text": "指导页写1:1；与当前InventoryItem.variants连接的表述存在差异，本图不采用双向1:1断言。",
+      "location": "https://shopify.dev/docs/apps/build/inventory-management-apps/manage-quantities-states#inventory-object-relationships ; Inventory object relationships L140–147"
+    }
+  },
+  "nodes": [
+    {
+      "id": "product",
+      "label": "Product",
+      "kind": "class",
+      "attributes": [],
+      "methods": [],
+      "evidence": [
+        "s-product"
+      ]
+    },
+    {
+      "id": "variant",
+      "label": "ProductVariant",
+      "kind": "class",
+      "attributes": [],
+      "methods": [],
+      "evidence": [
+        "s-variant"
+      ]
+    },
+    {
+      "id": "item",
+      "label": "InventoryItem",
+      "kind": "class",
+      "attributes": [],
+      "methods": [],
+      "evidence": [
+        "s-item"
+      ]
+    },
+    {
+      "id": "level",
+      "label": "InventoryLevel",
+      "kind": "class",
+      "attributes": [],
+      "methods": [],
+      "evidence": [
+        "s-level"
+      ]
+    },
+    {
+      "id": "location",
+      "label": "Location",
+      "kind": "class",
+      "attributes": [],
+      "methods": [],
+      "evidence": [
+        "s-location"
+      ]
+    },
+    {
+      "id": "order",
+      "label": "Order",
+      "kind": "class",
+      "attributes": [],
+      "methods": [],
+      "evidence": [
+        "s-order"
+      ]
+    },
+    {
+      "id": "line",
+      "label": "LineItem",
+      "kind": "class",
+      "attributes": [],
+      "methods": [],
+      "evidence": [
+        "s-line"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "variant-product",
+      "to": "product",
+      "kind": "association",
+      "label": "product: Product!",
+      "evidence": [
+        "s-product"
+      ],
+      "from": "variant"
+    },
+    {
+      "id": "variant-item",
+      "to": "item",
+      "kind": "association",
+      "label": "inventoryItem: InventoryItem!",
+      "evidence": [
+        "s-variant"
+      ],
+      "from": "variant"
+    },
+    {
+      "id": "item-levels",
+      "to": "level",
+      "kind": "association",
+      "label": "inventoryLevels: connection",
+      "evidence": [
+        "s-item"
+      ],
+      "from": "item"
+    },
+    {
+      "id": "level-location",
+      "to": "location",
+      "kind": "association",
+      "label": "location: Location!",
+      "evidence": [
+        "s-level"
+      ],
+      "from": "level"
+    },
+    {
+      "id": "order-lines",
+      "to": "line",
+      "kind": "association",
+      "label": "lineItems: connection",
+      "evidence": [
+        "s-order"
+      ],
+      "from": "order"
+    },
+    {
+      "id": "line-variant",
+      "to": "variant",
+      "kind": "association",
+      "label": "variant: ProductVariant（可空）",
+      "evidence": [
+        "s-line"
+      ],
+      "from": "line"
+    },
+    {
+      "id": "line-product",
+      "to": "product",
+      "kind": "association",
+      "label": "product: Product（可空）",
+      "evidence": [
+        "s-line"
+      ],
+      "from": "line"
+    },
+    {
+      "id": "item-variants",
+      "to": "variant",
+      "kind": "association",
+      "label": "variants: connection",
+      "evidence": [
+        "s-item"
+      ],
+      "from": "item"
+    }
+  ],
+  "groups": [],
+  "composition": {
+    "fontProfile": "ppt-readable",
+    "nodeSizing": "compact",
+    "direction": "RIGHT",
+    "density": "medium",
+    "focus": [
+      "item"
+    ],
+    "showMascot": true,
+    "readingWidth": 1920,
+    "minFontSize": 12
+  },
+  "notes": [
+    {
+      "kind": "note",
+      "text": "connection为分页集合导航，不据此宣称业务最小/最大基数；!为API非空字段，不是数据库外键约束。",
+      "evidence": [
+        "s-item",
+        "s-order"
+      ],
+      "id": "note-1"
+    },
+    {
+      "kind": "note",
+      "text": "指导页与当前API的变体/库存项关系表述存在差异，因此不画未经统一证实的双向1:1。",
+      "evidence": [
+        "s-guide-conflict",
+        "s-item"
+      ],
+      "id": "note-2"
+    }
+  ]
+}

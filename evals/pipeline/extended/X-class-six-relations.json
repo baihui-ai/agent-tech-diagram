@@ -1,0 +1,183 @@
+{
+  "version": 1,
+  "type": "class",
+  "title": "X-class-six-relations",
+  "question": "完整保留明确的合成业务事实与图型符号",
+  "scope": "独立合成测试；不代表真实生产系统",
+  "sources": {
+    "facts": {
+      "text": "Order继承抽象BaseOrder，PaymentAdapter实现PaymentPort，User关联Order，Order依赖PaymentPort，Team聚合User，Order组合OrderLine。组合/聚合整体端分别为Order与Team。Order.status类型为枚举Status，值NEW和PAID。",
+      "location": "independent-synthetic-fixture:X-class-six-relations"
+    }
+  },
+  "nodes": [
+    {
+      "id": "order",
+      "label": "Order",
+      "kind": "class",
+      "evidence": [
+        "facts"
+      ],
+      "attributes": [
+        "status: Status"
+      ],
+      "methods": [
+        "submit()"
+      ]
+    },
+    {
+      "id": "base",
+      "label": "BaseOrder",
+      "kind": "abstract",
+      "evidence": [
+        "facts"
+      ],
+      "attributes": [
+        "id: long"
+      ],
+      "methods": [
+        "validate()"
+      ]
+    },
+    {
+      "id": "port",
+      "label": "PaymentPort",
+      "kind": "interface",
+      "evidence": [
+        "facts"
+      ],
+      "attributes": [],
+      "methods": [
+        "pay()"
+      ]
+    },
+    {
+      "id": "adapter",
+      "label": "PaymentAdapter",
+      "kind": "class",
+      "evidence": [
+        "facts"
+      ],
+      "attributes": [],
+      "methods": [
+        "pay()"
+      ]
+    },
+    {
+      "id": "line",
+      "label": "OrderLine",
+      "kind": "class",
+      "evidence": [
+        "facts"
+      ],
+      "attributes": [
+        "quantity: int"
+      ],
+      "methods": []
+    },
+    {
+      "id": "team",
+      "label": "Team",
+      "kind": "class",
+      "evidence": [
+        "facts"
+      ],
+      "attributes": [],
+      "methods": []
+    },
+    {
+      "id": "user",
+      "label": "User",
+      "kind": "class",
+      "evidence": [
+        "facts"
+      ],
+      "attributes": [],
+      "methods": []
+    },
+    {
+      "id": "status",
+      "label": "Status",
+      "kind": "enumeration",
+      "evidence": [
+        "facts"
+      ],
+      "attributes": [
+        "NEW",
+        "PAID"
+      ],
+      "methods": []
+    }
+  ],
+  "edges": [
+    {
+      "id": "r-inherit",
+      "to": "base",
+      "kind": "inheritance",
+      "label": "继承",
+      "evidence": [
+        "facts"
+      ],
+      "from": "order"
+    },
+    {
+      "id": "r-realize",
+      "to": "port",
+      "kind": "realization",
+      "label": "实现",
+      "evidence": [
+        "facts"
+      ],
+      "from": "adapter"
+    },
+    {
+      "id": "r-assoc",
+      "to": "order",
+      "kind": "association",
+      "label": "提交",
+      "evidence": [
+        "facts"
+      ],
+      "from": "user"
+    },
+    {
+      "id": "r-depend",
+      "to": "port",
+      "kind": "dependency",
+      "label": "支付依赖",
+      "evidence": [
+        "facts"
+      ],
+      "from": "order"
+    },
+    {
+      "id": "r-aggregate",
+      "to": "user",
+      "kind": "aggregation",
+      "label": "成员",
+      "evidence": [
+        "facts"
+      ],
+      "from": "team"
+    },
+    {
+      "id": "r-compose",
+      "to": "line",
+      "kind": "composition",
+      "label": "订单明细",
+      "evidence": [
+        "facts"
+      ],
+      "from": "order"
+    }
+  ],
+  "groups": [],
+  "composition": {
+    "density": "medium",
+    "focus": [
+      "order"
+    ],
+    "direction": "RIGHT",
+    "readingWidth": 1800
+  }
+}

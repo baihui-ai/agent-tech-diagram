@@ -1,0 +1,468 @@
+<div align="center">
+
+# agent-tech-diagram
+
+**AI 提炼结构化事实，确定性代码完成布局、走线、排版、渲染与浏览器 DOM 质检。**
+
+一个面向 **AI Agent** 与工程团队的确定性技术绘图 Skill & CLI 引擎——支持 **18 种软件工程图型 × 12 套视觉主题 × 手绘/规整双轮廓**，内置原生中文按词断行、正交避障路由、真实浏览器零碰撞硬门禁与可选 SVG 原生流向动效，**较让大模型直出 SVG 节省 50%–94% 输出 Token，二次换肤与修改 0 Token**。
+
+[![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
+[![Node.js](https://img.shields.io/badge/Node.js-%3E%3D22-339933.svg)](https://nodejs.org/)
+[![Diagram Types](https://img.shields.io/badge/Diagram_Types-18-FF6A00.svg)](#完整能力矩阵)
+[![Themes](https://img.shields.io/badge/Themes-12_%C3%97_2_Outlines-4C6EF5.svg)](#12-套主题风格--双轮廓)
+[![Tests](https://img.shields.io/badge/Quick_Regression-201%2F201_PASS-22C55E.svg)](#测试与质量门禁)
+
+[设计思想](#核心设计思想) · [为什么省 Token](#为什么极度省-token) · [真实 SVG 画廊](#真实-svg-效果画廊) · [完整能力](#完整能力矩阵) · [快速上手](#快速上手) · [CLI 速查](#全量-cli-速查) · [架构与文档](#架构分层与文档导航)
+
+</div>
+
+<p align="center">
+  <img src="docs/examples/pipeline-architecture.motion.svg" alt="agent-tech-diagram 核心架构流水线（含原生 SVG 流向动效）" width="100%" />
+  <br />
+  <sub>
+    ▲ 上图由 <code>agent-tech-diagram</code> 自身生成（C4 Container · <code>koala-orange</code> · 手绘轮廓 · 实时流向动效）：
+    紧凑事实 JSON 仅 <b>693 tokens</b>，渲染产物 SVG 为 <b>7,013 tokens</b>（直出对比省 <b>90.1%</b> / <b>10.1×</b>）。
+    <a href="docs/examples/pipeline-architecture.svg">查看静态原图</a> ·
+    <a href="docs/examples/pipeline-architecture.motion.svg">单独打开动效 SVG</a>
+  </sub>
+</p>
+
+---
+
+## 核心设计思想
+
+### 第一性原理：把「语义理解」留给 AI，把「几何与渲染」留给确定性代码
+
+传统 AI 画技术图有两条常见路径——**让大模型手写 SVG / Mermaid** 或 **调用多模态文生图模型**，但它们在工程交付中普遍存在结构性缺陷：
+
+| 对比维度 | 大模型直接手写 SVG | 多模态文生图（Raster） | `agent-tech-diagram`（语义与渲染解耦） |
+| :--- | :--- | :--- | :--- |
+| **文字准确性** | 易溢出卡片、叠字、中文生硬断词 | 中文极易乱码、变形、漏字 | **真实浏览器字体测宽 + 中文原生按词避头尾断行，100% 精准** |
+| **布线与可读性** | 心算坐标极易穿框、标签压线、跨线混乱 | 连线语义断裂、箭头指向错乱 | **ELK / libavoid 正交避障、6px 跨线拱桥、色条净距与真轮廓端点** |
+| **输出 Token 成本** | 单图 10k–100k+ 输出 Token，极易撞上限 | 每次重绘整张高分辨率图 | **仅输出紧凑 JSON（0.7k–8k tokens），减少 50%–94%** |
+| **修改文案 / 换主题** | 整图重新生成，极易把原本对的布局改坏 | 只能抽卡重来 | **本地 0-Token 重渲染，12 主题 × 双轮廓秒切，布局 100% 确定** |
+| **质量保障** | 肉眼祈祷、无自动化验收 | 无法程序校验 | **无头 Chrome DOM 零碰撞 / 零截断 / WCAG 对比度硬门禁** |
+| **可维护性** | 几万行坐标难以 Diff 与二次编辑 | 不可编辑位图 | **源码级 JSON 可 Git Diff、可追踪证据链 `sources/evidence`** |
+
+### 六大架构原则
+
+1. **事实与视觉彻底解耦（Semantic IR First）**  
+   输入模型只声明「有什么节点、归属哪个边界、彼此什么关系、依据来自哪里（`sources` / `evidence`）」。视觉主题、线框风格、图标、坐标、折线路由与图例全部交由本地代码，**绝不为了画面好看而删减业务字段、条件或隐瞒来源矛盾**。
+2. **确定性布局与正交避障（Deterministic Layout & Routing）**  
+   针对不同工程图型匹配专用布局器——通用有向图与 C4 使用 `ELK` + `libavoid` 正交避障，时序图/甘特图/路线图/用例图/ER/上下文图各自具备语义感知布局器；简单图优先短直连，稠密图（`edges >= 12`）自动启用确定性多色追踪与 6px 跨线拱桥隔离，保证同样输入永远产出同样结果。
+3. **中文排版是一等公民（CJK-First Typography）**  
+   彻底告别按字符硬切。基于 Node.js 原生 `Intl.Segmenter('zh-CN', { granularity: 'word' })` 按中文词组语义换行，内置**避头尾禁则**（标点不落行首、开括号不落行尾）、**防单字孤行**、英文复合词无损折行，并配合真实浏览器字形宽度测算动态撑开容器，绝不靠整体缩放（`scale`）或缩字伪造一屏。
+4. **真实浏览器 DOM 硬门禁（Real-Browser Visual Gates）**  
+   静态算术估算无法兜底真实字体渲染差异。每一张交付图都在无头 Chrome / Playwright 中实际加载 DOM，逐项验证：节点与文字零重叠、卡片与画布零截断、边标签零压线、真实轮廓端点接点误差、以及全 12 主题 WCAG 对比度（浅色 ≥ `4.5:1`，暗色 `tech` ≥ `5.0:1`）。
+5. **失败可操作自愈，绝不静默降级（Fail Loudly with `actionableAdvice`）**  
+   遇到不支持的字段立即报错而非静默忽略；遇到超出 1920×1080 一屏预算时拒绝偷偷缩字，而是在 `report.json` 中返回结构化 **`actionableAdvice`**（精确指出超宽/超高像素、最拥挤分组、最长文本 Top-3 节点/边及拆图建议），让 Agent 一轮完成定点修复。
+6. **原子交付与按需上下文（Atomic Release & Progressive Context）**  
+   发布目录使用 `generation-<uuid>` 原子落盘同代 SVG / PNG / 模型 JSON / 质检报告，失败时绝不污染既有成品；Agent 侧通过 `scripts/context.mjs <type> --style <style>` 按需拉取当前图型的最小契约，避免把 18 种图型规范一次性塞进提示词。
+
+---
+
+## 为什么极度省 Token？
+
+节省 Token 不是靠"少画信息"，而是从 **输出侧、迭代侧、纠错侧、输入侧** 四个维度彻底消灭无效 Token：
+
+```text
+传统方式（LLM 直出 SVG）:
+  [加载冗长绘图规范] ──▶ [输出 15k~120k Token 坐标与路径] ──▶ [重叠/乱版] ──▶ [整图重写 ×3] ──▶ [换主题再重写]
+                                                                                     总计轻松消耗 60k~300k+ Token
+
+agent-tech-diagram:
+  [context.mjs 按需契约] ─▶ [输出 0.7k~6k 紧凑 JSON] ─▶ [本地确定性引擎 0-Token 布局/测字/渲染/DOM 验收]
+                                                              ├─ 换 12 主题 / 双轮廓 ──▶ 0 Token
+                                                              ├─ 改文案 / 加流向动效  ──▶ 0 Token
+                                                              └─ 导出高分 PNG / 对比画廊 ─▶ 0 Token
+```
+
+### 真实 `js-tiktoken (gpt-4o)` 实测对比
+
+以下数据全部使用 `js-tiktoken`（`gpt-4o` 分词器）对本仓库 [`docs/examples/`](docs/examples/) 中的真实产物实测统计，对比同一张图的 **事实 JSON 模型** 与 **最终渲染 SVG**：
+
+| 案例与图型 | 视觉预览 | 格式化 JSON Tokens | 紧凑 JSON Tokens | 渲染 SVG Tokens | 相比直出 SVG 节省 | 压缩倍数 |
+| :--- | :---: | ---: | ---: | ---: | ---: | ---: |
+| **本页首图** · C4 核心流水线（手绘橙） | [查看](docs/examples/pipeline-architecture.svg) | 1,072 | **693** | 7,013 | **-84.7% ~ -90.1%** | **6.5× ~ 10.1×** |
+| **C4 容器图** · 中复杂度（手绘橙） | [查看](docs/examples/c4-koala-orange.svg) | 2,878 | **2,129** | 36,962 | **-92.2% ~ -94.2%** | **12.8× ~ 17.4×** |
+| **C4 暗色架构** · 高复杂（暗黑科技） | [查看](docs/examples/c4-tech-dark.svg) | 10,649 | **7,771** | 119,121 | **-91.1% ~ -93.5%** | **11.2× ~ 15.3×** |
+| **DDD 上下文图** · 24 域极限复杂度 | [查看](docs/examples/context-map-extreme.svg) | 8,197 | **6,050** | 50,146 | **-83.7% ~ -87.9%** | **6.1× ~ 8.3×** |
+| **UML 类图** · 15 类复杂继承关系 | [查看](docs/examples/class-cloud.svg) | 3,529 | **2,380** | 10,865 | **-67.5% ~ -78.1%** | **3.1× ~ 4.6×** |
+| **项目甘特图** · 20 任务含依赖路径 | [查看](docs/examples/gantt-complex.svg) | 6,700 | **4,927** | 16,076 | **-58.3% ~ -69.4%** | **2.4× ~ 3.3×** |
+| **UML 时序图** · 32 条消息交互 | [查看](docs/examples/sequence-complex.svg) | 5,589 | **3,828** | 11,749 | **-52.4% ~ -67.4%** | **2.1× ~ 3.1×** |
+| **UML 用例图** · 5 角色 25 用例 | [查看](docs/examples/usecase-extreme.svg) | 8,966 | **6,458** | 19,395 | **-53.8% ~ -66.7%** | **2.2× ~ 3.0×** |
+| **ER 数据模型** · 多表主外键关系 | [查看](docs/examples/er-modern-cards.svg) | 3,970 | **2,942** | 5,723 | **-30.6% ~ -48.6%** | **1.4× ~ 1.9×** |
+
+> [!NOTE]
+> **透明基准说明**：
+> 1. `C4` 等含预制技术图标与手绘双轮廓的图型，其独立可分享 SVG 内嵌了自包含 Base64 矢量图标（`data:image/svg+xml;base64,...`），单图 SVG 可达 37k–119k tokens——不仅昂贵，而且已超出多数大模型的单次输出上限；而本引擎的 JSON 模型仅需 2.1k–7.8k tokens，让复杂架构图得以稳定一次生成。
+> 2. 即便是完全不含内嵌图标的纯几何图型（如 24 域上下文图、UML 类图、甘特图、时序图、用例图），单次输出依然稳定节省 **52%–88%** Token。
+> 3. **多轮迭代收益更显著**：一个典型的「初版出图 → 换暗色主题 → 改 2 处节点文案 → 叠加流向动效 → 导高清 PNG」工作流，手写 SVG 需要多轮整图重写，而 `agent-tech-diagram` 仅首轮消耗 JSON Token，后续 4 步全部 **0 Token**。
+> 4. **输入侧同样瘦身**：主入口 [`SKILL.md`](SKILL.md) 精简至 **7.2 KB**，画图时仅通过 `node scripts/context.mjs <type>` 注入单个图型契约，大幅降低每轮对话的系统提示词占用。
+
+---
+
+## 真实 SVG 效果画廊
+
+以下全部为引擎直接渲染并通过浏览器视觉门禁的**真实矢量 SVG**（非手工精修图），可在页面中无损放大查看文字细节、手绘轮廓、正交布线与跨线拱桥。
+
+### 1. 系统架构与 C4（明/暗主题 × 手绘/规整 × 能力全景）
+
+#### C4 容器架构图（默认 `koala-orange` · 手绘双轮廓 · 考拉吉祥物）
+![C4 容器架构图 - koala-orange 手绘风](docs/examples/c4-koala-orange.svg)
+
+#### C4 高复杂架构图（暗色 `tech` 主题 · 规整轮廓 · ≥5.0:1 暗色高对比）
+![C4 高复杂暗色架构图 - tech 主题](docs/examples/c4-tech-dark.svg)
+
+#### 业务架构能力全景（`architecture-panorama` · `cloud` 主题）
+![业务架构能力全景图 - cloud 主题](docs/examples/architecture-panorama-cloud.svg)
+
+---
+
+### 2. 执行流与原生 SVG 实时流向动效
+
+> 支持 **7 类执行流图型**（`c4`、`sequence`、`flowchart`、`activity`、`state`、`dfd`、`network-topology`）通过 `gallery/motion.mjs` 叠加原生 CSS 流向提示（`.flow-cue`），自动尊重 `prefers-reduced-motion: reduce`，不影响原图标签、箭头与虚线语义；PNG/PPT 默认保持静态清晰。
+
+#### 状态机流转图（含原生 SVG 实时流向动效 ✨ · `animated` 主题）
+![状态机流转图 - 原生 SVG 实时流向动效](docs/examples/state-animated.motion.svg)
+
+#### 复杂业务流程图（`flowchart` · 暗色 `tech` 主题 · 手绘轮廓 · 跨线拱桥）
+![复杂业务流程图 - 暗色 tech 手绘风](docs/examples/flowchart-tech-dark.svg)
+
+#### 32 条消息复杂时序图（`sequence` · `koala-orange` · 规整轮廓 · 标签置顶与连续返回虚线）
+![复杂时序图 - koala-orange 规整轮廓](docs/examples/sequence-complex.svg)
+
+---
+
+### 3. 领域驱动设计（DDD）与极限复杂度承载
+
+#### 24 限界上下文地图（`context-map` 极限密度 · 自动去重 `ACL · ACL` · 多色追线）
+![24 限界上下文地图 - koala-orange 手绘风](docs/examples/context-map-extreme.svg)
+
+#### 多域领域对象全景（`domain-landscape` · `modern-cards` 主题）
+![多域领域对象全景图 - modern-cards 主题](docs/examples/domain-landscape-high.svg)
+
+#### 事件风暴工作坊全景（`event-storming` · `minimal` 主题 · 按领域分组）
+![事件风暴工作坊全景图 - minimal 主题](docs/examples/event-storming-minimal.svg)
+
+---
+
+### 4. UML、数据建模、项目排期与网络拓扑（点击展开查看全部高清 SVG）
+
+<details>
+<summary><b>📐 UML 类图（15 类复杂继承/组合/依赖 · <code>cloud</code> 主题）</b></summary>
+<br />
+
+![UML 类图 - cloud 主题](docs/examples/class-cloud.svg)
+
+</details>
+
+<details>
+<summary><b>🗄️ ER 数据模型（多表主键/外键/基数端点 · <code>modern-cards</code> 主题）</b></summary>
+<br />
+
+![ER 数据模型 - modern-cards 主题](docs/examples/er-modern-cards.svg)
+
+</details>
+
+<details>
+<summary><b>🎯 UML 用例图（5 角色 × 25 用例极限布局 · 面向系统侧出线不穿头部 · <code>koala-orange</code>）</b></summary>
+<br />
+
+![UML 用例图 - koala-orange 极限密度](docs/examples/usecase-extreme.svg)
+
+</details>
+
+<details>
+<summary><b>📅 项目甘特图（20 任务含依赖 · 共享日期轴 + 全覆盖末刻度 + 斑马导引带 + 中文语义换行）</b></summary>
+<br />
+
+![项目甘特图 - koala-orange 手绘风](docs/examples/gantt-complex.svg)
+
+</details>
+
+<details>
+<summary><b>🌐 网络拓扑图（DMZ / 防火墙 / 内网隔离区 · <code>whiteboard</code> 白板手绘主题）</b></summary>
+<br />
+
+![网络拓扑图 - whiteboard 白板手绘风](docs/examples/network-topology-whiteboard.svg)
+
+</details>
+
+---
+
+## 完整能力矩阵
+
+### 18 种软件工程图型
+
+#### 15 种核心语义图（统一事实模型 Schema · `scripts/ppt-render.mjs` / `scripts/diagram.mjs`）
+
+| 分类 | 图型 ID | 典型场景 | 引擎专项能力 |
+| :--- | :--- | :--- | :--- |
+| **架构与网络** | `c4` | C4 Context / Container / Component 系统架构 | 边界框、技术栈图标、外部系统微弱底色、协议标签与流向动效 |
+| | `network-topology` | VPC / DMZ / 防火墙 / 多机房网络拓扑 | 防火墙/网关语义底色、分区隔离、流向动效 |
+| **领域驱动 (DDD)** | `domain-model` | 聚合根、实体、值对象、领域服务 | 默认 `names-only` 中英双名、聚合框长虚线 (`10 6`) 区分值对象短虚线 |
+| | `event-storming` | 命令、事件、策略、读模型盘点 | 按领域分组卡片与标准事件色板，不擅加虚假时间轴 |
+| | `context-map` | 限界上下文与上下游协作（ACL/OHS/CF/SK） | 自动去重 `ACL · ACL`、支持 24+ 上下文高密度多色追踪 |
+| **行为与流程** | `flowchart` | 业务流程图、审批流、系统主流程 | 起止胶囊语义底色、泳道分区、同目标兼容支线汇合、支持受限 Mermaid 输入 |
+| | `activity` | UML 活动图、并发分叉/汇合与泳道 | 泳道对齐、端口网格避障、原生分支路由 |
+| | `state` | 订单/任务/设备状态机流转 | 起止态、Guard/Action 标签、状态对双向连线防重叠、流向动效 |
+| | `sequence` | 服务间同步/异步调用时序 | 生命线、激活条、消息标签置顶不遮线、返回虚线连续 |
+| | `dfd` | 0/1 级数据流图（外部实体/处理/数据存储） | 标准 DFD 符号、源点配对避障、流向动效 |
+| **结构与数据** | `class` | UML 类图（接口/抽象类/枚举/泛型/继承组合） | 完整保留可见性与成员列表、接口/抽象类/枚举语义底色 |
+| | `er` | 数据库表结构与主外键基数（1:1 / 1:N / M:N） | 鸦爪基数端点、高密度面板排布、表字段零截断 |
+| | `usecase` | 系统边界、角色（Actor）与用例（Include/Extend） | 角色外周排布、仅从系统面向侧出线且绝不穿透标题栏 |
+| **项目管理** | `gantt` | 项目排期、关键路径与跨任务依赖 | 共享日期轴、右端末刻度覆盖最晚任务、斑马行导引带、双侧任务索引 |
+| | `roadmap` | 季度/阶段产品与技术路线图 | 里程碑高亮、自动隐藏冗余 `[initiative]` 与卡片重复期号 |
+
+#### 3 种独立全景模板（`gallery/` 专用引擎）
+
+| 全景类型 | 入口脚本 | 典型用途 |
+| :--- | :--- | :--- |
+| `architecture-panorama` | `gallery/architecture-panorama.mjs`（`ppt-render.mjs` 自动分流） | 企业业务架构能力全景（分层 / 局部矩阵 / 侧栏；默认 1920 宽紧凑高，显式 `canvas: 1920×1080` 锁 16:9） |
+| `domain-landscape` | `gallery/domain-landscape.mjs` | 多领域对象全景图（大跨度业务域对象一览，含 `1:N` 语义标注） |
+| `enterprise-overview` | `gallery/overview.mjs` | 企业数字化总览与顶层能力蓝图 |
+
+---
+
+### 12 套主题风格 × 双轮廓
+
+12 套主题仅改变视觉语言，**绝不篡改业务事实、方向、类型或标准符号**；所有主题均可自由组合 `--outline hand-drawn`（手绘双轮廓）或 `--outline normal`（规整几何轮廓）：
+
+| 主题 ID | 风格名称 | 背景色 | 强调色 | 默认轮廓 | 典型适用场景 |
+| :--- | :--- | :---: | :---: | :---: | :--- |
+| `koala-orange` *(默认)* | 考拉橙色风 | `#FFFFFF` | `#FF6A00` | 手绘 | 技术方案评审、PPT 汇报、博客配图（含正立披风考拉） |
+| `koala` | 考拉橙蓝风 | `#FFFFFF` | `#FF6A00` | 手绘 | 橙蓝双色层次清晰的架构与流程演示 |
+| `sketch-orange` | 经典黑白橙 | `#FFFFFF` | `#F04A2A` | 手绘 | 高对比黑白稿件 + 橙色焦点强调 |
+| `whiteboard` | 图标手绘白板 | `#FFFFFF` | `#C44732` | 手绘 | 团队白板讨论、工作坊、网络与架构草图 |
+| `minimal` | 简洁风 | `#FFFFFF` | `#2563EB` | 规整 | 正式 PRD、RFC、学术与工程文档 |
+| `claude` | Claude 风 | `#F5F1EA` | `#D97757` | 规整 | 暖纸米色背景、长文阅读友好 |
+| `tech` | 科技炫酷风 | `#0D1117` | `#22D3EE` | 规整 | 暗色主题演示、深色文档站点（暗色对比度 ≥ `5.0:1`） |
+| `animated` | 动画风 | `#FFFFFF` | `#2563EB` | 规整 | 配合 `gallery/motion.mjs` 展示动态执行流 |
+| `sticky` | 便签风 | `#FFFFFF` | `#B08C00` | 规整 | 事件风暴、头脑风暴、需求卡片墙 |
+| `modern-cards` | 现代卡片架构 | `#F7F9FC` | `#4C6EF5` | 规整 | SaaS 产品架构、数据模型、现代化卡片文档 |
+| `pastel` | 柔和彩块 | `#FFFFFF` | `#486D88` | 规整 | 多分区/多域柔和色块区分 |
+| `cloud` | 云架构图标 | `#FFFFFF` | `#1473E6` | 规整 | 云原生微服务、基础设施与能力全景 |
+
+> 可随时在输入模型的 `composition.showMascot: false` 中关闭考拉与角落轻量装饰，满足极简/对外发布规范。
+
+---
+
+### 视觉清晰度与排版硬门禁标准
+
+- **字号与防缩字**：标题/节点名 **16px**、说明/成员/条件 **12px**，同角色严格一致，按真实 Chrome 字形度量，拒绝整体 `scale` 缩字塞屏。
+- **中文原生断词**：`Intl.Segmenter('zh-CN', { granularity: 'word' })` + 避头尾禁则 + 防单字孤行 + 英文连字符无损折行。
+- **连线高可读**：主连线 ≥ `1.8px`（甘特 `1.6/1.8px`）、不透明度 ≥ `0.90`、全主题 WCAG 合成对比度 ≥ `4.5:1`（`tech` ≥ `5.0:1`）、箭头宽 ≥ `11.9px`、带色条边标签保持 ≥ `5.4px` 净距。
+- **稠密图追踪**：`edges >= 12` 自动触发确定性多色追踪，连线、箭头、6px 拱桥前景与边标签色签同源绑定。
+- **零幻觉图标**：内置 Devicon / RemixIcon / Simple Icons 预制图标库（带 SHA-256 完整性校验），未匹配时保留纯文本技术名，绝不套用近似品牌或联网下载。
+
+---
+
+## 快速上手
+
+### 1. 环境要求与安装
+
+- **Node.js `>= 22`**（依赖原生 `Intl.Segmenter` 与 ESM 特性）
+- 本机 **Google Chrome** 或 Playwright Chromium（用于真实浏览器字宽测量、DOM 碰撞验收与 PNG 导出）
+
+```bash
+git clone https://github.com/baihui-ai/agent-tech-diagram.git
+cd agent-tech-diagram
+npm ci
+
+# 如果本机未安装 Google Chrome，安装 Playwright Chromium：
+npx playwright install chromium
+
+# 运行快速回归验证环境就绪（201 项检查，约 20-30 秒）：
+npm run test:quick
+```
+
+### 2. 作为 AI Agent Skill 使用
+
+将本目录软链或复制到你的 Agent Skills 目录（例如 `~/.agents/skills/agent-tech-diagram` 或项目 `.agents/skills/agent-tech-diagram`）：
+
+```bash
+ln -s /path/to/agent-tech-diagram ~/.agents/skills/agent-tech-diagram
+```
+
+Agent 会自动加载精简的 [`SKILL.md`](SKILL.md)（7.2 KB），并在需要画图时按 **最小上下文闭环** 自动执行：
+1. 调用 `node scripts/context.mjs <type> --style <style>` 只读取当前图型契约；
+2. 将业务事实整理为结构化 JSON（带 `sources` / `evidence`）；
+3. 调用 `node scripts/ppt-render.mjs` 生成并完成浏览器 DOM 验收；
+4. 若触发容量预算，读取 `report.json` 中的 `actionableAdvice` 定点精简后重跑。
+
+> **运行时打包瘦身**：仓库根目录的 [`.skillignore`](.skillignore) 在打包 Skill 分发包时会自动排除开发期参考大图、`showcase/` 与 `docs/`，将运行时包体积缩减 50%+，同时完整保留核心引擎、主题素材、技术图标与第三方开源合规文件。
+
+### 3. 最小可运行示例
+
+#### 方式 A：标准 JSON 事实模型（推荐，支持全部 15 核心图型）
+
+保存为 `order-flow.json`：
+
+```json
+{
+  "version": 1,
+  "type": "flowchart",
+  "title": "订单支付与履约主流程",
+  "question": "用户提交订单后如何经过风控、支付与履约完成闭环？",
+  "scope": "下单到履约的核心业务链路",
+  "sources": {
+    "s1": { "text": "订单中心业务流程说明", "location": "docs/order-spec.md" }
+  },
+  "nodes": [
+    { "id": "start", "label": "提交订单", "kind": "start", "evidence": ["s1"] },
+    { "id": "risk", "label": "风控校验", "kind": "decision", "evidence": ["s1"] },
+    { "id": "pay", "label": "扣款与账务记账", "kind": "process", "evidence": ["s1"] },
+    { "id": "reject", "label": "拦截并提示原因", "kind": "process", "evidence": ["s1"] },
+    { "id": "end", "label": "通知仓配履约", "kind": "end", "evidence": ["s1"] }
+  ],
+  "edges": [
+    { "id": "e1", "from": "start", "to": "risk", "label": "订单快照", "evidence": ["s1"] },
+    { "id": "e2", "from": "risk", "to": "pay", "label": "通过", "evidence": ["s1"] },
+    { "id": "e3", "from": "risk", "to": "reject", "label": "命中规则", "evidence": ["s1"] },
+    { "id": "e4", "from": "pay", "to": "end", "label": "支付成功", "evidence": ["s1"] }
+  ]
+}
+```
+
+一键渲染为 1920px PPT 宽幅矢量 SVG + 高分 PNG（自动执行 Chrome DOM 验收）：
+
+```bash
+# 默认 koala-orange 手绘风格
+node scripts/ppt-render.mjs order-flow.json --out ./out/order-flow --png
+
+# 0-Token 切换暗色科技风 + 规整轮廓（无需再调 LLM！）
+node scripts/ppt-render.mjs order-flow.json --out ./out/order-flow-dark --style tech --outline normal --png
+
+# 0-Token 叠加原生 SVG 实时流向动效
+node gallery/motion.mjs \
+  ./out/order-flow/generation-*/diagram.svg \
+  ./out/order-flow/generation-*/diagram.model.json \
+  ./out/order-flow/order-flow.motion.svg
+```
+
+#### 方式 B：受限 Mermaid 流程图输入（`.mmd` + `.metadata.json`）
+
+适用于已有简单 `flowchart` 草稿快速升级为高颜值确定性 SVG（详见 [`references/mermaid-support.md`](references/mermaid-support.md)）：
+
+```bash
+node scripts/ppt-render.mjs flow.mmd --out ./out/flow --style modern-cards --outline normal --png
+```
+
+---
+
+## 全量 CLI 速查
+
+| 命令 | 用途 | 常用参数 |
+| :--- | :--- | :--- |
+| `node scripts/context.mjs <type> [--style <id>]` | 输出单图型最小契约与主题摘要（省 Input Token） | `--style koala-orange` |
+| `node scripts/diagram.mjs validate <input>` | 静态校验 JSON / Mermaid 事实模型 | 支持 `.json` / `.mmd` |
+| `node scripts/diagram.mjs render <input> --out <path>` | 基础图型渲染（自定义画布/阅读宽度） | `--style` `--outline hand-drawn\|normal` `--png` `--verify browser\|static` |
+| `node scripts/ppt-render.mjs <input> --out <dir> --png` | **推荐正式交付入口**：1920×1080 一屏预算 + 原子发布 + DOM 验收 | `--style` `--outline` `--png` `--crossings bridge\|reject` |
+| `node scripts/screen-render.mjs <input> --out <dir>` | 自定义屏幕/文档视口预算渲染 | `--page-width` `--page-height` `--style` `--png` |
+| `node gallery/architecture-panorama.mjs <in> --out <base>` | 业务架构能力全景（默认紧凑高 / 显式 16:9） | `--style` `--outline` `--png` |
+| `node gallery/domain-landscape.mjs <in> --out <base>` | 多领域对象全景图 | `--style` `--outline` `--png` |
+| `node gallery/overview.mjs <in> --out <base>` | 企业数字化总览图 | `--style` `--outline` `--png` |
+| `node gallery/motion.mjs <in.svg> <in.model.json> <out.motion.svg>` | 为 7 类执行流图型叠加轻量原生 SVG 动效 | 静态原图不变，输出独立 `.motion.svg` |
+| `node scripts/export-image.mjs <in.svg> --out <out.png>` | 离线安全 SVG → PNG / JPEG 栅格导出 | `--scale` `--format png\|jpeg` |
+| `node scripts/check-visual-gates.mjs <svg-or-dir>` | 纯静态视觉严门禁审计（字号/对比度/线宽/色条净距/断词） | 支持单文件或目录批量扫描 |
+| `node scripts/build-compare-gallery.mjs --eval <summary.json> --out <dir>` | 生成离线前后对比 & 实时 SVG 动效切换 HTML 画廊 | 支持快捷键 `M` 切换动效 |
+| `npm run test:quick` / `npm test` | 统一测试入口（快速 201 项回归 / 全量 15×12×2 矩阵） | `--out <dir>` |
+
+---
+
+## 结构化失败自愈诊断（`actionableAdvice`）
+
+当输入模型超出 1920×1080 单页可读预算或存在显式约束冲突时，`ppt-render.mjs` / `screen-render.mjs` 不会静默缩字或交付破损图，而是在 `report.json` 中输出机器可读的 `actionableAdvice`：
+
+```json
+{
+  "ok": false,
+  "actionableAdvice": [
+    {
+      "code": "HEIGHT_OVERFLOW",
+      "overflowPx": 184,
+      "maxHeight": 1080,
+      "minActualHeight": 1264,
+      "maxGroup": { "id": "core", "label": "核心交易域", "count": 9 },
+      "summary": "最小候选高度 1264px 超出高度预算 1080px（超出 184px）。",
+      "suspects": [
+        { "kind": "node", "id": "settlement", "chars": 64, "preview": "清结算中心 · 处理跨境多币种清分对账与异常挂账恢复…" }
+      ],
+      "suggestions": [
+        "最大分组「核心交易域」含 9 个节点，建议按子域/阶段拆分为多张图或精简每组节点数。",
+        "优先精简最长文本元素（如 节点 settlement，64 字符）以减少纵向折行高度。",
+        "若非单页 PPT 16:9 约束场景，可改用 scripts/diagram.mjs 或提高显式 pageHeight / 画布高度。"
+      ]
+    }
+  ]
+}
+```
+
+AI Agent 读取该字段即可定向精简最长节点或拆图，无需盲猜重绘，避免多轮无效试错浪费 Token。
+
+---
+
+## 架构分层与文档导航
+
+### 五层模块化架构
+
+| 层级 | 核心文件 | 职责 |
+| :--- | :--- | :--- |
+| **1. CLI 与原子发布** | `scripts/ppt-render.mjs`、`screen-render.mjs`、`diagram.mjs`、`context.mjs`、`export-image.mjs`、`gallery/*.mjs` | 原子目录发布（`generation-<uuid>`）、按需上下文输出、PNG 栅格导出与全景模板分流 |
+| **2. 模型契约与诊断** | `scripts/model.mjs`、`mermaid-input.mjs`、`screen-budget.mjs`、`failure-advice.mjs` | 15 核心图型 Schema 校验、Mermaid 受限解析、一屏预算判定与 `actionableAdvice` 构建 |
+| **3. 排版、断词与路由** | `scripts/typography.mjs`、`cjk-wrap.mjs`、`layout.mjs`、`compact-layout.mjs`、`one-screen-*.mjs`、`panel-*.mjs` | 真实 Chrome 测字、中文原生按词与避头尾断行、ELK / libavoid 正交避障、端口网格与日历排布 |
+| **4. 渲染与视觉策略** | `scripts/svg.mjs`、`style-kit.mjs`、`dependency-ink.mjs`、`visual-parts.mjs`、`semantic-icons.mjs`、`gallery/motion.mjs` | 12 主题 × 双轮廓、WCAG 对比度、稠密图多色追踪、预制图标校验、考拉/装饰与原生流向动效 |
+| **5. 审计、评测与画廊** | `scripts/quality.mjs`、`check-visual-gates.mjs`、`check-contracts.mjs`、`check-assets.mjs`、`test-all.mjs`、`build-compare-gallery.mjs` | 真实浏览器 DOM/轮廓/碰撞审计、纯静态门禁扫描、统一测试入口与离线对比动效画廊 |
+
+### 测试与质量门禁
+
+```bash
+# 1. 日常快速回归（单元测试 + 素材完整性 + 契约 + 画廊，201 项断言，约 20-30s）
+npm run test:quick
+
+# 2. 全量正式回归（含 15 图型 × 12 主题 × 双轮廓完整矩阵）
+npm test
+
+# 3. 单独校验全部预制资产 SHA-256 与 SVG 安全规范
+npm run check
+
+# 4. 对任意输出目录执行纯静态视觉严门禁审计
+node scripts/check-visual-gates.mjs ./docs/examples
+```
+
+### 深入文档索引
+
+| 文档 | 内容说明 |
+| :--- | :--- |
+| [`SKILL.md`](SKILL.md) | AI Agent Skill 主入口规范、最小工作流与默认排版原则 |
+| [`references/architecture-map.md`](references/architecture-map.md) | 五层模块架构地图与 `.skillignore` 运行时打包说明 |
+| [`references/model-contract.md`](references/model-contract.md) | 核心 JSON 事实模型完整字段契约与证据链规范 |
+| [`references/mermaid-support.md`](references/mermaid-support.md) | Mermaid 受限流程图输入语法矩阵与错误码对照 |
+| [`references/style-catalog.md`](references/style-catalog.md) | 12 套主题色板、轮廓规则与视觉风格目录 |
+| [`references/composition.md`](references/composition.md) | 画布预算、阅读宽度、跨线策略与多图拆分指南 |
+| [`references/c4-architecture.md`](references/c4-architecture.md) | C4 Context / Container / Component 专项建模规范 |
+| [`references/ddd-diagrams.md`](references/ddd-diagrams.md) | 领域模型、事件风暴、上下文图与多域全景专项规范 |
+| [`references/uml-diagrams.md`](references/uml-diagrams.md) | UML 类图、时序图、活动图、状态图、用例图专项规范 |
+| [`references/pm-and-other-diagrams.md`](references/pm-and-other-diagrams.md) | 甘特图、路线图、ER、流程图、DFD、网络拓扑专项规范 |
+| [`references/architecture-panorama.md`](references/architecture-panorama.md) | 业务架构能力全景独立 Schema 与分层/矩阵配置指南 |
+| [`references/audit-invariants.md`](references/audit-invariants.md) | 底层浏览器 DOM、真轮廓端点、跨线桥接与改色审计不变量 |
+| [`references/export-image.md`](references/export-image.md) | 离线安全 SVG → PNG / JPEG 栅格导出规范 |
+| [`references/technology-icons.md`](references/technology-icons.md) | 预制技术图标库、别名解析与 SHA-256 完整性校验 |
+
+---
+
+## 开源协议与第三方声明
+
+本项目主代码采用 **[Apache License 2.0](LICENSE)** 开源协议，完整条款与版权归属声明见 [`LICENSE`](LICENSE) 与 [`NOTICE`](NOTICE)。
+
+第三方依赖与预制素材完整保留其原始许可证与声明：
+
+| 组件 / 素材 | 许可证 | 说明与合规文档 |
+| :--- | :--- | :--- |
+| `libavoid-js` | LGPL-2.1-or-later | 未修改的独立 npm 依赖，正交避障路由；详见 [`references/third-party/libavoid-js/`](references/third-party/libavoid-js/) |
+| WASI Runtime | Apache-2.0 / MIT | 合规声明与清单详见 [`references/third-party/wasi-runtime/`](references/third-party/wasi-runtime/) |
+| `elkjs` | EPL-2.0 | 分层有向图确定性布局引擎 |
+| `playwright` | Apache-2.0 | 真实无头浏览器 DOM 字体测量、视觉验收与 PNG 导出 |
+| `z3-solver` | MIT | 约束求解辅助模块 |
+| 预制技术图标库 | MIT / Apache-2.0 / CC0 | Devicon / RemixIcon / Simple Icons，各库许可证见 [`assets/icons/`](assets/icons/) |

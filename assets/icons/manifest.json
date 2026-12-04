@@ -1,0 +1,2028 @@
+{
+  "version": 1,
+  "provider": "Devicon",
+  "upstreamVersion": "2.18.0",
+  "licenseFile": "LICENSE.devicon",
+  "brandPolicy": "Brand marks identify their respective products; upstream trademark/brand conditions still apply. Originals are kept unchanged.",
+  "icons": {
+    "apachekafka": {
+      "file": "apachekafka.svg",
+      "aliases": [
+        "kafka",
+        "apache kafka"
+      ],
+      "provider": "Devicon",
+      "version": "2.18.0",
+      "source": "https://raw.githubusercontent.com/devicons/devicon/v2.18.0/icons/apachekafka/apachekafka-original.svg",
+      "sha256": "2505c5b688c18c8fd5dd8e888561eb7b23a56a75d291ff17e8ee18770193f3e8",
+      "viewBox": "0 0 128 128",
+      "brandOriginal": true,
+      "themed": {
+        "minimal": {
+          "file": "icons/themed/minimal/apachekafka.svg",
+          "sha256": "62da3cd186794e5ec2256428c03ffa59375518c99c190a0aeca57ac6545c4d13",
+          "foreground": "#2563EB",
+          "paper": "#EFF6FF"
+        },
+        "claude": {
+          "file": "icons/themed/claude/apachekafka.svg",
+          "sha256": "f65c687eb36d3f65a72e3e3eedf451cf0852ab8e51749fceedd3f07a60c75ca0",
+          "foreground": "#9D4428",
+          "paper": "#FDFBF7"
+        },
+        "tech": {
+          "file": "icons/themed/tech/apachekafka.svg",
+          "sha256": "af31172fafd80dcd6ce2723b81f8aca56437c1d34ac8a81c101271c934bb8ffc",
+          "foreground": "#22D3EE",
+          "paper": "#161B22"
+        },
+        "animated": {
+          "file": "icons/themed/animated/apachekafka.svg",
+          "sha256": "6bf1c54cc13a795be2dc5d9043034b9e4933f8aaa8666b289998e9b45eb59d4d",
+          "foreground": "#2563EB",
+          "paper": "#EFF6FF"
+        },
+        "sticky": {
+          "file": "icons/themed/sticky/apachekafka.svg",
+          "sha256": "600f1963de25fb74c5e3f6417841d163121dea0aa7771fc56c9434aab76f18a9",
+          "foreground": "#665200",
+          "paper": "#FFF3BF"
+        },
+        "koala": {
+          "file": "icons/themed/koala/apachekafka.svg",
+          "sha256": "57307215fb7ab9b07d8620b056906e97be3d832b5a6004b32567c5e60c2e8006",
+          "foreground": "#C2410C",
+          "paper": "#FFFBF5"
+        },
+        "sketch-orange": {
+          "file": "icons/themed/sketch-orange/apachekafka.svg",
+          "sha256": "b13b7d78072f242b3871135f9eb8dae086b23b193dc936ea1d1e46a43a6d660d",
+          "foreground": "#C2410C",
+          "paper": "#FFFFFF"
+        },
+        "koala-orange": {
+          "file": "icons/themed/koala-orange/apachekafka.svg",
+          "sha256": "d57c8460dc7c25d46dccd167c2382cfc1c83c6222343fac9f1f8c4d3dc56cdd0",
+          "foreground": "#C2410C",
+          "paper": "#FFFBF5"
+        },
+        "whiteboard": {
+          "file": "icons/themed/whiteboard/apachekafka.svg",
+          "sha256": "4eb6bd0420eb7f809f4c50a86f1aecfa020192087cc4a18152ed0830dc4baa72",
+          "foreground": "#A83B29",
+          "paper": "#FFFCFA"
+        },
+        "modern-cards": {
+          "file": "icons/themed/modern-cards/apachekafka.svg",
+          "sha256": "e5e0df1a5978248f748ad0609cd4027712d8b7e83b8a4b4fd2b20fb6d38aa245",
+          "foreground": "#4C6EF5",
+          "paper": "#FFFFFF"
+        },
+        "pastel": {
+          "file": "icons/themed/pastel/apachekafka.svg",
+          "sha256": "014665478b559da0efbb4a2e76167a2b1d14d4abec9524739ef43eda697f6807",
+          "foreground": "#486D88",
+          "paper": "#EEF4FA"
+        },
+        "cloud": {
+          "file": "icons/themed/cloud/apachekafka.svg",
+          "sha256": "1f1dbfc4e6b96710beed1e12ff53debf8791aa2a474ac2b9753ff439c0e3edf4",
+          "foreground": "#1473E6",
+          "paper": "#FFFFFF"
+        }
+      }
+    },
+    "docker": {
+      "file": "docker.svg",
+      "aliases": [
+        "docker"
+      ],
+      "provider": "Devicon",
+      "version": "2.18.0",
+      "source": "https://raw.githubusercontent.com/devicons/devicon/v2.18.0/icons/docker/docker-original.svg",
+      "sha256": "3fd830ea69431ed7a0b8d068cd5b34ad3f00a1a78195d50f13ff56713f2462e1",
+      "viewBox": "0 0 128 128",
+      "brandOriginal": true,
+      "themed": {
+        "minimal": {
+          "file": "icons/themed/minimal/docker.svg",
+          "sha256": "bcd5e1d4b6f449efd9591633c6c73743961ccf8b65e2fa25aa61867ad53db602",
+          "foreground": "#2563EB",
+          "paper": "#EFF6FF"
+        },
+        "claude": {
+          "file": "icons/themed/claude/docker.svg",
+          "sha256": "fffdc4c947e99992d24e736cd262c407a47bdd4177703a81015981c25cfc43bd",
+          "foreground": "#9D4428",
+          "paper": "#FDFBF7"
+        },
+        "tech": {
+          "file": "icons/themed/tech/docker.svg",
+          "sha256": "db307cfb65228b3b0031b247a9a547eb6cd2b01aca5303692265dd4f6783b0cd",
+          "foreground": "#22D3EE",
+          "paper": "#161B22"
+        },
+        "animated": {
+          "file": "icons/themed/animated/docker.svg",
+          "sha256": "9ef13885bc7bfe7113c44a22b1c216b94bbc261c22865e32df8ee28ef283d0f0",
+          "foreground": "#2563EB",
+          "paper": "#EFF6FF"
+        },
+        "sticky": {
+          "file": "icons/themed/sticky/docker.svg",
+          "sha256": "04629896ec73a244ec88d40ae0a08d823cd74af684e7b082f82ed8f8f3c88b36",
+          "foreground": "#665200",
+          "paper": "#FFF3BF"
+        },
+        "koala": {
+          "file": "icons/themed/koala/docker.svg",
+          "sha256": "e7591aab74fd97addf11640901db46f3d1f90a65e1cbf444655292cae5f4b3c7",
+          "foreground": "#C2410C",
+          "paper": "#FFFBF5"
+        },
+        "sketch-orange": {
+          "file": "icons/themed/sketch-orange/docker.svg",
+          "sha256": "b642c5ce8e366ba2f16cdff14eefcebff8cfe3911822c35d4399a512e0a61250",
+          "foreground": "#C2410C",
+          "paper": "#FFFFFF"
+        },
+        "koala-orange": {
+          "file": "icons/themed/koala-orange/docker.svg",
+          "sha256": "dc82991038fae56d2a4166409f73a5ec8e35da5f9117948daa5bdd9b7b6d5b6b",
+          "foreground": "#C2410C",
+          "paper": "#FFFBF5"
+        },
+        "whiteboard": {
+          "file": "icons/themed/whiteboard/docker.svg",
+          "sha256": "248fe5a8d45e20c95a30444fbdc8285a2106702ed85efaca30f5f8f77276bce4",
+          "foreground": "#A83B29",
+          "paper": "#FFFCFA"
+        },
+        "modern-cards": {
+          "file": "icons/themed/modern-cards/docker.svg",
+          "sha256": "a0afe003e56bdaa87d482f8810205972348c14b9d2d5c660493bafd4debaf4b8",
+          "foreground": "#4C6EF5",
+          "paper": "#FFFFFF"
+        },
+        "pastel": {
+          "file": "icons/themed/pastel/docker.svg",
+          "sha256": "80f1bc82587cc97977b9ccd81ffdddb63927d65801814137a9e5730e56309d5c",
+          "foreground": "#486D88",
+          "paper": "#EEF4FA"
+        },
+        "cloud": {
+          "file": "icons/themed/cloud/docker.svg",
+          "sha256": "71d7bbe120648b26e86f12260786de07f07c3043f739a3b89fc50a0a379a4bd6",
+          "foreground": "#1473E6",
+          "paper": "#FFFFFF"
+        }
+      }
+    },
+    "elasticsearch": {
+      "file": "elasticsearch.svg",
+      "aliases": [
+        "elasticsearch",
+        "elastic"
+      ],
+      "provider": "Devicon",
+      "version": "2.18.0",
+      "source": "https://raw.githubusercontent.com/devicons/devicon/v2.18.0/icons/elasticsearch/elasticsearch-original.svg",
+      "sha256": "7efc44ea67eac2a877248c0502e498bca8f61de490852c1a5c572db0b5d3f84d",
+      "viewBox": "0 0 128 128",
+      "brandOriginal": true,
+      "themed": {
+        "minimal": {
+          "file": "icons/themed/minimal/elasticsearch.svg",
+          "sha256": "0635773a6fbdc07d5f81d171c74879cb998cdddcd0098918b073df705ccb37c6",
+          "foreground": "#2563EB",
+          "paper": "#EFF6FF"
+        },
+        "claude": {
+          "file": "icons/themed/claude/elasticsearch.svg",
+          "sha256": "81a3a4a3e2eb7184dcaf03626a86f7c365ec4ca37690254cf84c309fdf5b71ca",
+          "foreground": "#9D4428",
+          "paper": "#FDFBF7"
+        },
+        "tech": {
+          "file": "icons/themed/tech/elasticsearch.svg",
+          "sha256": "3c4cec2f775b07280addc50450b6a12a49f2c3cf6132b331d9c735066341f2cc",
+          "foreground": "#22D3EE",
+          "paper": "#161B22"
+        },
+        "animated": {
+          "file": "icons/themed/animated/elasticsearch.svg",
+          "sha256": "df71955518a605c4920c3484030ecacb1fbe099c7a283e57cbd862792696381b",
+          "foreground": "#2563EB",
+          "paper": "#EFF6FF"
+        },
+        "sticky": {
+          "file": "icons/themed/sticky/elasticsearch.svg",
+          "sha256": "24fdb0647e23c943c94071dd7fca51b6fe7e255d259ff6aaf752f0e1b9d51d64",
+          "foreground": "#665200",
+          "paper": "#FFF3BF"
+        },
+        "koala": {
+          "file": "icons/themed/koala/elasticsearch.svg",
+          "sha256": "ba71ae9e3ad1ae151747da177edd3acba44185b6deb9ef2367d9159a1534d4f9",
+          "foreground": "#C2410C",
+          "paper": "#FFFBF5"
+        },
+        "sketch-orange": {
+          "file": "icons/themed/sketch-orange/elasticsearch.svg",
+          "sha256": "27f2a5f82a560b5f60a5eda7be5ce7875f5babb5fead6518c3c1e90512262dff",
+          "foreground": "#C2410C",
+          "paper": "#FFFFFF"
+        },
+        "koala-orange": {
+          "file": "icons/themed/koala-orange/elasticsearch.svg",
+          "sha256": "a53584a861420257a9db0dd2b7ee891bb722f14f4ffca8d9d70b0ffede7e0349",
+          "foreground": "#C2410C",
+          "paper": "#FFFBF5"
+        },
+        "whiteboard": {
+          "file": "icons/themed/whiteboard/elasticsearch.svg",
+          "sha256": "30ad229932f6bc67493859724384b42cadca601ea7ab94af078d28809ea35fee",
+          "foreground": "#A83B29",
+          "paper": "#FFFCFA"
+        },
+        "modern-cards": {
+          "file": "icons/themed/modern-cards/elasticsearch.svg",
+          "sha256": "c222a59f0fbc849fd32e4b17f1a987a3c26f46b099a8644170f0da8a7b4f88fc",
+          "foreground": "#4C6EF5",
+          "paper": "#FFFFFF"
+        },
+        "pastel": {
+          "file": "icons/themed/pastel/elasticsearch.svg",
+          "sha256": "998003f7b2a9f265a0941ab1b04413cefb1f8b78dc664140077351c41a0c6d91",
+          "foreground": "#486D88",
+          "paper": "#EEF4FA"
+        },
+        "cloud": {
+          "file": "icons/themed/cloud/elasticsearch.svg",
+          "sha256": "d2b43e654df0c88c9dcfd1d99dead9c16c87d70d17e6f78afc48d8c918ed0dd5",
+          "foreground": "#1473E6",
+          "paper": "#FFFFFF"
+        }
+      }
+    },
+    "git": {
+      "file": "git.svg",
+      "aliases": [
+        "git"
+      ],
+      "provider": "Devicon",
+      "version": "2.18.0",
+      "source": "https://raw.githubusercontent.com/devicons/devicon/v2.18.0/icons/git/git-original.svg",
+      "sha256": "717a57ea97bf7e86de721dab3e68afac66332a10676d5c9abce4ae6a5a9c9983",
+      "viewBox": "0 0 128 128",
+      "brandOriginal": true,
+      "themed": {
+        "minimal": {
+          "file": "icons/themed/minimal/git.svg",
+          "sha256": "8d4eb192efbca44003517ebc92e1a45a07f0056a29247a932187df911c34c171",
+          "foreground": "#2563EB",
+          "paper": "#EFF6FF"
+        },
+        "claude": {
+          "file": "icons/themed/claude/git.svg",
+          "sha256": "3bbb874151b966ad7d4c8ec66c5ae856244ad8d63fe01f41fbe3837c7f7101da",
+          "foreground": "#9D4428",
+          "paper": "#FDFBF7"
+        },
+        "tech": {
+          "file": "icons/themed/tech/git.svg",
+          "sha256": "45b3f7028feccdd358be3eea3ccbfcf67623c470dd5392264466e796fd5fa04e",
+          "foreground": "#22D3EE",
+          "paper": "#161B22"
+        },
+        "animated": {
+          "file": "icons/themed/animated/git.svg",
+          "sha256": "91f43164f0344991b3ec8da69e80a9e3231fc6926bc7f1ba6f7cd86d9cddb08d",
+          "foreground": "#2563EB",
+          "paper": "#EFF6FF"
+        },
+        "sticky": {
+          "file": "icons/themed/sticky/git.svg",
+          "sha256": "600aa93b94ea6eefb00023f05cd9744730c7dbaa39945eb705f8b2ac43aa5198",
+          "foreground": "#665200",
+          "paper": "#FFF3BF"
+        },
+        "koala": {
+          "file": "icons/themed/koala/git.svg",
+          "sha256": "0853447d2ec1fbf826349840f948b40f2283700b0768565eab4bf7bb62e39ad7",
+          "foreground": "#C2410C",
+          "paper": "#FFFBF5"
+        },
+        "sketch-orange": {
+          "file": "icons/themed/sketch-orange/git.svg",
+          "sha256": "1542fbad9a760df1fa468b364d3a63f7bb129d17cc047bf1c1e414b12c7151fe",
+          "foreground": "#C2410C",
+          "paper": "#FFFFFF"
+        },
+        "koala-orange": {
+          "file": "icons/themed/koala-orange/git.svg",
+          "sha256": "266adf456ca02f20a2aedad868df400e9a8a5cd24d2d64e6af1137602944333e",
+          "foreground": "#C2410C",
+          "paper": "#FFFBF5"
+        },
+        "whiteboard": {
+          "file": "icons/themed/whiteboard/git.svg",
+          "sha256": "6534c585ee2f5cfcce532aa067031c0d45248d44965f95ae2d2b81651f34f1f2",
+          "foreground": "#A83B29",
+          "paper": "#FFFCFA"
+        },
+        "modern-cards": {
+          "file": "icons/themed/modern-cards/git.svg",
+          "sha256": "356cf959bb2b2fd7df5885b96c1ab4288a78a7dd57afec46cb18b92921914362",
+          "foreground": "#4C6EF5",
+          "paper": "#FFFFFF"
+        },
+        "pastel": {
+          "file": "icons/themed/pastel/git.svg",
+          "sha256": "38b36679b7b0309b8ee373f22b7a0f47b1623b10fb7efc9018b019c3d001513d",
+          "foreground": "#486D88",
+          "paper": "#EEF4FA"
+        },
+        "cloud": {
+          "file": "icons/themed/cloud/git.svg",
+          "sha256": "cde2b0abf425d279e04dba29bd76eb9f583949ac719e9945c7d50677bd1347e8",
+          "foreground": "#1473E6",
+          "paper": "#FFFFFF"
+        }
+      }
+    },
+    "grafana": {
+      "file": "grafana.svg",
+      "aliases": [
+        "grafana"
+      ],
+      "provider": "Devicon",
+      "version": "2.18.0",
+      "source": "https://raw.githubusercontent.com/devicons/devicon/v2.18.0/icons/grafana/grafana-original.svg",
+      "sha256": "2dec200d4e56521bec8dd463173c623b33b8c97e6159cac9b3ed00b6bff0f6ad",
+      "viewBox": "0 0 128 128",
+      "brandOriginal": true,
+      "themed": {
+        "minimal": {
+          "file": "icons/themed/minimal/grafana.svg",
+          "sha256": "3491d2f21d22c228d58b3b40034b3f66e3b10b1a21ecc38b894d71924c70c6fa",
+          "foreground": "#2563EB",
+          "paper": "#EFF6FF"
+        },
+        "claude": {
+          "file": "icons/themed/claude/grafana.svg",
+          "sha256": "fc7ae1306d8fbbdc5fe714cc0b4c4447d2925cea0f4347503b614d1f3fe97b9f",
+          "foreground": "#9D4428",
+          "paper": "#FDFBF7"
+        },
+        "tech": {
+          "file": "icons/themed/tech/grafana.svg",
+          "sha256": "e70d266a3374812d5f14f5bc7b6e887bbf2ea2926b69f96f9067988fc271203f",
+          "foreground": "#22D3EE",
+          "paper": "#161B22"
+        },
+        "animated": {
+          "file": "icons/themed/animated/grafana.svg",
+          "sha256": "45488421419f863906885dcd992f78580ab71777a3ebc4eceb0a2b2252bf0c2c",
+          "foreground": "#2563EB",
+          "paper": "#EFF6FF"
+        },
+        "sticky": {
+          "file": "icons/themed/sticky/grafana.svg",
+          "sha256": "ffece34633729987723dcd4cd36aa466d4d59074277105bd79897dba57727278",
+          "foreground": "#665200",
+          "paper": "#FFF3BF"
+        },
+        "koala": {
+          "file": "icons/themed/koala/grafana.svg",
+          "sha256": "33e1e404f9644fa50e59f498481994a7bc750dbfbf0973431a2f2439186beda3",
+          "foreground": "#C2410C",
+          "paper": "#FFFBF5"
+        },
+        "sketch-orange": {
+          "file": "icons/themed/sketch-orange/grafana.svg",
+          "sha256": "a894340f2ef966fe23a64ef335f7a80596084e9c2b7c0c89ff3300a464d4d1a2",
+          "foreground": "#C2410C",
+          "paper": "#FFFFFF"
+        },
+        "koala-orange": {
+          "file": "icons/themed/koala-orange/grafana.svg",
+          "sha256": "49b7d7db2f4c592d49dbb600b3ec02c41bf6f34c20a2090fbcc839da8a134c6a",
+          "foreground": "#C2410C",
+          "paper": "#FFFBF5"
+        },
+        "whiteboard": {
+          "file": "icons/themed/whiteboard/grafana.svg",
+          "sha256": "8aa82e35e6fc6f53ee43caa10f0b3a214b06ea905307676714851b0732f2ed8e",
+          "foreground": "#A83B29",
+          "paper": "#FFFCFA"
+        },
+        "modern-cards": {
+          "file": "icons/themed/modern-cards/grafana.svg",
+          "sha256": "7a8c1e5a130e3714273ab6117edde0de9f99507426ad988f9cc8ca5503678f6d",
+          "foreground": "#4C6EF5",
+          "paper": "#FFFFFF"
+        },
+        "pastel": {
+          "file": "icons/themed/pastel/grafana.svg",
+          "sha256": "5377aa1dc0585966e1b50482358fb34ea8d2ca992e7e9ba17951ad3bb21acc7b",
+          "foreground": "#486D88",
+          "paper": "#EEF4FA"
+        },
+        "cloud": {
+          "file": "icons/themed/cloud/grafana.svg",
+          "sha256": "261e444422e7214a06e98e0cdba7222dec58a11fc67fbeda6ceb65f6db2a2d84",
+          "foreground": "#1473E6",
+          "paper": "#FFFFFF"
+        }
+      }
+    },
+    "java": {
+      "file": "java.svg",
+      "aliases": [
+        "java",
+        "jdk"
+      ],
+      "provider": "Devicon",
+      "version": "2.18.0",
+      "source": "https://raw.githubusercontent.com/devicons/devicon/v2.18.0/icons/java/java-original.svg",
+      "sha256": "7582e518a9c02425f97155e5a3bd39d1a3a7d421b78caf9c8df7443dad3edc5d",
+      "viewBox": "0 0 128 128",
+      "brandOriginal": true,
+      "themed": {
+        "minimal": {
+          "file": "icons/themed/minimal/java.svg",
+          "sha256": "45fb3bc0a0b96d6b358d72fa819059e9f69199472829c58ca276f1a0efdaaa38",
+          "foreground": "#2563EB",
+          "paper": "#EFF6FF"
+        },
+        "claude": {
+          "file": "icons/themed/claude/java.svg",
+          "sha256": "6ee66ff652045042197bf8e1e2635aa5eea05452a48cd0d46bb42a1a470197d3",
+          "foreground": "#9D4428",
+          "paper": "#FDFBF7"
+        },
+        "tech": {
+          "file": "icons/themed/tech/java.svg",
+          "sha256": "7187ae3168a3bb950c9b65c6b8feef785811523e7311b88aa29de6b6974823b6",
+          "foreground": "#22D3EE",
+          "paper": "#161B22"
+        },
+        "animated": {
+          "file": "icons/themed/animated/java.svg",
+          "sha256": "77301e49ba0dd4a97132f0dab78df6b26c76059fa98ec9364185582e32923dbd",
+          "foreground": "#2563EB",
+          "paper": "#EFF6FF"
+        },
+        "sticky": {
+          "file": "icons/themed/sticky/java.svg",
+          "sha256": "b002ddeb129ea2d6629d9a7aa841259cce17375b8d8a947689014dc53710a70f",
+          "foreground": "#665200",
+          "paper": "#FFF3BF"
+        },
+        "koala": {
+          "file": "icons/themed/koala/java.svg",
+          "sha256": "1b6de0750120cbe9fa52805aadfcbbc7b77e4a63a112d5f43306c023a37e205b",
+          "foreground": "#C2410C",
+          "paper": "#FFFBF5"
+        },
+        "sketch-orange": {
+          "file": "icons/themed/sketch-orange/java.svg",
+          "sha256": "005cb90320f5cf382aab402400492b97cc02fe02eb28892424a63568aecae391",
+          "foreground": "#C2410C",
+          "paper": "#FFFFFF"
+        },
+        "koala-orange": {
+          "file": "icons/themed/koala-orange/java.svg",
+          "sha256": "094902449aa0aeb527979a851dbd0549fe6257ec88fb761651b1cec3058e81cf",
+          "foreground": "#C2410C",
+          "paper": "#FFFBF5"
+        },
+        "whiteboard": {
+          "file": "icons/themed/whiteboard/java.svg",
+          "sha256": "d9ef4d40ff6b135b2039f075293f3cd5cbc645fdda4d161782c3686c1f9f7bad",
+          "foreground": "#A83B29",
+          "paper": "#FFFCFA"
+        },
+        "modern-cards": {
+          "file": "icons/themed/modern-cards/java.svg",
+          "sha256": "c4f5d8d050938104fb339b387ec5179810948c8ef666f271ec026c9889efee07",
+          "foreground": "#4C6EF5",
+          "paper": "#FFFFFF"
+        },
+        "pastel": {
+          "file": "icons/themed/pastel/java.svg",
+          "sha256": "58af33439302ae4a7015a827f8e960cf61898676c033624d07670fa505b9b995",
+          "foreground": "#486D88",
+          "paper": "#EEF4FA"
+        },
+        "cloud": {
+          "file": "icons/themed/cloud/java.svg",
+          "sha256": "95462dbe65d2de71770d234bd7c9de750fe2dc7d24d9aefdfee1223a16f61522",
+          "foreground": "#1473E6",
+          "paper": "#FFFFFF"
+        }
+      }
+    },
+    "kubernetes": {
+      "file": "kubernetes.svg",
+      "aliases": [
+        "kubernetes",
+        "k8s"
+      ],
+      "provider": "Devicon",
+      "version": "2.18.0",
+      "source": "https://raw.githubusercontent.com/devicons/devicon/v2.18.0/icons/kubernetes/kubernetes-original.svg",
+      "sha256": "fb31e4163238978201cfde0601728ee5168b74e476c32c37739bed626fa281ae",
+      "viewBox": "0 0 128 128",
+      "brandOriginal": true,
+      "themed": {
+        "minimal": {
+          "file": "icons/themed/minimal/kubernetes.svg",
+          "sha256": "846c01e0cdb44cbefb1dbbc366f0e42c4f9c35b9c02131f1678f3cf86c0563a5",
+          "foreground": "#2563EB",
+          "paper": "#EFF6FF"
+        },
+        "claude": {
+          "file": "icons/themed/claude/kubernetes.svg",
+          "sha256": "8f8b21af63e36aabf3ce6eba6e34a2ca85e86f5eabec8675baaee4c7a1aa2d98",
+          "foreground": "#9D4428",
+          "paper": "#FDFBF7"
+        },
+        "tech": {
+          "file": "icons/themed/tech/kubernetes.svg",
+          "sha256": "cc9aa89daf7bac6c1fe96cba502ab58d338fd17812ad918ab94db2b9a776e4b4",
+          "foreground": "#22D3EE",
+          "paper": "#161B22"
+        },
+        "animated": {
+          "file": "icons/themed/animated/kubernetes.svg",
+          "sha256": "36748e742c0b84d80d38c35c1b762950f1f99f3807a6586fc537d5d1c2923c03",
+          "foreground": "#2563EB",
+          "paper": "#EFF6FF"
+        },
+        "sticky": {
+          "file": "icons/themed/sticky/kubernetes.svg",
+          "sha256": "8e95ba48370b4f8863c9b25c70af43d9f4ba559de4a6cde0e426bec8a982cd80",
+          "foreground": "#665200",
+          "paper": "#FFF3BF"
+        },
+        "koala": {
+          "file": "icons/themed/koala/kubernetes.svg",
+          "sha256": "58479caaf44f81ba03ca45d7053110d5bdf28ba82d6adf47b35d3fc3c78ccba1",
+          "foreground": "#C2410C",
+          "paper": "#FFFBF5"
+        },
+        "sketch-orange": {
+          "file": "icons/themed/sketch-orange/kubernetes.svg",
+          "sha256": "a9f33b3bc01362b9c7a2a0f63a1c2fc70d71e3cf21e7fb8f08c79ba32290b70c",
+          "foreground": "#C2410C",
+          "paper": "#FFFFFF"
+        },
+        "koala-orange": {
+          "file": "icons/themed/koala-orange/kubernetes.svg",
+          "sha256": "f63e8096f696f138a3ef5dbd2bbeacca0f87538ca8f1e2433c652908c3c9beba",
+          "foreground": "#C2410C",
+          "paper": "#FFFBF5"
+        },
+        "whiteboard": {
+          "file": "icons/themed/whiteboard/kubernetes.svg",
+          "sha256": "50df8aba7d5aba057b731802dfc4ef60ce229c9e8d76fced2e61938a977eef46",
+          "foreground": "#A83B29",
+          "paper": "#FFFCFA"
+        },
+        "modern-cards": {
+          "file": "icons/themed/modern-cards/kubernetes.svg",
+          "sha256": "5f31813b3c49411ceeb492a0f1e746ba3d7a6a2dd55669939a34497537df4c88",
+          "foreground": "#4C6EF5",
+          "paper": "#FFFFFF"
+        },
+        "pastel": {
+          "file": "icons/themed/pastel/kubernetes.svg",
+          "sha256": "c77bb7b1bf39ea2e9302520896406130b5cc296a5e20ffcc54ff366476dda113",
+          "foreground": "#486D88",
+          "paper": "#EEF4FA"
+        },
+        "cloud": {
+          "file": "icons/themed/cloud/kubernetes.svg",
+          "sha256": "b681afa06494fa013cfe2e2275d1326395f63fbfa1419def360422261e65c3f2",
+          "foreground": "#1473E6",
+          "paper": "#FFFFFF"
+        }
+      }
+    },
+    "linux": {
+      "file": "linux.svg",
+      "aliases": [
+        "linux"
+      ],
+      "provider": "Devicon",
+      "version": "2.18.0",
+      "source": "https://raw.githubusercontent.com/devicons/devicon/v2.18.0/icons/linux/linux-original.svg",
+      "sha256": "cf50ae4a263c6142963fad3561f7cb0311d0d41cc6189eadfb34f81a8a36acb0",
+      "viewBox": "0 0 128 128",
+      "brandOriginal": true,
+      "themed": {
+        "minimal": {
+          "file": "icons/themed/minimal/linux.svg",
+          "sha256": "36e5368418e871ffed93d05e22a334ee4ee69656005d0891d4e42a50becec614",
+          "foreground": "#2563EB",
+          "paper": "#EFF6FF"
+        },
+        "claude": {
+          "file": "icons/themed/claude/linux.svg",
+          "sha256": "7b7628f8c7c6dbfc04eeb838f0ccdff033d78dc68518aabf7682087410afe8c9",
+          "foreground": "#9D4428",
+          "paper": "#FDFBF7"
+        },
+        "tech": {
+          "file": "icons/themed/tech/linux.svg",
+          "sha256": "fcbb8e725ce88617cca4e525a7600a5d8f2be1138c84e83b46865a848ec15239",
+          "foreground": "#22D3EE",
+          "paper": "#161B22"
+        },
+        "animated": {
+          "file": "icons/themed/animated/linux.svg",
+          "sha256": "908e24f954796712dd8c3e10a8b6f4dae3b99be21e797c10b2745318976b8f7d",
+          "foreground": "#2563EB",
+          "paper": "#EFF6FF"
+        },
+        "sticky": {
+          "file": "icons/themed/sticky/linux.svg",
+          "sha256": "340ed2657ee54b43b8387f7b70e1f5240ada3295b0fdc24a9b7c49a937282f0b",
+          "foreground": "#665200",
+          "paper": "#FFF3BF"
+        },
+        "koala": {
+          "file": "icons/themed/koala/linux.svg",
+          "sha256": "6ee83926b6e22c40580f77f1418b9305acba903bfcf284441641b5b27063ad08",
+          "foreground": "#C2410C",
+          "paper": "#FFFBF5"
+        },
+        "sketch-orange": {
+          "file": "icons/themed/sketch-orange/linux.svg",
+          "sha256": "1e21a7f2572b065944db072b0cc4b71a98b5cb6c40a1879de365fa93eedc52f8",
+          "foreground": "#C2410C",
+          "paper": "#FFFFFF"
+        },
+        "koala-orange": {
+          "file": "icons/themed/koala-orange/linux.svg",
+          "sha256": "679da61e38e2fefd8a1b840af400f1aea53bc4e645060f975c557399a09baed6",
+          "foreground": "#C2410C",
+          "paper": "#FFFBF5"
+        },
+        "whiteboard": {
+          "file": "icons/themed/whiteboard/linux.svg",
+          "sha256": "f59b10dca12e8716e806fe6d306046a5ac5c4e687c2d36b5785c26c28dc31c43",
+          "foreground": "#A83B29",
+          "paper": "#FFFCFA"
+        },
+        "modern-cards": {
+          "file": "icons/themed/modern-cards/linux.svg",
+          "sha256": "25dd84f8a4f33cf04380f9e8cf08405969089c6d2d307c6fcc2b787dc0c1bc23",
+          "foreground": "#4C6EF5",
+          "paper": "#FFFFFF"
+        },
+        "pastel": {
+          "file": "icons/themed/pastel/linux.svg",
+          "sha256": "1fb7912a79ab2556375e86d17ac8eac8b812aa92f1adb3c45c2165438258cc67",
+          "foreground": "#486D88",
+          "paper": "#EEF4FA"
+        },
+        "cloud": {
+          "file": "icons/themed/cloud/linux.svg",
+          "sha256": "f99c45c9e57c2c54a065f862a431f568943041264fe8855ee56aea08b30c2b11",
+          "foreground": "#1473E6",
+          "paper": "#FFFFFF"
+        }
+      }
+    },
+    "mongodb": {
+      "file": "mongodb.svg",
+      "aliases": [
+        "mongodb",
+        "mongo"
+      ],
+      "provider": "Devicon",
+      "version": "2.18.0",
+      "source": "https://raw.githubusercontent.com/devicons/devicon/v2.18.0/icons/mongodb/mongodb-original.svg",
+      "sha256": "d9f2bf7041264f4747e9969fb82ede0199c0ac97dfa8632aa0687d702ec05f7b",
+      "viewBox": "0 0 128 128",
+      "brandOriginal": true,
+      "themed": {
+        "minimal": {
+          "file": "icons/themed/minimal/mongodb.svg",
+          "sha256": "f3639addd49694d968ac66cf80b64d3b6b728e19f2126bf28fde732daebe2d1f",
+          "foreground": "#2563EB",
+          "paper": "#EFF6FF"
+        },
+        "claude": {
+          "file": "icons/themed/claude/mongodb.svg",
+          "sha256": "6953782066d68ef8107b86e2588e4bf55ac035f727019fbe078e0b3b4fe69443",
+          "foreground": "#9D4428",
+          "paper": "#FDFBF7"
+        },
+        "tech": {
+          "file": "icons/themed/tech/mongodb.svg",
+          "sha256": "fb0dde2274264a45cffb67283ab330cccf9c92c88b3b74d0364d033359e89ff6",
+          "foreground": "#22D3EE",
+          "paper": "#161B22"
+        },
+        "animated": {
+          "file": "icons/themed/animated/mongodb.svg",
+          "sha256": "5f95beb694f38e61279eef5bf13a059ac0b968aa087e2577b07a4d21fb8706c5",
+          "foreground": "#2563EB",
+          "paper": "#EFF6FF"
+        },
+        "sticky": {
+          "file": "icons/themed/sticky/mongodb.svg",
+          "sha256": "982e2ed4ab2a748aab47b0c13363820bd18ad0086fa54772322eff74ace092a3",
+          "foreground": "#665200",
+          "paper": "#FFF3BF"
+        },
+        "koala": {
+          "file": "icons/themed/koala/mongodb.svg",
+          "sha256": "083722640bfad95bbca3e804b2f75773933e14b917b3c23789eb0e090131a116",
+          "foreground": "#C2410C",
+          "paper": "#FFFBF5"
+        },
+        "sketch-orange": {
+          "file": "icons/themed/sketch-orange/mongodb.svg",
+          "sha256": "8ea8e889224802d92fefc724573fca5ad412c91a29ab59cdfc3f803a6d3a60a3",
+          "foreground": "#C2410C",
+          "paper": "#FFFFFF"
+        },
+        "koala-orange": {
+          "file": "icons/themed/koala-orange/mongodb.svg",
+          "sha256": "a5f06057e8e0ddfd2890cf482dfab029abf88398c139be149a454357d6db8693",
+          "foreground": "#C2410C",
+          "paper": "#FFFBF5"
+        },
+        "whiteboard": {
+          "file": "icons/themed/whiteboard/mongodb.svg",
+          "sha256": "2feddbe141cfb060c2e144f0c0c6fa668a45c36046fbe4d07f4e7da405654f1a",
+          "foreground": "#A83B29",
+          "paper": "#FFFCFA"
+        },
+        "modern-cards": {
+          "file": "icons/themed/modern-cards/mongodb.svg",
+          "sha256": "b2592a23f46cbc94f02c88e1f8498aba853f53d0ae54bd03085deca61fd88891",
+          "foreground": "#4C6EF5",
+          "paper": "#FFFFFF"
+        },
+        "pastel": {
+          "file": "icons/themed/pastel/mongodb.svg",
+          "sha256": "dd51568329de495172249cb23fd455c96ac26676668644edb3b459309906bdaf",
+          "foreground": "#486D88",
+          "paper": "#EEF4FA"
+        },
+        "cloud": {
+          "file": "icons/themed/cloud/mongodb.svg",
+          "sha256": "8dbc11218f73c2c3a2d1b24cae6e3e4d71d5d4ba2f9b9b36c03d5d57462276c4",
+          "foreground": "#1473E6",
+          "paper": "#FFFFFF"
+        }
+      }
+    },
+    "mysql": {
+      "file": "mysql.svg",
+      "aliases": [
+        "mysql",
+        "my-sql"
+      ],
+      "provider": "Devicon",
+      "version": "2.18.0",
+      "source": "https://raw.githubusercontent.com/devicons/devicon/v2.18.0/icons/mysql/mysql-original.svg",
+      "sha256": "f73fa5d6b9da33fbf540ff96f5360c24b6d29d883ecfe6fcaecf89a8d3456067",
+      "viewBox": "0 0 128 128",
+      "brandOriginal": true,
+      "themed": {
+        "minimal": {
+          "file": "icons/themed/minimal/mysql.svg",
+          "sha256": "9d17eaa337036f4bf7c5dfc6ba31ad340cde281dbd04b8506ea63388580d6cd1",
+          "foreground": "#2563EB",
+          "paper": "#EFF6FF"
+        },
+        "claude": {
+          "file": "icons/themed/claude/mysql.svg",
+          "sha256": "8ef05eb2ae6e82d604679fc215244ef2d90faa67618f30736f0bfbd60228ac50",
+          "foreground": "#9D4428",
+          "paper": "#FDFBF7"
+        },
+        "tech": {
+          "file": "icons/themed/tech/mysql.svg",
+          "sha256": "88c5218bc6d2f599b3bccbdbb4d7cd6d4ccf7c8475bbd118d5b1dd01b4c32bb1",
+          "foreground": "#22D3EE",
+          "paper": "#161B22"
+        },
+        "animated": {
+          "file": "icons/themed/animated/mysql.svg",
+          "sha256": "d7f890ed606e8819887a5b33a47ad697f32ccf5e7a3dddb85b1cc71cabca0d93",
+          "foreground": "#2563EB",
+          "paper": "#EFF6FF"
+        },
+        "sticky": {
+          "file": "icons/themed/sticky/mysql.svg",
+          "sha256": "049860a8cf172872907f886250519b6fca7901b300a591170a163361e10b1ef0",
+          "foreground": "#665200",
+          "paper": "#FFF3BF"
+        },
+        "koala": {
+          "file": "icons/themed/koala/mysql.svg",
+          "sha256": "f8767837ecba9536d80e18475f739e6cfab3da053f09b0bae1a839d5d5ecb8d9",
+          "foreground": "#C2410C",
+          "paper": "#FFFBF5"
+        },
+        "sketch-orange": {
+          "file": "icons/themed/sketch-orange/mysql.svg",
+          "sha256": "9fab9ef2c1f81bec9f3549f407eaa42b547b00ba92a96f980ed09774b70a684d",
+          "foreground": "#C2410C",
+          "paper": "#FFFFFF"
+        },
+        "koala-orange": {
+          "file": "icons/themed/koala-orange/mysql.svg",
+          "sha256": "1cd7f9552a1c864c9af6e4c8cc4133503b6e9cc83e331f2cf8fc1d39af7c78d5",
+          "foreground": "#C2410C",
+          "paper": "#FFFBF5"
+        },
+        "whiteboard": {
+          "file": "icons/themed/whiteboard/mysql.svg",
+          "sha256": "2ee87e28d9f35721b3e08f52a1a46672e73459b21885411060a46b47c0fe48cd",
+          "foreground": "#A83B29",
+          "paper": "#FFFCFA"
+        },
+        "modern-cards": {
+          "file": "icons/themed/modern-cards/mysql.svg",
+          "sha256": "e37cc2a71d5c4bc1fc9e20e31e9741132ae2dd1fb3e9a808b6ce7fe0022e7b85",
+          "foreground": "#4C6EF5",
+          "paper": "#FFFFFF"
+        },
+        "pastel": {
+          "file": "icons/themed/pastel/mysql.svg",
+          "sha256": "30cf9867412225d6571eca07023608ec5dcf7705e07a9e3edb5718834e812865",
+          "foreground": "#486D88",
+          "paper": "#EEF4FA"
+        },
+        "cloud": {
+          "file": "icons/themed/cloud/mysql.svg",
+          "sha256": "24e6d5ce3224551fdfe8994bb6c54345a8db598a136fc6e5d002bf66e159a28e",
+          "foreground": "#1473E6",
+          "paper": "#FFFFFF"
+        }
+      }
+    },
+    "nginx": {
+      "file": "nginx.svg",
+      "aliases": [
+        "nginx"
+      ],
+      "provider": "Devicon",
+      "version": "2.18.0",
+      "source": "https://raw.githubusercontent.com/devicons/devicon/v2.18.0/icons/nginx/nginx-original.svg",
+      "sha256": "a28c7002fda6748bb018fa5f89ba3d38c622db720d65aa88668208a3cc839900",
+      "viewBox": "0 0 128 128",
+      "brandOriginal": true,
+      "themed": {
+        "minimal": {
+          "file": "icons/themed/minimal/nginx.svg",
+          "sha256": "f207db6e1edcbc4275cf59e8f547212f8f62eb1202049eaca556a8c504cbd90f",
+          "foreground": "#2563EB",
+          "paper": "#EFF6FF"
+        },
+        "claude": {
+          "file": "icons/themed/claude/nginx.svg",
+          "sha256": "8eb817c9e7902cadb190f6c76bca231dc802fc5a14678ed5f6ed50b913b57c90",
+          "foreground": "#9D4428",
+          "paper": "#FDFBF7"
+        },
+        "tech": {
+          "file": "icons/themed/tech/nginx.svg",
+          "sha256": "fe4b698b53cadcf88b743788531f16eefaf099b6e6d97188297e21987fbe9d99",
+          "foreground": "#22D3EE",
+          "paper": "#161B22"
+        },
+        "animated": {
+          "file": "icons/themed/animated/nginx.svg",
+          "sha256": "139507250aee8541f0ff082a8045a7e21fb4b0c1f058ce5e5551154f4964e956",
+          "foreground": "#2563EB",
+          "paper": "#EFF6FF"
+        },
+        "sticky": {
+          "file": "icons/themed/sticky/nginx.svg",
+          "sha256": "93d6619f4c2b9d47bf2c9fdd89866815b8e48c6bdf4b6e30a93711fb5ea0e127",
+          "foreground": "#665200",
+          "paper": "#FFF3BF"
+        },
+        "koala": {
+          "file": "icons/themed/koala/nginx.svg",
+          "sha256": "985253adeb840bbb54f1ff0d872b7868b889d07d90628d5f3fe31115ad7e364e",
+          "foreground": "#C2410C",
+          "paper": "#FFFBF5"
+        },
+        "sketch-orange": {
+          "file": "icons/themed/sketch-orange/nginx.svg",
+          "sha256": "78520c27be8ac27218053f29abd70603af73a72764b9dc9db75ab0519e9f19db",
+          "foreground": "#C2410C",
+          "paper": "#FFFFFF"
+        },
+        "koala-orange": {
+          "file": "icons/themed/koala-orange/nginx.svg",
+          "sha256": "fcfa307c510f9bc8e52fb18a2b75dd6b97047304e96f4987e1382d4b40e10bb7",
+          "foreground": "#C2410C",
+          "paper": "#FFFBF5"
+        },
+        "whiteboard": {
+          "file": "icons/themed/whiteboard/nginx.svg",
+          "sha256": "91a301a42ade479385addee3bd8ad4dfb790ed2b7d4ee7ab0fc9e573673b2bc2",
+          "foreground": "#A83B29",
+          "paper": "#FFFCFA"
+        },
+        "modern-cards": {
+          "file": "icons/themed/modern-cards/nginx.svg",
+          "sha256": "c8e5bd2308f9c228f95df244bfa153204920d9ae45cec4d63ff841076dc19c5e",
+          "foreground": "#4C6EF5",
+          "paper": "#FFFFFF"
+        },
+        "pastel": {
+          "file": "icons/themed/pastel/nginx.svg",
+          "sha256": "b73e7df386db4eefa01550c087f545a36c692d09142a7f1728c201449f251558",
+          "foreground": "#486D88",
+          "paper": "#EEF4FA"
+        },
+        "cloud": {
+          "file": "icons/themed/cloud/nginx.svg",
+          "sha256": "d3ab247da082c6d51fa62dffeae9bdd4deea2b5502d4a1a5d83516e8d7ccad60",
+          "foreground": "#1473E6",
+          "paper": "#FFFFFF"
+        }
+      }
+    },
+    "nodejs": {
+      "file": "nodejs.svg",
+      "aliases": [
+        "nodejs",
+        "node.js",
+        "node"
+      ],
+      "provider": "Devicon",
+      "version": "2.18.0",
+      "source": "https://raw.githubusercontent.com/devicons/devicon/v2.18.0/icons/nodejs/nodejs-original.svg",
+      "sha256": "3218687c5ea24a4d4c0a33dc5c287da38c33a72dcfe9382469d7ce4e0bf661fb",
+      "viewBox": "0 0 128 128",
+      "brandOriginal": true,
+      "themed": {
+        "minimal": {
+          "file": "icons/themed/minimal/nodejs.svg",
+          "sha256": "1c77429da0ccd003b7f0f72dd0d9fd14f5c2ef38dd08368a7e2adec0da2e9857",
+          "foreground": "#2563EB",
+          "paper": "#EFF6FF"
+        },
+        "claude": {
+          "file": "icons/themed/claude/nodejs.svg",
+          "sha256": "e9d4da5da0f27b1f21389660ff82449ee0858710427aea340f8da2ea2ec04358",
+          "foreground": "#9D4428",
+          "paper": "#FDFBF7"
+        },
+        "tech": {
+          "file": "icons/themed/tech/nodejs.svg",
+          "sha256": "09ee2edbba503b7830c2898fe20eec203719616ee9eca08cdd484a1858f4fdcc",
+          "foreground": "#22D3EE",
+          "paper": "#161B22"
+        },
+        "animated": {
+          "file": "icons/themed/animated/nodejs.svg",
+          "sha256": "877c51b006a7ccf911a0bdbf734b6f7e50a19eb8672bcf3b021f8efc2c0346a1",
+          "foreground": "#2563EB",
+          "paper": "#EFF6FF"
+        },
+        "sticky": {
+          "file": "icons/themed/sticky/nodejs.svg",
+          "sha256": "42eb599c8008dca3523fed17f7c1c573e7eaff8ef4260df9ba8377d2f906a6a8",
+          "foreground": "#665200",
+          "paper": "#FFF3BF"
+        },
+        "koala": {
+          "file": "icons/themed/koala/nodejs.svg",
+          "sha256": "3ad77f3a1b516e1252f4e974d2821b11abc48ffd3338d5123ba21803e530a5d4",
+          "foreground": "#C2410C",
+          "paper": "#FFFBF5"
+        },
+        "sketch-orange": {
+          "file": "icons/themed/sketch-orange/nodejs.svg",
+          "sha256": "b63dadf44b7f409d18a65f82702d79338518108674f673c95d0c6e7b8d7ea126",
+          "foreground": "#C2410C",
+          "paper": "#FFFFFF"
+        },
+        "koala-orange": {
+          "file": "icons/themed/koala-orange/nodejs.svg",
+          "sha256": "93b6fa59b0a4a6ed413fd82fbe71d2bef7f81bb83c52364cdbc67635bacda9e6",
+          "foreground": "#C2410C",
+          "paper": "#FFFBF5"
+        },
+        "whiteboard": {
+          "file": "icons/themed/whiteboard/nodejs.svg",
+          "sha256": "2eff1c99d167494432ba07c1c37f1fae6a2c68a6d2cd6b46d3818b64d70ec292",
+          "foreground": "#A83B29",
+          "paper": "#FFFCFA"
+        },
+        "modern-cards": {
+          "file": "icons/themed/modern-cards/nodejs.svg",
+          "sha256": "01eb1c2581ddf04ae4e19f6eaa7b3503c6cccdc6a4b276ae381df868a5d5838a",
+          "foreground": "#4C6EF5",
+          "paper": "#FFFFFF"
+        },
+        "pastel": {
+          "file": "icons/themed/pastel/nodejs.svg",
+          "sha256": "c8c9ec1d6370f0904d2bd4d7a6fced49c8f7833d2e101c595f10f86e332a6700",
+          "foreground": "#486D88",
+          "paper": "#EEF4FA"
+        },
+        "cloud": {
+          "file": "icons/themed/cloud/nodejs.svg",
+          "sha256": "05778e2c4414a935753e7dd872ba6555fe10239d8bf9a57fb2666a8ea362be7f",
+          "foreground": "#1473E6",
+          "paper": "#FFFFFF"
+        }
+      }
+    },
+    "postgresql": {
+      "file": "postgresql.svg",
+      "aliases": [
+        "postgresql",
+        "postgres",
+        "pg"
+      ],
+      "provider": "Devicon",
+      "version": "2.18.0",
+      "source": "https://raw.githubusercontent.com/devicons/devicon/v2.18.0/icons/postgresql/postgresql-original.svg",
+      "sha256": "f220a436258ed014c512ba4f9c0de6b9e5c2c4b55331a0a29f8c7a1a12c36443",
+      "viewBox": "0 0 128 128",
+      "brandOriginal": true,
+      "themed": {
+        "minimal": {
+          "file": "icons/themed/minimal/postgresql.svg",
+          "sha256": "3a8808e4ba51a79038457a0148cd1f6c2f0a420c7bae8df222f2aceda8c17ebe",
+          "foreground": "#2563EB",
+          "paper": "#EFF6FF"
+        },
+        "claude": {
+          "file": "icons/themed/claude/postgresql.svg",
+          "sha256": "cbba73706f5cd1ffe47783a894b6fd1a6051a007f439d208ceb856eb9c5ed8f4",
+          "foreground": "#9D4428",
+          "paper": "#FDFBF7"
+        },
+        "tech": {
+          "file": "icons/themed/tech/postgresql.svg",
+          "sha256": "acc25ff60b9abb3f8e07c3a3ff10a7cdf7b9d2d9c8b0fee427e2c637f0ccff52",
+          "foreground": "#22D3EE",
+          "paper": "#161B22"
+        },
+        "animated": {
+          "file": "icons/themed/animated/postgresql.svg",
+          "sha256": "590a5f71f3f0bd0fed283d61efe550ddd7cc10c9763dbad99f707678428836df",
+          "foreground": "#2563EB",
+          "paper": "#EFF6FF"
+        },
+        "sticky": {
+          "file": "icons/themed/sticky/postgresql.svg",
+          "sha256": "d2abbf9ff848c543e8a4cb76897703a53a6a5b8f415f818f82d2dfa02118c55e",
+          "foreground": "#665200",
+          "paper": "#FFF3BF"
+        },
+        "koala": {
+          "file": "icons/themed/koala/postgresql.svg",
+          "sha256": "ebab1c4792a8739d1fbc0df9b38421193a95959c58fe2b892053c3690b6ceea8",
+          "foreground": "#C2410C",
+          "paper": "#FFFBF5"
+        },
+        "sketch-orange": {
+          "file": "icons/themed/sketch-orange/postgresql.svg",
+          "sha256": "d484a2d1ef879c9b89d12522515d0379bd810387b13cf7337aed5956f415ab04",
+          "foreground": "#C2410C",
+          "paper": "#FFFFFF"
+        },
+        "koala-orange": {
+          "file": "icons/themed/koala-orange/postgresql.svg",
+          "sha256": "e2cd0c550bafddbfa09643ee47c056a884b66ecca6cd765bddceddbf8ee472a2",
+          "foreground": "#C2410C",
+          "paper": "#FFFBF5"
+        },
+        "whiteboard": {
+          "file": "icons/themed/whiteboard/postgresql.svg",
+          "sha256": "748846a7ad356d82d38337abb2a9131471c1742a082692ec5fc4e2690282f58e",
+          "foreground": "#A83B29",
+          "paper": "#FFFCFA"
+        },
+        "modern-cards": {
+          "file": "icons/themed/modern-cards/postgresql.svg",
+          "sha256": "17b5460dd9a318adf8ec2a05816b594479e1c46335d42fd2b4f84b3b19a2ef00",
+          "foreground": "#4C6EF5",
+          "paper": "#FFFFFF"
+        },
+        "pastel": {
+          "file": "icons/themed/pastel/postgresql.svg",
+          "sha256": "669742da4f6682e3d145c8c361c810333630274473fe57db250de6c71b0e2276",
+          "foreground": "#486D88",
+          "paper": "#EEF4FA"
+        },
+        "cloud": {
+          "file": "icons/themed/cloud/postgresql.svg",
+          "sha256": "fa53da29850791b2e5d262b889fa7b2f4565364bacb515c8363837a945341bf3",
+          "foreground": "#1473E6",
+          "paper": "#FFFFFF"
+        }
+      }
+    },
+    "prometheus": {
+      "file": "prometheus.svg",
+      "aliases": [
+        "prometheus"
+      ],
+      "provider": "Devicon",
+      "version": "2.18.0",
+      "source": "https://raw.githubusercontent.com/devicons/devicon/v2.18.0/icons/prometheus/prometheus-original.svg",
+      "sha256": "cae70cfcf9a8b88de32ab1035819d0c7c9a2b278048112f8c9f99dae42b5b657",
+      "viewBox": "0 0 128 128",
+      "brandOriginal": true,
+      "themed": {
+        "minimal": {
+          "file": "icons/themed/minimal/prometheus.svg",
+          "sha256": "5d501b9cb44dc98958975b5eb4f3165c157020393768ead58ba3ecf6891d97d2",
+          "foreground": "#2563EB",
+          "paper": "#EFF6FF"
+        },
+        "claude": {
+          "file": "icons/themed/claude/prometheus.svg",
+          "sha256": "99c481513106508713d487f79e4f769850f39eeb1d3f4f074174a70cb1806403",
+          "foreground": "#9D4428",
+          "paper": "#FDFBF7"
+        },
+        "tech": {
+          "file": "icons/themed/tech/prometheus.svg",
+          "sha256": "a02d965e9a65aba8f44540e48085771119803f9350ca435e57870cf7b7502b1b",
+          "foreground": "#22D3EE",
+          "paper": "#161B22"
+        },
+        "animated": {
+          "file": "icons/themed/animated/prometheus.svg",
+          "sha256": "5de91e871a5cde8f749ff69345655722e90f371f71f8114db76e08bc2225318e",
+          "foreground": "#2563EB",
+          "paper": "#EFF6FF"
+        },
+        "sticky": {
+          "file": "icons/themed/sticky/prometheus.svg",
+          "sha256": "46280bfca078e4af25fc37f7fb30c9371e6e1631ade2e3338d0a373b65063a38",
+          "foreground": "#665200",
+          "paper": "#FFF3BF"
+        },
+        "koala": {
+          "file": "icons/themed/koala/prometheus.svg",
+          "sha256": "f9f327a1e79fc6c06591f42db4243ee1c69a90f75e635faf6af8175acb63b488",
+          "foreground": "#C2410C",
+          "paper": "#FFFBF5"
+        },
+        "sketch-orange": {
+          "file": "icons/themed/sketch-orange/prometheus.svg",
+          "sha256": "15d48535997078d823921f82e994b3479c86b45a51479ffcc605c25053de4110",
+          "foreground": "#C2410C",
+          "paper": "#FFFFFF"
+        },
+        "koala-orange": {
+          "file": "icons/themed/koala-orange/prometheus.svg",
+          "sha256": "c0cacfe6b56eba47ab933f175cf403fd88a2b1de1b072719e0bebe8c29029291",
+          "foreground": "#C2410C",
+          "paper": "#FFFBF5"
+        },
+        "whiteboard": {
+          "file": "icons/themed/whiteboard/prometheus.svg",
+          "sha256": "e4e5b5e54c3e59909f37d215312c27d964de18ea768d162e23deff5e9ec03a9c",
+          "foreground": "#A83B29",
+          "paper": "#FFFCFA"
+        },
+        "modern-cards": {
+          "file": "icons/themed/modern-cards/prometheus.svg",
+          "sha256": "2b5686cb798655132e4bbd362c0978b67ef7c9323d1ade7ab2daa52eb5872a96",
+          "foreground": "#4C6EF5",
+          "paper": "#FFFFFF"
+        },
+        "pastel": {
+          "file": "icons/themed/pastel/prometheus.svg",
+          "sha256": "af46d7ab7d28e401df82e9acc34af948256a68514beed50bd82dee401027e85c",
+          "foreground": "#486D88",
+          "paper": "#EEF4FA"
+        },
+        "cloud": {
+          "file": "icons/themed/cloud/prometheus.svg",
+          "sha256": "12eda99c188db2c6c87701de868e100c78a499b0a16c39981ddbded72930a5c5",
+          "foreground": "#1473E6",
+          "paper": "#FFFFFF"
+        }
+      }
+    },
+    "python": {
+      "file": "python.svg",
+      "aliases": [
+        "python"
+      ],
+      "provider": "Devicon",
+      "version": "2.18.0",
+      "source": "https://raw.githubusercontent.com/devicons/devicon/v2.18.0/icons/python/python-original.svg",
+      "sha256": "71493b4a732f0532b3a03a7a95da3ee11a65766367c8303b901ffbe7bf91a3a2",
+      "viewBox": "0 0 128 128",
+      "brandOriginal": true,
+      "themed": {
+        "minimal": {
+          "file": "icons/themed/minimal/python.svg",
+          "sha256": "7f8b582e0dac04de67d050e95d399e9ce4398fb0055040b6aca3b4f08a92f6c5",
+          "foreground": "#2563EB",
+          "paper": "#EFF6FF"
+        },
+        "claude": {
+          "file": "icons/themed/claude/python.svg",
+          "sha256": "fdd0dda9f4eb7a51b56fca2c4b1ac165fb20ef09e6f848d042a58b7b6838f2c9",
+          "foreground": "#9D4428",
+          "paper": "#FDFBF7"
+        },
+        "tech": {
+          "file": "icons/themed/tech/python.svg",
+          "sha256": "8cadbed4caf7a1a15971cfbaa0de7c209531e532adb504e34c1941a87e8f47fa",
+          "foreground": "#22D3EE",
+          "paper": "#161B22"
+        },
+        "animated": {
+          "file": "icons/themed/animated/python.svg",
+          "sha256": "88d119b621f2ce61629ebaa4a02a94cdfe8f73cd657feeb056f81848cf8dfae0",
+          "foreground": "#2563EB",
+          "paper": "#EFF6FF"
+        },
+        "sticky": {
+          "file": "icons/themed/sticky/python.svg",
+          "sha256": "8f5d8b06d328366ad349a95b7cb9a3001eb165b62499ccb0e5d71e1587f078f6",
+          "foreground": "#665200",
+          "paper": "#FFF3BF"
+        },
+        "koala": {
+          "file": "icons/themed/koala/python.svg",
+          "sha256": "31188ca84c8b38604530f8a11dbd21b0bf687bec721034596c814081de824bdb",
+          "foreground": "#C2410C",
+          "paper": "#FFFBF5"
+        },
+        "sketch-orange": {
+          "file": "icons/themed/sketch-orange/python.svg",
+          "sha256": "a38b5fafffbec93a961156373e78c631daf0d9928b422caef437b66d450b9a85",
+          "foreground": "#C2410C",
+          "paper": "#FFFFFF"
+        },
+        "koala-orange": {
+          "file": "icons/themed/koala-orange/python.svg",
+          "sha256": "c9c51588bcfd2002d20642c82b50466a12c6535122e1d49ac26e65e9ace9694b",
+          "foreground": "#C2410C",
+          "paper": "#FFFBF5"
+        },
+        "whiteboard": {
+          "file": "icons/themed/whiteboard/python.svg",
+          "sha256": "f667d07c2671b0fb1e9aafeb1f5707b649ec7a779e0052e0238c33ab3474a9f2",
+          "foreground": "#A83B29",
+          "paper": "#FFFCFA"
+        },
+        "modern-cards": {
+          "file": "icons/themed/modern-cards/python.svg",
+          "sha256": "222eee1688532b03ccf575d2768ce00d9e20535e305b3cc7b7c58ece3bb8dc0c",
+          "foreground": "#4C6EF5",
+          "paper": "#FFFFFF"
+        },
+        "pastel": {
+          "file": "icons/themed/pastel/python.svg",
+          "sha256": "82d5482e307292e9ffa2c8c53f07737a87fc31063766773234b2cfd8c02a48e6",
+          "foreground": "#486D88",
+          "paper": "#EEF4FA"
+        },
+        "cloud": {
+          "file": "icons/themed/cloud/python.svg",
+          "sha256": "d2d893c048aa1128572c12c740a60ea3f181b82b5438cf930fa5b55a6910bd9a",
+          "foreground": "#1473E6",
+          "paper": "#FFFFFF"
+        }
+      }
+    },
+    "rabbitmq": {
+      "file": "rabbitmq.svg",
+      "aliases": [
+        "rabbitmq",
+        "rabbit"
+      ],
+      "provider": "Devicon",
+      "version": "2.18.0",
+      "source": "https://raw.githubusercontent.com/devicons/devicon/v2.18.0/icons/rabbitmq/rabbitmq-original.svg",
+      "sha256": "3aad30605375d85bd2fc293880be7e1b07def3f7191c8f063feb775cca5b7006",
+      "viewBox": "0 0 128 128",
+      "brandOriginal": true,
+      "themed": {
+        "minimal": {
+          "file": "icons/themed/minimal/rabbitmq.svg",
+          "sha256": "b8d0b51aaf72ef9b3aa7cead07a7f72f096c175332cd3369f8310ce4282c5390",
+          "foreground": "#2563EB",
+          "paper": "#EFF6FF"
+        },
+        "claude": {
+          "file": "icons/themed/claude/rabbitmq.svg",
+          "sha256": "c38fa9216bf25b49e12bbcd11a80ae7343e3d55df575562d0341741290731122",
+          "foreground": "#9D4428",
+          "paper": "#FDFBF7"
+        },
+        "tech": {
+          "file": "icons/themed/tech/rabbitmq.svg",
+          "sha256": "62e0b1db4903f0a903769199fd466629260c5efce27ade72d8687577730e1cbc",
+          "foreground": "#22D3EE",
+          "paper": "#161B22"
+        },
+        "animated": {
+          "file": "icons/themed/animated/rabbitmq.svg",
+          "sha256": "bbc28b0505e3972e113a43ba97fa3ccde62c8b8689a0cfe4cd2e9d52f1421715",
+          "foreground": "#2563EB",
+          "paper": "#EFF6FF"
+        },
+        "sticky": {
+          "file": "icons/themed/sticky/rabbitmq.svg",
+          "sha256": "54ba261797379df2beae126e95752ab68206712dee5265db3c677e53e181b821",
+          "foreground": "#665200",
+          "paper": "#FFF3BF"
+        },
+        "koala": {
+          "file": "icons/themed/koala/rabbitmq.svg",
+          "sha256": "321fdbc8f3a3fa70ad3e75089e0baf735b1f4419a47604127e6c457320905992",
+          "foreground": "#C2410C",
+          "paper": "#FFFBF5"
+        },
+        "sketch-orange": {
+          "file": "icons/themed/sketch-orange/rabbitmq.svg",
+          "sha256": "dbc2272eb723b3ddbfdad0faeefbd44e58bdf96761c38f8298c3d2ccfb20a825",
+          "foreground": "#C2410C",
+          "paper": "#FFFFFF"
+        },
+        "koala-orange": {
+          "file": "icons/themed/koala-orange/rabbitmq.svg",
+          "sha256": "a267659b2786ca3e9b0cc5bbc067fd5436fc7cea4977e90d2a555e5c9f7c3662",
+          "foreground": "#C2410C",
+          "paper": "#FFFBF5"
+        },
+        "whiteboard": {
+          "file": "icons/themed/whiteboard/rabbitmq.svg",
+          "sha256": "d9f1c1605234e3eb512a7f3947b363bb708798b97f7aaa9c933d9b4daed6cb78",
+          "foreground": "#A83B29",
+          "paper": "#FFFCFA"
+        },
+        "modern-cards": {
+          "file": "icons/themed/modern-cards/rabbitmq.svg",
+          "sha256": "b7d6ce2e4709e99c6f63fb896905cc6b8a4c49680eed14390ebacc057452fc21",
+          "foreground": "#4C6EF5",
+          "paper": "#FFFFFF"
+        },
+        "pastel": {
+          "file": "icons/themed/pastel/rabbitmq.svg",
+          "sha256": "344e90b435bf35c1e393890abd5b0200ce68b2d79ef0bd09a7c00aeaa6c1a3e2",
+          "foreground": "#486D88",
+          "paper": "#EEF4FA"
+        },
+        "cloud": {
+          "file": "icons/themed/cloud/rabbitmq.svg",
+          "sha256": "c47cc4bc80219ad2e2f4f93a4834b5d4e29d48480d6ac8fccb7c8717e895838f",
+          "foreground": "#1473E6",
+          "paper": "#FFFFFF"
+        }
+      }
+    },
+    "react": {
+      "file": "react.svg",
+      "aliases": [
+        "react",
+        "reactjs"
+      ],
+      "provider": "Devicon",
+      "version": "2.18.0",
+      "source": "https://raw.githubusercontent.com/devicons/devicon/v2.18.0/icons/react/react-original.svg",
+      "sha256": "5825b649c8c04dec13ecf01d0182401bd0ec71789d2fa06224866d882cd1515f",
+      "viewBox": "0 0 128 128",
+      "brandOriginal": true,
+      "themed": {
+        "minimal": {
+          "file": "icons/themed/minimal/react.svg",
+          "sha256": "1df2c9fbc14696190659ef736427b41cef0bc0152fcf3cff306ab9c4c2b8aedb",
+          "foreground": "#2563EB",
+          "paper": "#EFF6FF"
+        },
+        "claude": {
+          "file": "icons/themed/claude/react.svg",
+          "sha256": "1f25be391089d12f1eda3c2ba5c1a0f6be2af1d5ca0913a05868dccd015a9d54",
+          "foreground": "#9D4428",
+          "paper": "#FDFBF7"
+        },
+        "tech": {
+          "file": "icons/themed/tech/react.svg",
+          "sha256": "113ecafe075ea1e86108cc8b9e79bc8d040de426d39802328c135b24882a2249",
+          "foreground": "#22D3EE",
+          "paper": "#161B22"
+        },
+        "animated": {
+          "file": "icons/themed/animated/react.svg",
+          "sha256": "e9b1aa40f5f5ef90bf511c62cfa9ae1aa75926f1ee0b60c9bcecba7a041a6379",
+          "foreground": "#2563EB",
+          "paper": "#EFF6FF"
+        },
+        "sticky": {
+          "file": "icons/themed/sticky/react.svg",
+          "sha256": "dc7de3aac7012780738a1a065888c592439e8b33a06187780efd73cc160ffb9c",
+          "foreground": "#665200",
+          "paper": "#FFF3BF"
+        },
+        "koala": {
+          "file": "icons/themed/koala/react.svg",
+          "sha256": "6eb55351f91131b9111d34600fff7ce40f4dbec328a476d4370c2c8046018ab1",
+          "foreground": "#C2410C",
+          "paper": "#FFFBF5"
+        },
+        "sketch-orange": {
+          "file": "icons/themed/sketch-orange/react.svg",
+          "sha256": "887faa1289474cdfb3815db768bd4be7eef10af708352fba9552727b8227cea4",
+          "foreground": "#C2410C",
+          "paper": "#FFFFFF"
+        },
+        "koala-orange": {
+          "file": "icons/themed/koala-orange/react.svg",
+          "sha256": "b68316235979c917c1aa4eee6be5a47295030192a7581addc3dd906c129333b8",
+          "foreground": "#C2410C",
+          "paper": "#FFFBF5"
+        },
+        "whiteboard": {
+          "file": "icons/themed/whiteboard/react.svg",
+          "sha256": "564c5fa047dbc5168ba267f10f6e5fbc03fa7c7f92233a5996848142375e5d36",
+          "foreground": "#A83B29",
+          "paper": "#FFFCFA"
+        },
+        "modern-cards": {
+          "file": "icons/themed/modern-cards/react.svg",
+          "sha256": "17357f553b3151184c83ff4de0a48e88101a1e4b200f126fb35dd1d4ca75061b",
+          "foreground": "#4C6EF5",
+          "paper": "#FFFFFF"
+        },
+        "pastel": {
+          "file": "icons/themed/pastel/react.svg",
+          "sha256": "f6dd4e2c77906200c22a13341eb18559abb70ac322082fc9c0041b28331d14a5",
+          "foreground": "#486D88",
+          "paper": "#EEF4FA"
+        },
+        "cloud": {
+          "file": "icons/themed/cloud/react.svg",
+          "sha256": "7593f5d1f9bc2553314831b9969f60d9a430a5a8bbb32abae283bd33df738816",
+          "foreground": "#1473E6",
+          "paper": "#FFFFFF"
+        }
+      }
+    },
+    "redis": {
+      "file": "redis.svg",
+      "aliases": [
+        "redis"
+      ],
+      "provider": "Devicon",
+      "version": "2.18.0",
+      "source": "https://raw.githubusercontent.com/devicons/devicon/v2.18.0/icons/redis/redis-original.svg",
+      "sha256": "4707378b190878f36f7e6e1c01fa3ee7e7884c76101809d191dddd943a2e6bdb",
+      "viewBox": "0 0 128 128",
+      "brandOriginal": true,
+      "themed": {
+        "minimal": {
+          "file": "icons/themed/minimal/redis.svg",
+          "sha256": "68d8c93d129f9afe77562bf6993f748630dabd7d28671a61caeea4b340ca8b82",
+          "foreground": "#2563EB",
+          "paper": "#EFF6FF"
+        },
+        "claude": {
+          "file": "icons/themed/claude/redis.svg",
+          "sha256": "7cb4083fb706c804f59430b03cc75203462972314bd00dd447afa125321cf0aa",
+          "foreground": "#9D4428",
+          "paper": "#FDFBF7"
+        },
+        "tech": {
+          "file": "icons/themed/tech/redis.svg",
+          "sha256": "54cb2747a1200c63f347bfecc51e247ae03636c52c32ec7bf7d645c84be3dc9e",
+          "foreground": "#22D3EE",
+          "paper": "#161B22"
+        },
+        "animated": {
+          "file": "icons/themed/animated/redis.svg",
+          "sha256": "9ac6759cfff7bcc937602bcc0996782c5faf4aea9231a4dcf857a61b54302576",
+          "foreground": "#2563EB",
+          "paper": "#EFF6FF"
+        },
+        "sticky": {
+          "file": "icons/themed/sticky/redis.svg",
+          "sha256": "e126b81cd0d2e7145b9370d719f456a7b896865086735aa4e3e325cf704a44d7",
+          "foreground": "#665200",
+          "paper": "#FFF3BF"
+        },
+        "koala": {
+          "file": "icons/themed/koala/redis.svg",
+          "sha256": "1b6c05f5929d7f9e22216758fa8850934b53e554345c29bd163ffbe7381ee720",
+          "foreground": "#C2410C",
+          "paper": "#FFFBF5"
+        },
+        "sketch-orange": {
+          "file": "icons/themed/sketch-orange/redis.svg",
+          "sha256": "6f1bc9a85c63bf361d9d65bed6b076d4b5e9fdafc5d6cd48d8fe61ef5bc6178f",
+          "foreground": "#C2410C",
+          "paper": "#FFFFFF"
+        },
+        "koala-orange": {
+          "file": "icons/themed/koala-orange/redis.svg",
+          "sha256": "57b01e79c39612fa764b7bca758cda1a9c340307ff29cc2e7f978e66059c5d50",
+          "foreground": "#C2410C",
+          "paper": "#FFFBF5"
+        },
+        "whiteboard": {
+          "file": "icons/themed/whiteboard/redis.svg",
+          "sha256": "ba733a6a419df011f36d3ca0fecea13fd931796b5c710b5acad6c1adff6db467",
+          "foreground": "#A83B29",
+          "paper": "#FFFCFA"
+        },
+        "modern-cards": {
+          "file": "icons/themed/modern-cards/redis.svg",
+          "sha256": "e4503d54e87f7192d42ffe423c0bf6e7c483fba38307606401d5414eb4ee5d2d",
+          "foreground": "#4C6EF5",
+          "paper": "#FFFFFF"
+        },
+        "pastel": {
+          "file": "icons/themed/pastel/redis.svg",
+          "sha256": "2803cdc4d3d3ad0c776ed986bc95fc9d27de7ad26af0bdb54548697809b81f0d",
+          "foreground": "#486D88",
+          "paper": "#EEF4FA"
+        },
+        "cloud": {
+          "file": "icons/themed/cloud/redis.svg",
+          "sha256": "d98d9dfef6c22995773a66de15088045aaea34c767e7b10818649f18572dcd04",
+          "foreground": "#1473E6",
+          "paper": "#FFFFFF"
+        }
+      }
+    },
+    "spring": {
+      "file": "spring.svg",
+      "aliases": [
+        "spring",
+        "spring boot",
+        "springboot"
+      ],
+      "provider": "Devicon",
+      "version": "2.18.0",
+      "source": "https://raw.githubusercontent.com/devicons/devicon/v2.18.0/icons/spring/spring-original.svg",
+      "sha256": "4bae92720d27acb7d8cde3bed758a26aed07cd81c353f59ab379b8dd651ff973",
+      "viewBox": "0 0 128 128",
+      "brandOriginal": true,
+      "themed": {
+        "minimal": {
+          "file": "icons/themed/minimal/spring.svg",
+          "sha256": "b3695cc04b49994d8bda9d9ec3ce3235ecf61996cc5d2adf1c1a24db26dfb47b",
+          "foreground": "#2563EB",
+          "paper": "#EFF6FF"
+        },
+        "claude": {
+          "file": "icons/themed/claude/spring.svg",
+          "sha256": "18972ed2fa8d96b8c52a328cf07a8352cf657b600382e5dcc4aa0b6330f53a2c",
+          "foreground": "#9D4428",
+          "paper": "#FDFBF7"
+        },
+        "tech": {
+          "file": "icons/themed/tech/spring.svg",
+          "sha256": "0c1537be69edbe80c41bc7e0a6f17e96e0e693b13bcfed6d15c735e316de0b67",
+          "foreground": "#22D3EE",
+          "paper": "#161B22"
+        },
+        "animated": {
+          "file": "icons/themed/animated/spring.svg",
+          "sha256": "41ebb004671ad2947125d1ec02105d51b780be130c879e675329a72a2e8d7c19",
+          "foreground": "#2563EB",
+          "paper": "#EFF6FF"
+        },
+        "sticky": {
+          "file": "icons/themed/sticky/spring.svg",
+          "sha256": "93c722d7da8db17a900abf6c7fbf62010a6566e78d5d7320206768d21be96f2e",
+          "foreground": "#665200",
+          "paper": "#FFF3BF"
+        },
+        "koala": {
+          "file": "icons/themed/koala/spring.svg",
+          "sha256": "022e4b03af7c3716f36a9bfe6dc887537b7a368d5114506bcaec0d4eb91272f1",
+          "foreground": "#C2410C",
+          "paper": "#FFFBF5"
+        },
+        "sketch-orange": {
+          "file": "icons/themed/sketch-orange/spring.svg",
+          "sha256": "69042c67d9e064bd0bcb8d50148e7a1878128ba59732c25fbc98f707687ef594",
+          "foreground": "#C2410C",
+          "paper": "#FFFFFF"
+        },
+        "koala-orange": {
+          "file": "icons/themed/koala-orange/spring.svg",
+          "sha256": "1188419ebd1a7d94b397629b30a02f5d084ca52b16976edd2155c512d5bbaf33",
+          "foreground": "#C2410C",
+          "paper": "#FFFBF5"
+        },
+        "whiteboard": {
+          "file": "icons/themed/whiteboard/spring.svg",
+          "sha256": "deb9ae37b5bca9e554d5da6acad6bbadeb0dfab7bee159758f191ba9bbe4b480",
+          "foreground": "#A83B29",
+          "paper": "#FFFCFA"
+        },
+        "modern-cards": {
+          "file": "icons/themed/modern-cards/spring.svg",
+          "sha256": "b0edba70903d182d42a32e8d463cf5ee852a84a0c559df4906b550144c2490b9",
+          "foreground": "#4C6EF5",
+          "paper": "#FFFFFF"
+        },
+        "pastel": {
+          "file": "icons/themed/pastel/spring.svg",
+          "sha256": "fe4997556f36bc392757645baa756d97289d475aa8c5f0931e7efeaac6c45901",
+          "foreground": "#486D88",
+          "paper": "#EEF4FA"
+        },
+        "cloud": {
+          "file": "icons/themed/cloud/spring.svg",
+          "sha256": "4c12885d76843cb975c05c209296dc3d5ef48c78d2f0ee364033ff4f53a62c68",
+          "foreground": "#1473E6",
+          "paper": "#FFFFFF"
+        }
+      }
+    },
+    "typescript": {
+      "file": "typescript.svg",
+      "aliases": [
+        "typescript",
+        "ts"
+      ],
+      "provider": "Devicon",
+      "version": "2.18.0",
+      "source": "https://raw.githubusercontent.com/devicons/devicon/v2.18.0/icons/typescript/typescript-original.svg",
+      "sha256": "c9191199f4049920c2fc19035b8a6664f37f4689fcd9e8434e786097e78863f0",
+      "viewBox": "0 0 128 128",
+      "brandOriginal": true,
+      "themed": {
+        "minimal": {
+          "file": "icons/themed/minimal/typescript.svg",
+          "sha256": "9d272745677459affaf58cd9f31294aa28b249b76e4dd9eab95178627d152511",
+          "foreground": "#2563EB",
+          "paper": "#EFF6FF"
+        },
+        "claude": {
+          "file": "icons/themed/claude/typescript.svg",
+          "sha256": "d95b51f68f156550a842452be17d061264d2a1e0d955ebb71efd757b0b5301d9",
+          "foreground": "#9D4428",
+          "paper": "#FDFBF7"
+        },
+        "tech": {
+          "file": "icons/themed/tech/typescript.svg",
+          "sha256": "2007c486c61d732e040154f864edde51fc903b8b37f4813d1ec63f92ea441c51",
+          "foreground": "#22D3EE",
+          "paper": "#161B22"
+        },
+        "animated": {
+          "file": "icons/themed/animated/typescript.svg",
+          "sha256": "a098deb79588d00dd4d44e40a4c4a28b7b9d21983f8f888ecc31b8cfe6359042",
+          "foreground": "#2563EB",
+          "paper": "#EFF6FF"
+        },
+        "sticky": {
+          "file": "icons/themed/sticky/typescript.svg",
+          "sha256": "9e03e5b4ca45981129e46636524e529d58d9f05a618585b0538af9f90c31ff22",
+          "foreground": "#665200",
+          "paper": "#FFF3BF"
+        },
+        "koala": {
+          "file": "icons/themed/koala/typescript.svg",
+          "sha256": "475536716dfdf1bf4cb69f8f3cf9a2e6adb7de2fce556bfef169a2b99e7b749a",
+          "foreground": "#C2410C",
+          "paper": "#FFFBF5"
+        },
+        "sketch-orange": {
+          "file": "icons/themed/sketch-orange/typescript.svg",
+          "sha256": "f41d83f23d0b959dc0ccaec9df85883aae256ea20022166395a5f5f3f449275b",
+          "foreground": "#C2410C",
+          "paper": "#FFFFFF"
+        },
+        "koala-orange": {
+          "file": "icons/themed/koala-orange/typescript.svg",
+          "sha256": "ac6e15c05749b22eb15c3c20a8d8d5530945e5b29f11a8270812f1325fff25dd",
+          "foreground": "#C2410C",
+          "paper": "#FFFBF5"
+        },
+        "whiteboard": {
+          "file": "icons/themed/whiteboard/typescript.svg",
+          "sha256": "0c26c8d122164f21e54f37deb3098ba157ff10b5023a0358abdbe05bf9a028db",
+          "foreground": "#A83B29",
+          "paper": "#FFFCFA"
+        },
+        "modern-cards": {
+          "file": "icons/themed/modern-cards/typescript.svg",
+          "sha256": "1f1f126523fcc5546274deba86ce3d2302531ce5c961103457eea3c4df1df961",
+          "foreground": "#4C6EF5",
+          "paper": "#FFFFFF"
+        },
+        "pastel": {
+          "file": "icons/themed/pastel/typescript.svg",
+          "sha256": "3dec30244823d5b77aa83286dedd5b02d4763f4b5b14f232ef9d5456c51e4339",
+          "foreground": "#486D88",
+          "paper": "#EEF4FA"
+        },
+        "cloud": {
+          "file": "icons/themed/cloud/typescript.svg",
+          "sha256": "2d0c7097192608d93934e1e9d243d00e95b20b92053fa3111149f100d76de0af",
+          "foreground": "#1473E6",
+          "paper": "#FFFFFF"
+        }
+      }
+    },
+    "alipay": {
+      "file": "alipay.svg",
+      "aliases": [
+        "alipay",
+        "支付宝"
+      ],
+      "provider": "Simple Icons",
+      "version": "16.38.1",
+      "source": "https://raw.githubusercontent.com/simple-icons/simple-icons/16.38.1/icons/alipay.svg",
+      "sha256": "8049dde7772116e573864e0d3fab1fd5078c75f88e90dc01f70f63a789889a1a",
+      "viewBox": "0 0 24 24",
+      "brandOriginal": true,
+      "licenseFile": "LICENSE.simple-icons",
+      "themed": {
+        "minimal": {
+          "file": "icons/themed/minimal/alipay.svg",
+          "sha256": "3ed4f97dd18e14e176931deb3a7bc0757f00b8ccec9c65302c28caa733a7e633",
+          "foreground": "#2563EB",
+          "paper": "#EFF6FF"
+        },
+        "claude": {
+          "file": "icons/themed/claude/alipay.svg",
+          "sha256": "a0122ed2c28fd34ae308e112b723f02bd678c523290733d53f0ec100bb907f75",
+          "foreground": "#9D4428",
+          "paper": "#FDFBF7"
+        },
+        "tech": {
+          "file": "icons/themed/tech/alipay.svg",
+          "sha256": "aedf3c930cdf5bc902f97ccd4528d7478bdf126e6fa53048a5696e83b4014954",
+          "foreground": "#22D3EE",
+          "paper": "#161B22"
+        },
+        "animated": {
+          "file": "icons/themed/animated/alipay.svg",
+          "sha256": "ed6745855d611e05bf37521e86da6aa69e295d48bdc1c239e9d43c34fc591abc",
+          "foreground": "#2563EB",
+          "paper": "#EFF6FF"
+        },
+        "sticky": {
+          "file": "icons/themed/sticky/alipay.svg",
+          "sha256": "ec43ae8ed7102179d29be6af26b6aa8a13405a298b1261cff8cd96d220f4dc62",
+          "foreground": "#665200",
+          "paper": "#FFF3BF"
+        },
+        "koala": {
+          "file": "icons/themed/koala/alipay.svg",
+          "sha256": "ec07e850b28eace0c936abfd51ef9d17575b19a43c22f0425abf7abe9effba49",
+          "foreground": "#C2410C",
+          "paper": "#FFFBF5"
+        },
+        "sketch-orange": {
+          "file": "icons/themed/sketch-orange/alipay.svg",
+          "sha256": "6223292c8f18edda4dedd1cf09cbfc0c27a133f24f5e3249d6deba7ab219b9fd",
+          "foreground": "#C2410C",
+          "paper": "#FFFFFF"
+        },
+        "koala-orange": {
+          "file": "icons/themed/koala-orange/alipay.svg",
+          "sha256": "15568288b0b83be6368f87466b17b3b6291f619cd4b3920f2701be6732b91a24",
+          "foreground": "#C2410C",
+          "paper": "#FFFBF5"
+        },
+        "whiteboard": {
+          "file": "icons/themed/whiteboard/alipay.svg",
+          "sha256": "1fdd8dd1418b339477f0f17520cd661fd791ca2edccfab9f673e5c79c568b722",
+          "foreground": "#A83B29",
+          "paper": "#FFFCFA"
+        },
+        "modern-cards": {
+          "file": "icons/themed/modern-cards/alipay.svg",
+          "sha256": "fd5d69e41148ac1d5078135abf03070022b0d05b1619c7089fb5cd86c7b36334",
+          "foreground": "#4C6EF5",
+          "paper": "#FFFFFF"
+        },
+        "pastel": {
+          "file": "icons/themed/pastel/alipay.svg",
+          "sha256": "8f27f61d4d1c18c7349c47e656dc63825b524d349d44a751e6ea9b11601fc242",
+          "foreground": "#486D88",
+          "paper": "#EEF4FA"
+        },
+        "cloud": {
+          "file": "icons/themed/cloud/alipay.svg",
+          "sha256": "6df0ce81cd445e483fa82ccf54e198a042bf4395b2902b9873989d9512adad9a",
+          "foreground": "#1473E6",
+          "paper": "#FFFFFF"
+        }
+      }
+    },
+    "wechat": {
+      "file": "wechat.svg",
+      "aliases": [
+        "wechat",
+        "weixin",
+        "微信"
+      ],
+      "provider": "Simple Icons",
+      "version": "16.38.1",
+      "source": "https://raw.githubusercontent.com/simple-icons/simple-icons/16.38.1/icons/wechat.svg",
+      "sha256": "74b48b3d315337ce79cb644933b5f975e19996f564fcc4138ed67d45674c43ca",
+      "viewBox": "0 0 24 24",
+      "brandOriginal": true,
+      "licenseFile": "LICENSE.simple-icons",
+      "themed": {
+        "minimal": {
+          "file": "icons/themed/minimal/wechat.svg",
+          "sha256": "427ffe604ae3d7e018d549046f8403e95c7440b09c4c7b6bed757add1e731113",
+          "foreground": "#2563EB",
+          "paper": "#EFF6FF"
+        },
+        "claude": {
+          "file": "icons/themed/claude/wechat.svg",
+          "sha256": "190e6abe766e02c6b167bc0f1be73dd269921a69992e3755257d90bf30fd24ef",
+          "foreground": "#9D4428",
+          "paper": "#FDFBF7"
+        },
+        "tech": {
+          "file": "icons/themed/tech/wechat.svg",
+          "sha256": "e253a72542dc72ff519d0af9bed4cf7f477d564a446fe6a42b2f8f182079f0be",
+          "foreground": "#22D3EE",
+          "paper": "#161B22"
+        },
+        "animated": {
+          "file": "icons/themed/animated/wechat.svg",
+          "sha256": "4891c758ecac40c594fdf271e33bd723bb8e79319f630cb16f5e4d55aa796d2f",
+          "foreground": "#2563EB",
+          "paper": "#EFF6FF"
+        },
+        "sticky": {
+          "file": "icons/themed/sticky/wechat.svg",
+          "sha256": "ddc428b7f7d9ff646ff9f18453630399e4f64e92c3a2cad1f05b4974bb10157c",
+          "foreground": "#665200",
+          "paper": "#FFF3BF"
+        },
+        "koala": {
+          "file": "icons/themed/koala/wechat.svg",
+          "sha256": "894821e4427782a9a0baa692ebc016af1592e437534ef203db2aabe40fe95821",
+          "foreground": "#C2410C",
+          "paper": "#FFFBF5"
+        },
+        "sketch-orange": {
+          "file": "icons/themed/sketch-orange/wechat.svg",
+          "sha256": "59ab6884dae3634d6607264b3e0487d85a957a610702fd81ba224ffe70f27fd1",
+          "foreground": "#C2410C",
+          "paper": "#FFFFFF"
+        },
+        "koala-orange": {
+          "file": "icons/themed/koala-orange/wechat.svg",
+          "sha256": "14a517f2705ec61376665bcf6dee9a951d033d12cdf4f839905215d81e2750a0",
+          "foreground": "#C2410C",
+          "paper": "#FFFBF5"
+        },
+        "whiteboard": {
+          "file": "icons/themed/whiteboard/wechat.svg",
+          "sha256": "d2df05634a3f5f897d54eb31e4345f6059bb45b90aab7f58eafd52966ad85b5f",
+          "foreground": "#A83B29",
+          "paper": "#FFFCFA"
+        },
+        "modern-cards": {
+          "file": "icons/themed/modern-cards/wechat.svg",
+          "sha256": "e8591f012e65c9678403fc72b999e01c6a173b76a292061de204ae8f30bfe037",
+          "foreground": "#4C6EF5",
+          "paper": "#FFFFFF"
+        },
+        "pastel": {
+          "file": "icons/themed/pastel/wechat.svg",
+          "sha256": "6808437f1d3d203522efaba4f869385c541949a6c88f71146308806230335582",
+          "foreground": "#486D88",
+          "paper": "#EEF4FA"
+        },
+        "cloud": {
+          "file": "icons/themed/cloud/wechat.svg",
+          "sha256": "3addf22e50fdba30209ed99a67bf2ba00911246d4623f4218d953f2370a2708c",
+          "foreground": "#1473E6",
+          "paper": "#FFFFFF"
+        }
+      }
+    },
+    "wechatpay": {
+      "file": "wechatpay.svg",
+      "aliases": [
+        "wechatpay",
+        "weixinpay",
+        "微信支付"
+      ],
+      "provider": "Remix Icon",
+      "version": "4.9.1",
+      "source": "https://raw.githubusercontent.com/Remix-Design/RemixIcon/v4.9.1/icons/Logos/wechat-pay-line.svg",
+      "sha256": "b4367dec7f92a5aa1c8f553414a8800bdf83514b86f1ea72bb6eabf46a6128ac",
+      "viewBox": "0 0 24 24",
+      "brandOriginal": true,
+      "licenseFile": "LICENSE.remixicon",
+      "themed": {
+        "minimal": {
+          "file": "icons/themed/minimal/wechatpay.svg",
+          "sha256": "b73f673163523e6a3cb9959d86781e76912efa2e007eeffe77447cbed05eb086",
+          "foreground": "#2563EB",
+          "paper": "#EFF6FF"
+        },
+        "claude": {
+          "file": "icons/themed/claude/wechatpay.svg",
+          "sha256": "8c6c029e84c4e309aa5fd27b6ac07fe67dd54dd3b705f9b9f209ffea225d2fe5",
+          "foreground": "#9D4428",
+          "paper": "#FDFBF7"
+        },
+        "tech": {
+          "file": "icons/themed/tech/wechatpay.svg",
+          "sha256": "3e6342b32ecbb53be2cfea029a380d2a9af92488c485d2258174578c46a5782f",
+          "foreground": "#22D3EE",
+          "paper": "#161B22"
+        },
+        "animated": {
+          "file": "icons/themed/animated/wechatpay.svg",
+          "sha256": "2c38691c6eb1e55ecc84156419d416ff7d87d0104238f71d4982c51bc5c2c3c0",
+          "foreground": "#2563EB",
+          "paper": "#EFF6FF"
+        },
+        "sticky": {
+          "file": "icons/themed/sticky/wechatpay.svg",
+          "sha256": "58af6c6ddcd2de789e6343c3743394bff56324f472a0f69b3b925175c6e676ba",
+          "foreground": "#665200",
+          "paper": "#FFF3BF"
+        },
+        "koala": {
+          "file": "icons/themed/koala/wechatpay.svg",
+          "sha256": "831255ece2f8f0276d6d2b9f1d7ed4e4dad58cf9ae53c2c5ee77e0c1500c2ec0",
+          "foreground": "#C2410C",
+          "paper": "#FFFBF5"
+        },
+        "sketch-orange": {
+          "file": "icons/themed/sketch-orange/wechatpay.svg",
+          "sha256": "e2728b514e4d2b2dfda1e514ecb523a528faedfe7494849a3add911f17dcbf20",
+          "foreground": "#C2410C",
+          "paper": "#FFFFFF"
+        },
+        "koala-orange": {
+          "file": "icons/themed/koala-orange/wechatpay.svg",
+          "sha256": "c5ab4f9ec3a397cfb7cc930f6c6f2da7cddbdf4d96a863151207738227d73057",
+          "foreground": "#C2410C",
+          "paper": "#FFFBF5"
+        },
+        "whiteboard": {
+          "file": "icons/themed/whiteboard/wechatpay.svg",
+          "sha256": "ea4d78810ee61201627f18efef1fb77f71e254d0111bb2194543819898ddb186",
+          "foreground": "#A83B29",
+          "paper": "#FFFCFA"
+        },
+        "modern-cards": {
+          "file": "icons/themed/modern-cards/wechatpay.svg",
+          "sha256": "bdc46b225e3d92da7bb0631fe8808ed69289ebadf3641468cc855db2f4bcd1a9",
+          "foreground": "#4C6EF5",
+          "paper": "#FFFFFF"
+        },
+        "pastel": {
+          "file": "icons/themed/pastel/wechatpay.svg",
+          "sha256": "a42ceef2fd82e2d37483805b466fd81ee2bb6993f6d10ef71cd34ac217cfe40f",
+          "foreground": "#486D88",
+          "paper": "#EEF4FA"
+        },
+        "cloud": {
+          "file": "icons/themed/cloud/wechatpay.svg",
+          "sha256": "9347160d8f70e4d403966ec071e0e09e7e19acd38e79b0f3458925ee4b628c3e",
+          "foreground": "#1473E6",
+          "paper": "#FFFFFF"
+        }
+      }
+    }
+  },
+  "unavailable": {},
+  "defaultColorPolicy": "prebuilt-theme-duotone",
+  "themeVariants": "Original source files are retained for provenance; drawing selects prebuilt theme variants by default.",
+  "providers": {
+    "Simple Icons": {
+      "version": "16.38.1",
+      "licenseFile": "LICENSE.simple-icons"
+    },
+    "Remix Icon": {
+      "version": "4.9.1",
+      "licenseFile": "LICENSE.remixicon",
+      "licenseSource": "https://raw.githubusercontent.com/Remix-Design/RemixIcon/v4.9.1/License"
+    },
+    "Devicon": {
+      "version": "2.18.0",
+      "licenseFile": "LICENSE.devicon"
+    }
+  }
+}

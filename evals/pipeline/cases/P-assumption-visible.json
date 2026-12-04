@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "type": "flowchart",
+  "title": "flowchart：独立显式测试输入",
+  "question": "准确表达测试原文中的对象、关系与约束",
+  "scope": "订单测试范围",
+  "sources": {
+    "s": {
+      "text": "开始→核验→结束，无分支。 调用者明确允许标为假设；核验节点按假设呈现。",
+      "location": "independent-synthetic-fixture:flowchart"
+    }
+  },
+  "nodes": [
+    {
+      "id": "start",
+      "label": "开始",
+      "kind": "start",
+      "evidence": [
+        "s"
+      ]
+    },
+    {
+      "id": "check",
+      "label": "核验",
+      "kind": "process",
+      "evidence": [
+        "s"
+      ],
+      "assumption": true
+    },
+    {
+      "id": "end",
+      "label": "结束",
+      "kind": "end",
+      "evidence": [
+        "s"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "f1",
+      "from": "start",
+      "to": "check",
+      "kind": "flow",
+      "label": "提交",
+      "evidence": [
+        "s"
+      ]
+    },
+    {
+      "id": "f2",
+      "from": "check",
+      "to": "end",
+      "kind": "flow",
+      "label": "完成",
+      "evidence": [
+        "s"
+      ]
+    }
+  ],
+  "groups": [],
+  "composition": {
+    "density": "medium",
+    "focus": [
+      "start"
+    ],
+    "direction": "RIGHT",
+    "readingWidth": 1200
+  },
+  "allowAssumptions": true
+}

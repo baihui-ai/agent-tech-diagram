@@ -1,0 +1,87 @@
+{
+  "version": 1,
+  "type": "gantt",
+  "title": "gantt：独立显式测试输入",
+  "question": "准确表达测试原文中的对象、关系与约束",
+  "scope": "订单测试范围",
+  "sources": {
+    "s": {
+      "text": "研发泳道：设计任务2026-11-01至11-03；开发任务11-04至11-08；上线里程碑11-09同日。开发在设计完成后开始，上线在开发完成后开始，无关键路径声明。",
+      "location": "independent-synthetic-fixture:gantt"
+    }
+  },
+  "nodes": [
+    {
+      "id": "design",
+      "label": "设计",
+      "kind": "task",
+      "evidence": [
+        "s"
+      ],
+      "start": "2026-11-01",
+      "end": "2026-11-03",
+      "group": "team"
+    },
+    {
+      "id": "develop",
+      "label": "开发",
+      "kind": "task",
+      "evidence": [
+        "s"
+      ],
+      "start": "2026-11-02",
+      "end": "2026-11-08",
+      "group": "team"
+    },
+    {
+      "id": "launch",
+      "label": "上线",
+      "kind": "milestone",
+      "evidence": [
+        "s"
+      ],
+      "start": "2026-11-09",
+      "end": "2026-11-09",
+      "group": "team"
+    }
+  ],
+  "edges": [
+    {
+      "id": "gt1",
+      "from": "design",
+      "to": "develop",
+      "kind": "dependency",
+      "label": "完成后开始",
+      "evidence": [
+        "s"
+      ]
+    },
+    {
+      "id": "gt2",
+      "from": "develop",
+      "to": "launch",
+      "kind": "dependency",
+      "label": "完成后开始",
+      "evidence": [
+        "s"
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "id": "team",
+      "label": "研发",
+      "evidence": [
+        "s"
+      ]
+    }
+  ],
+  "composition": {
+    "density": "medium",
+    "focus": [
+      "design"
+    ],
+    "direction": "RIGHT",
+    "readingWidth": 1200
+  }
+}

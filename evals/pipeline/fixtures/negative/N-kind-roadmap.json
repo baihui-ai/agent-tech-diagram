@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "type": "roadmap",
+  "title": "roadmap：独立显式测试输入",
+  "question": "准确表达测试原文中的对象、关系与约束",
+  "scope": "订单测试范围",
+  "sources": {
+    "s": {
+      "text": "时段为Now、Next、Later。研发泳道的主题清理技术债属于Now，发布里程碑属于Later。不提供精确日期与任务依赖。",
+      "location": "independent-synthetic-fixture:roadmap"
+    }
+  },
+  "nodes": [
+    {
+      "id": "cleanup",
+      "label": "清理技术债",
+      "kind": "made-up-kind",
+      "evidence": [
+        "s"
+      ],
+      "period": "Now",
+      "group": "team"
+    },
+    {
+      "id": "release",
+      "label": "发布",
+      "kind": "milestone",
+      "evidence": [
+        "s"
+      ],
+      "period": "Later",
+      "group": "team"
+    }
+  ],
+  "edges": [],
+  "groups": [
+    {
+      "id": "team",
+      "label": "研发",
+      "evidence": [
+        "s"
+      ]
+    }
+  ],
+  "composition": {
+    "density": "medium",
+    "focus": [
+      "cleanup"
+    ],
+    "direction": "RIGHT",
+    "readingWidth": 1200
+  },
+  "periods": [
+    "Now",
+    "Next",
+    "Later"
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "version": 1,
+  "type": "network-topology",
+  "title": "X-network-primary-backup",
+  "question": "完整保留明确的合成业务事实与图型符号",
+  "scope": "独立合成测试；不代表真实生产系统",
+  "sources": {
+    "facts": {
+      "text": "逻辑网络：边缘域业务网关10.0.0.1正常单向访问应用域主服务10.1.0.10的TCP/443；主服务故障后访问备服务10.1.0.11的TCP/8443。协议均HTTPS，主备链路须区别，不推断实际可达性。",
+      "location": "independent-synthetic-fixture:X-network-primary-backup"
+    }
+  },
+  "nodes": [
+    {
+      "id": "gateway",
+      "label": "业务网关",
+      "kind": "router",
+      "evidence": [
+        "facts"
+      ],
+      "address": "10.0.0.1",
+      "group": "edge"
+    },
+    {
+      "id": "primary",
+      "label": "主服务",
+      "kind": "service",
+      "evidence": [
+        "facts"
+      ],
+      "address": "10.1.0.10",
+      "group": "app"
+    },
+    {
+      "id": "standby",
+      "label": "备服务",
+      "kind": "service",
+      "evidence": [
+        "facts"
+      ],
+      "address": "10.1.0.11",
+      "group": "app"
+    }
+  ],
+  "edges": [
+    {
+      "id": "net-primary",
+      "to": "primary",
+      "kind": "primary",
+      "label": "正常访问",
+      "evidence": [
+        "facts"
+      ],
+      "protocol": "HTTPS",
+      "ports": "TCP/443",
+      "direction": "forward",
+      "from": "gateway"
+    },
+    {
+      "id": "net-backup",
+      "to": "standby",
+      "kind": "backup",
+      "label": "故障切换后访问",
+      "evidence": [
+        "facts"
+      ],
+      "protocol": "HTTPS",
+      "ports": "TCP/8443",
+      "direction": "forward",
+      "from": "gateway"
+    }
+  ],
+  "groups": [
+    {
+      "id": "edge",
+      "label": "边缘域",
+      "evidence": [
+        "facts"
+      ]
+    },
+    {
+      "id": "app",
+      "label": "应用域",
+      "evidence": [
+        "facts"
+      ]
+    }
+  ],
+  "composition": {
+    "density": "medium",
+    "focus": [
+      "gateway"
+    ],
+    "direction": "RIGHT",
+    "readingWidth": 1800
+  },
+  "topology": "logical"
+}

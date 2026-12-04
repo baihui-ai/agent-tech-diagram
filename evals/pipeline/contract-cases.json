@@ -1,0 +1,818 @@
+{
+  "stage": "awaiting-api-freeze",
+  "contract": "agent-tech-diagram/references/model-contract.md",
+  "contractSha256": "1d7943232e20cdeeca07c0cac4c63b6fae5f48d1886eec447bdeed11571c6e1f",
+  "sourcePolicy": "全部fixture为明确合成测试输入，不冒充业务事实；不调用被测实现生成期望。",
+  "cases": [
+    {
+      "id": "P-flowchart",
+      "type": "flowchart",
+      "input": "fixtures/positive/flowchart.json",
+      "expected": "accept-and-render",
+      "status": "未运行",
+      "notes": "按新契约准备的候选；API冻结后只校正表示形式，不降低语义期望。"
+    },
+    {
+      "id": "P-activity",
+      "type": "activity",
+      "input": "fixtures/positive/activity.json",
+      "expected": "accept-and-render",
+      "status": "未运行",
+      "notes": "按新契约准备的候选；API冻结后只校正表示形式，不降低语义期望。"
+    },
+    {
+      "id": "P-state",
+      "type": "state",
+      "input": "fixtures/positive/state.json",
+      "expected": "accept-and-render",
+      "status": "未运行",
+      "notes": "按新契约准备的候选；API冻结后只校正表示形式，不降低语义期望。"
+    },
+    {
+      "id": "P-c4",
+      "type": "c4",
+      "input": "fixtures/positive/c4.json",
+      "expected": "accept-and-render",
+      "status": "未运行",
+      "notes": "按新契约准备的候选；API冻结后只校正表示形式，不降低语义期望。"
+    },
+    {
+      "id": "P-domain-model",
+      "type": "domain-model",
+      "input": "fixtures/positive/domain-model.json",
+      "expected": "accept-and-render",
+      "status": "未运行",
+      "notes": "按新契约准备的候选；API冻结后只校正表示形式，不降低语义期望。"
+    },
+    {
+      "id": "P-event-storming",
+      "type": "event-storming",
+      "input": "fixtures/positive/event-storming.json",
+      "expected": "accept-and-render",
+      "status": "未运行",
+      "notes": "按新契约准备的候选；API冻结后只校正表示形式，不降低语义期望。"
+    },
+    {
+      "id": "P-context-map",
+      "type": "context-map",
+      "input": "fixtures/positive/context-map.json",
+      "expected": "accept-and-render",
+      "status": "未运行",
+      "notes": "按新契约准备的候选；API冻结后只校正表示形式，不降低语义期望。"
+    },
+    {
+      "id": "P-sequence",
+      "type": "sequence",
+      "input": "fixtures/positive/sequence.json",
+      "expected": "accept-and-render",
+      "status": "未运行",
+      "notes": "按新契约准备的候选；API冻结后只校正表示形式，不降低语义期望。"
+    },
+    {
+      "id": "P-class",
+      "type": "class",
+      "input": "fixtures/positive/class.json",
+      "expected": "accept-and-render",
+      "status": "未运行",
+      "notes": "按新契约准备的候选；API冻结后只校正表示形式，不降低语义期望。"
+    },
+    {
+      "id": "P-er",
+      "type": "er",
+      "input": "fixtures/positive/er.json",
+      "expected": "accept-and-render",
+      "status": "未运行",
+      "notes": "按新契约准备的候选；API冻结后只校正表示形式，不降低语义期望。"
+    },
+    {
+      "id": "P-usecase",
+      "type": "usecase",
+      "input": "fixtures/positive/usecase.json",
+      "expected": "accept-and-render",
+      "status": "未运行",
+      "notes": "按新契约准备的候选；API冻结后只校正表示形式，不降低语义期望。"
+    },
+    {
+      "id": "P-dfd",
+      "type": "dfd",
+      "input": "fixtures/positive/dfd.json",
+      "expected": "accept-and-render",
+      "status": "未运行",
+      "notes": "按新契约准备的候选；API冻结后只校正表示形式，不降低语义期望。"
+    },
+    {
+      "id": "P-network-topology",
+      "type": "network-topology",
+      "input": "fixtures/positive/network-topology.json",
+      "expected": "accept-and-render",
+      "status": "未运行",
+      "notes": "按新契约准备的候选；API冻结后只校正表示形式，不降低语义期望。"
+    },
+    {
+      "id": "P-gantt",
+      "type": "gantt",
+      "input": "fixtures/positive/gantt.json",
+      "expected": "accept-and-render",
+      "status": "未运行",
+      "notes": "按新契约准备的候选；API冻结后只校正表示形式，不降低语义期望。"
+    },
+    {
+      "id": "P-roadmap",
+      "type": "roadmap",
+      "input": "fixtures/positive/roadmap.json",
+      "expected": "accept-and-render",
+      "status": "未运行",
+      "notes": "按新契约准备的候选；API冻结后只校正表示形式，不降低语义期望。"
+    },
+    {
+      "id": "N-source-missing",
+      "type": "flowchart",
+      "input": "fixtures/negative/N-source-missing.json",
+      "expected": "reject-before-render",
+      "reason": "缺少来源注册表",
+      "status": "未运行"
+    },
+    {
+      "id": "N-source-location-blank",
+      "type": "flowchart",
+      "input": "fixtures/negative/N-source-location-blank.json",
+      "expected": "reject-before-render",
+      "reason": "来源无回溯位置",
+      "status": "未运行"
+    },
+    {
+      "id": "N-evidence-unknown",
+      "type": "flowchart",
+      "input": "fixtures/negative/N-evidence-unknown.json",
+      "expected": "reject-before-render",
+      "reason": "节点引用未知来源",
+      "status": "未运行"
+    },
+    {
+      "id": "N-evidence-empty",
+      "type": "flowchart",
+      "input": "fixtures/negative/N-evidence-empty.json",
+      "expected": "reject-before-render",
+      "reason": "关系缺少证据",
+      "status": "未运行"
+    },
+    {
+      "id": "N-assumption-not-allowed",
+      "type": "flowchart",
+      "input": "fixtures/negative/N-assumption-not-allowed.json",
+      "expected": "reject-before-render",
+      "reason": "未授权假设不可出图",
+      "status": "未运行"
+    },
+    {
+      "id": "N-duplicate-node-id",
+      "type": "flowchart",
+      "input": "fixtures/negative/N-duplicate-node-id.json",
+      "expected": "reject-before-render",
+      "reason": "同类节点ID重复",
+      "status": "未运行"
+    },
+    {
+      "id": "N-edge-dangling",
+      "type": "flowchart",
+      "input": "fixtures/negative/N-edge-dangling.json",
+      "expected": "reject-before-render",
+      "reason": "关系目标悬空",
+      "status": "未运行"
+    },
+    {
+      "id": "N-focus-dangling",
+      "type": "flowchart",
+      "input": "fixtures/negative/N-focus-dangling.json",
+      "expected": "reject-before-render",
+      "reason": "焦点引用不存在节点",
+      "status": "未运行"
+    },
+    {
+      "id": "N-unknown-top-field",
+      "type": "flowchart",
+      "input": "fixtures/negative/N-unknown-top-field.json",
+      "expected": "reject-before-render",
+      "reason": "未知字段不可静默忽略",
+      "status": "未运行"
+    },
+    {
+      "id": "N-special-field-wrong-type",
+      "type": "flowchart",
+      "input": "fixtures/negative/N-special-field-wrong-type.json",
+      "expected": "reject-before-render",
+      "reason": "流程不接受类图属性语义",
+      "status": "未运行"
+    },
+    {
+      "id": "N-unknown-type",
+      "type": "flowchart",
+      "input": "fixtures/negative/N-unknown-type.json",
+      "expected": "reject-before-render",
+      "reason": "未知图型不可转为普通框",
+      "status": "未运行"
+    },
+    {
+      "id": "N-kind-flowchart",
+      "type": "flowchart",
+      "input": "fixtures/negative/N-kind-flowchart.json",
+      "expected": "reject-before-render",
+      "reason": "每图型未知节点kind必须定位拒绝",
+      "status": "未运行"
+    },
+    {
+      "id": "N-kind-activity",
+      "type": "activity",
+      "input": "fixtures/negative/N-kind-activity.json",
+      "expected": "reject-before-render",
+      "reason": "每图型未知节点kind必须定位拒绝",
+      "status": "未运行"
+    },
+    {
+      "id": "N-kind-state",
+      "type": "state",
+      "input": "fixtures/negative/N-kind-state.json",
+      "expected": "reject-before-render",
+      "reason": "每图型未知节点kind必须定位拒绝",
+      "status": "未运行"
+    },
+    {
+      "id": "N-kind-c4",
+      "type": "c4",
+      "input": "fixtures/negative/N-kind-c4.json",
+      "expected": "reject-before-render",
+      "reason": "每图型未知节点kind必须定位拒绝",
+      "status": "未运行"
+    },
+    {
+      "id": "N-kind-domain-model",
+      "type": "domain-model",
+      "input": "fixtures/negative/N-kind-domain-model.json",
+      "expected": "reject-before-render",
+      "reason": "每图型未知节点kind必须定位拒绝",
+      "status": "未运行"
+    },
+    {
+      "id": "N-kind-event-storming",
+      "type": "event-storming",
+      "input": "fixtures/negative/N-kind-event-storming.json",
+      "expected": "reject-before-render",
+      "reason": "每图型未知节点kind必须定位拒绝",
+      "status": "未运行"
+    },
+    {
+      "id": "N-kind-context-map",
+      "type": "context-map",
+      "input": "fixtures/negative/N-kind-context-map.json",
+      "expected": "reject-before-render",
+      "reason": "每图型未知节点kind必须定位拒绝",
+      "status": "未运行"
+    },
+    {
+      "id": "N-kind-sequence",
+      "type": "sequence",
+      "input": "fixtures/negative/N-kind-sequence.json",
+      "expected": "reject-before-render",
+      "reason": "每图型未知节点kind必须定位拒绝",
+      "status": "未运行"
+    },
+    {
+      "id": "N-kind-class",
+      "type": "class",
+      "input": "fixtures/negative/N-kind-class.json",
+      "expected": "reject-before-render",
+      "reason": "每图型未知节点kind必须定位拒绝",
+      "status": "未运行"
+    },
+    {
+      "id": "N-kind-er",
+      "type": "er",
+      "input": "fixtures/negative/N-kind-er.json",
+      "expected": "reject-before-render",
+      "reason": "每图型未知节点kind必须定位拒绝",
+      "status": "未运行"
+    },
+    {
+      "id": "N-kind-usecase",
+      "type": "usecase",
+      "input": "fixtures/negative/N-kind-usecase.json",
+      "expected": "reject-before-render",
+      "reason": "每图型未知节点kind必须定位拒绝",
+      "status": "未运行"
+    },
+    {
+      "id": "N-kind-dfd",
+      "type": "dfd",
+      "input": "fixtures/negative/N-kind-dfd.json",
+      "expected": "reject-before-render",
+      "reason": "每图型未知节点kind必须定位拒绝",
+      "status": "未运行"
+    },
+    {
+      "id": "N-kind-network-topology",
+      "type": "network-topology",
+      "input": "fixtures/negative/N-kind-network-topology.json",
+      "expected": "reject-before-render",
+      "reason": "每图型未知节点kind必须定位拒绝",
+      "status": "未运行"
+    },
+    {
+      "id": "N-kind-gantt",
+      "type": "gantt",
+      "input": "fixtures/negative/N-kind-gantt.json",
+      "expected": "reject-before-render",
+      "reason": "每图型未知节点kind必须定位拒绝",
+      "status": "未运行"
+    },
+    {
+      "id": "N-kind-roadmap",
+      "type": "roadmap",
+      "input": "fixtures/negative/N-kind-roadmap.json",
+      "expected": "reject-before-render",
+      "reason": "每图型未知节点kind必须定位拒绝",
+      "status": "未运行"
+    },
+    {
+      "id": "N-flow-two-start",
+      "type": "flowchart",
+      "input": "fixtures/negative/N-flow-two-start.json",
+      "expected": "reject-before-render",
+      "reason": "流程必须唯一开始",
+      "status": "未运行"
+    },
+    {
+      "id": "N-flow-no-end",
+      "type": "flowchart",
+      "input": "fixtures/negative/N-flow-no-end.json",
+      "expected": "reject-before-render",
+      "reason": "流程至少一个结束",
+      "status": "未运行"
+    },
+    {
+      "id": "N-flow-unreachable",
+      "type": "flowchart",
+      "input": "fixtures/negative/N-flow-unreachable.json",
+      "expected": "reject-before-render",
+      "reason": "全部节点可达且能到达结束",
+      "status": "未运行"
+    },
+    {
+      "id": "N-activity-missing-lane",
+      "type": "activity",
+      "input": "fixtures/negative/N-activity-missing-lane.json",
+      "expected": "reject-before-render",
+      "reason": "处理节点必须归属泳道",
+      "status": "未运行"
+    },
+    {
+      "id": "N-state-empty-transition",
+      "type": "state",
+      "input": "fixtures/negative/N-state-empty-transition.json",
+      "expected": "reject-before-render",
+      "reason": "普通状态转换必须有触发标签",
+      "status": "未运行"
+    },
+    {
+      "id": "N-c4-no-technology",
+      "type": "c4",
+      "input": "fixtures/negative/N-c4-no-technology.json",
+      "expected": "reject-before-render",
+      "reason": "容器技术不可缺失",
+      "status": "未运行"
+    },
+    {
+      "id": "N-c4-no-protocol",
+      "type": "c4",
+      "input": "fixtures/negative/N-c4-no-protocol.json",
+      "expected": "reject-before-render",
+      "reason": "架构通信协议不可缺失",
+      "status": "未运行"
+    },
+    {
+      "id": "N-c4-no-boundary",
+      "type": "c4",
+      "input": "fixtures/negative/N-c4-no-boundary.json",
+      "expected": "reject-before-render",
+      "reason": "非person节点需边界归属",
+      "status": "未运行"
+    },
+    {
+      "id": "N-c4-context-mixed-container",
+      "type": "c4",
+      "input": "fixtures/negative/N-c4-context-mixed-container.json",
+      "expected": "reject-before-render",
+      "reason": "context不可混container",
+      "status": "未运行"
+    },
+    {
+      "id": "N-domain-no-root",
+      "type": "domain-model",
+      "input": "fixtures/negative/N-domain-no-root.json",
+      "expected": "reject-before-render",
+      "reason": "聚合必须有唯一根",
+      "status": "未运行"
+    },
+    {
+      "id": "N-domain-two-roots",
+      "type": "domain-model",
+      "input": "fixtures/negative/N-domain-two-roots.json",
+      "expected": "reject-before-render",
+      "reason": "聚合不能有多个根",
+      "status": "未运行"
+    },
+    {
+      "id": "N-domain-cross-object",
+      "type": "domain-model",
+      "input": "fixtures/negative/N-domain-cross-object.json",
+      "expected": "reject-before-render",
+      "reason": "跨聚合只能ID引用",
+      "status": "未运行"
+    },
+    {
+      "id": "N-domain-no-cardinality",
+      "type": "domain-model",
+      "input": "fixtures/negative/N-domain-no-cardinality.json",
+      "expected": "reject-before-render",
+      "reason": "领域关系两端基数必须完整",
+      "status": "未运行"
+    },
+    {
+      "id": "N-domain-no-reference",
+      "type": "domain-model",
+      "input": "fixtures/negative/N-domain-no-reference.json",
+      "expected": "reject-before-render",
+      "reason": "跨聚合ID引用须说明标识",
+      "status": "未运行"
+    },
+    {
+      "id": "N-domain-methods",
+      "type": "domain-model",
+      "input": "fixtures/negative/N-domain-methods.json",
+      "expected": "reject-before-render",
+      "reason": "领域图禁止混入方法",
+      "status": "未运行"
+    },
+    {
+      "id": "N-event-causal-edge",
+      "type": "event-storming",
+      "input": "fixtures/negative/N-event-causal-edge.json",
+      "expected": "reject-before-render",
+      "reason": "无序盘点不可把输入因果线静默丢掉",
+      "status": "未运行"
+    },
+    {
+      "id": "N-event-command-no-pair",
+      "type": "event-storming",
+      "input": "fixtures/negative/N-event-command-no-pair.json",
+      "expected": "reject-before-render",
+      "reason": "命令需指定同组事件",
+      "status": "未运行"
+    },
+    {
+      "id": "N-event-query-pair",
+      "type": "event-storming",
+      "input": "fixtures/negative/N-event-query-pair.json",
+      "expected": "reject-before-render",
+      "reason": "查询不得捏造业务事件",
+      "status": "未运行"
+    },
+    {
+      "id": "N-context-no-pattern",
+      "type": "context-map",
+      "input": "fixtures/negative/N-context-no-pattern.json",
+      "expected": "reject-before-render",
+      "reason": "上下文关系需模式",
+      "status": "未运行"
+    },
+    {
+      "id": "N-sequence-order-duplicate",
+      "type": "sequence",
+      "input": "fixtures/negative/N-sequence-order-duplicate.json",
+      "expected": "reject-before-render",
+      "reason": "消息顺序必须唯一正整数",
+      "status": "未运行"
+    },
+    {
+      "id": "N-sequence-no-label",
+      "type": "sequence",
+      "input": "fixtures/negative/N-sequence-no-label.json",
+      "expected": "reject-before-render",
+      "reason": "消息须有标签",
+      "status": "未运行"
+    },
+    {
+      "id": "N-sequence-fragment-dangling",
+      "type": "sequence",
+      "input": "fixtures/negative/N-sequence-fragment-dangling.json",
+      "expected": "reject-before-render",
+      "reason": "片段范围必须引用真实消息顺序",
+      "status": "未运行"
+    },
+    {
+      "id": "N-class-missing-members",
+      "type": "class",
+      "input": "fixtures/negative/N-class-missing-members.json",
+      "expected": "reject-before-render",
+      "reason": "类成员列表必须显式提供，可为空",
+      "status": "未运行"
+    },
+    {
+      "id": "N-class-unknown-relation",
+      "type": "class",
+      "input": "fixtures/negative/N-class-unknown-relation.json",
+      "expected": "reject-before-render",
+      "reason": "未知UML关系不可降级普通线",
+      "status": "未运行"
+    },
+    {
+      "id": "N-er-no-pk",
+      "type": "er",
+      "input": "fixtures/negative/N-er-no-pk.json",
+      "expected": "reject-before-render",
+      "reason": "ER每表必须有PK",
+      "status": "未运行"
+    },
+    {
+      "id": "N-er-fk-missing-target",
+      "type": "er",
+      "input": "fixtures/negative/N-er-fk-missing-target.json",
+      "expected": "reject-before-render",
+      "reason": "外键须引用真实字段",
+      "status": "未运行"
+    },
+    {
+      "id": "N-er-direct-many-to-many",
+      "type": "er",
+      "input": "fixtures/negative/N-er-direct-many-to-many.json",
+      "expected": "reject-before-render",
+      "reason": "多对多不可直接用双多值关系",
+      "status": "未运行"
+    },
+    {
+      "id": "N-usecase-actor-inside",
+      "type": "usecase",
+      "input": "fixtures/negative/N-usecase-actor-inside.json",
+      "expected": "reject-before-render",
+      "reason": "参与者必须在系统边界外",
+      "status": "未运行"
+    },
+    {
+      "id": "N-usecase-include-actor",
+      "type": "usecase",
+      "input": "fixtures/negative/N-usecase-include-actor.json",
+      "expected": "reject-before-render",
+      "reason": "include只能在用例之间",
+      "status": "未运行"
+    },
+    {
+      "id": "N-dfd-no-output",
+      "type": "dfd",
+      "input": "fixtures/negative/N-dfd-no-output.json",
+      "expected": "reject-before-render",
+      "reason": "加工必须有输出",
+      "status": "未运行"
+    },
+    {
+      "id": "N-dfd-store-to-external",
+      "type": "dfd",
+      "input": "fixtures/negative/N-dfd-store-to-external.json",
+      "expected": "reject-before-render",
+      "reason": "非加工之间不可直接数据流",
+      "status": "未运行"
+    },
+    {
+      "id": "N-network-no-address",
+      "type": "network-topology",
+      "input": "fixtures/negative/N-network-no-address.json",
+      "expected": "reject-before-render",
+      "reason": "网络设备地址不可缺失",
+      "status": "未运行"
+    },
+    {
+      "id": "N-network-no-direction",
+      "type": "network-topology",
+      "input": "fixtures/negative/N-network-no-direction.json",
+      "expected": "reject-before-render",
+      "reason": "链路方向必须显式",
+      "status": "未运行"
+    },
+    {
+      "id": "N-gantt-invalid-date",
+      "type": "gantt",
+      "input": "fixtures/negative/N-gantt-invalid-date.json",
+      "expected": "reject-before-render",
+      "reason": "日期必须真实有效",
+      "status": "未运行"
+    },
+    {
+      "id": "N-gantt-overlapping-dependency",
+      "type": "gantt",
+      "input": "fixtures/negative/N-gantt-overlapping-dependency.json",
+      "expected": "reject-before-render",
+      "reason": "本版FS依赖前置结束不晚于后继开始",
+      "status": "未运行"
+    },
+    {
+      "id": "N-gantt-critical-unsupported",
+      "type": "gantt",
+      "input": "fixtures/negative/N-gantt-critical-unsupported.json",
+      "expected": "reject-before-render",
+      "reason": "当前契约不支持关键路径，必须拒绝且覆盖未实现保持未实现",
+      "status": "未运行"
+    },
+    {
+      "id": "N-roadmap-unknown-period",
+      "type": "roadmap",
+      "input": "fixtures/negative/N-roadmap-unknown-period.json",
+      "expected": "reject-before-render",
+      "reason": "路线条目时段必须在声明内",
+      "status": "未运行"
+    },
+    {
+      "id": "N-roadmap-dependency",
+      "type": "roadmap",
+      "input": "fixtures/negative/N-roadmap-dependency.json",
+      "expected": "reject-before-render",
+      "reason": "路线图不可混入精确任务依赖",
+      "status": "未运行"
+    },
+    {
+      "id": "P-assumption-visible",
+      "type": "flowchart",
+      "input": "fixtures/positive/P-assumption-visible.json",
+      "expected": "accept-and-render",
+      "notes": "允许的假设仍须在标题与受影响可见元素标记，不能只存在metadata",
+      "status": "未运行"
+    },
+    {
+      "id": "P-lock-visible",
+      "type": "flowchart",
+      "input": "fixtures/positive/P-lock-visible.json",
+      "expected": "accept-and-render",
+      "notes": "锁定文字须在实际可见图文，不以title/desc/data-*或sources原文命中代替",
+      "status": "未运行"
+    },
+    {
+      "id": "P-label-xml-escape",
+      "type": "flowchart",
+      "input": "fixtures/positive/P-label-xml-escape.json",
+      "expected": "accept-and-render",
+      "notes": "JSON中的普通标签须XML转义并保留原意，不能被当成可执行代码或删除",
+      "status": "未运行"
+    },
+    {
+      "id": "P-decision-loop",
+      "type": "flowchart",
+      "input": "fixtures/positive/P-decision-loop.json",
+      "expected": "accept-and-render",
+      "notes": "判断两条件与回流均完整；自带样例不替代复杂所有交叉承诺",
+      "status": "未运行"
+    },
+    {
+      "id": "N-fixed-capacity",
+      "type": "flowchart",
+      "input": "fixtures/negative/N-fixed-capacity.json",
+      "expected": "reject-capacity-not-schema",
+      "reason": "固定小画布不能通过缩字或删词求绿",
+      "status": "未运行",
+      "notes": "固定160×120满足新契约最小维度；validate应通过语义，render应报告实际容量不足。不用schema最小尺寸错误冒充布局容量测试。"
+    },
+    {
+      "id": "M-positive",
+      "type": "mermaid-flowchart",
+      "input": "fixtures/mermaid/M-positive.mmd",
+      "metadata": "fixtures/mermaid/M-positive.metadata.json",
+      "expected": "accept-and-render",
+      "reason": "显式定义先于关系",
+      "status": "未运行"
+    },
+    {
+      "id": "M-decision",
+      "type": "mermaid-flowchart",
+      "input": "fixtures/mermaid/M-decision.mmd",
+      "metadata": "fixtures/mermaid/M-decision.metadata.json",
+      "expected": "accept-and-render",
+      "reason": "判断与回流完整保留",
+      "status": "未运行"
+    },
+    {
+      "id": "M-implicit",
+      "type": "mermaid-flowchart",
+      "input": "fixtures/mermaid/M-implicit.mmd",
+      "metadata": "fixtures/mermaid/M-implicit.metadata.json",
+      "expected": "reject-before-render",
+      "reason": "拒绝隐式节点",
+      "status": "未运行"
+    },
+    {
+      "id": "M-chain",
+      "type": "mermaid-flowchart",
+      "input": "fixtures/mermaid/M-chain.mmd",
+      "metadata": "fixtures/mermaid/M-chain.metadata.json",
+      "expected": "reject-before-render",
+      "reason": "拒绝链式语法，不能部分读成A到B",
+      "status": "未运行"
+    },
+    {
+      "id": "M-subgraph",
+      "type": "mermaid-flowchart",
+      "input": "fixtures/mermaid/M-subgraph.mmd",
+      "metadata": "fixtures/mermaid/M-subgraph.metadata.json",
+      "expected": "reject-before-render",
+      "reason": "不支持分组语法须整份拒绝",
+      "status": "未运行"
+    },
+    {
+      "id": "M-click",
+      "type": "mermaid-flowchart",
+      "input": "fixtures/mermaid/M-click.mmd",
+      "metadata": "fixtures/mermaid/M-click.metadata.json",
+      "expected": "reject-before-render",
+      "reason": "活动指令不可漏读",
+      "status": "未运行"
+    },
+    {
+      "id": "M-style",
+      "type": "mermaid-flowchart",
+      "input": "fixtures/mermaid/M-style.mmd",
+      "metadata": "fixtures/mermaid/M-style.metadata.json",
+      "expected": "reject-before-render",
+      "reason": "样式不能静默忽略",
+      "status": "未运行"
+    },
+    {
+      "id": "M-directive",
+      "type": "mermaid-flowchart",
+      "input": "fixtures/mermaid/M-directive.mmd",
+      "metadata": "fixtures/mermaid/M-directive.metadata.json",
+      "expected": "reject-before-render",
+      "reason": "不支持指令须定位行",
+      "status": "未运行"
+    },
+    {
+      "id": "M-comment",
+      "type": "mermaid-flowchart",
+      "input": "fixtures/mermaid/M-comment.mmd",
+      "metadata": "fixtures/mermaid/M-comment.metadata.json",
+      "expected": "reject-before-render",
+      "reason": "当前合同明确拒绝注释",
+      "status": "未运行"
+    },
+    {
+      "id": "M-html",
+      "type": "mermaid-flowchart",
+      "input": "fixtures/mermaid/M-html.mmd",
+      "metadata": "fixtures/mermaid/M-html.metadata.json",
+      "expected": "reject-before-render",
+      "reason": "受限入口拒绝HTML",
+      "status": "未运行"
+    },
+    {
+      "id": "M-tail",
+      "type": "mermaid-flowchart",
+      "input": "fixtures/mermaid/M-tail.mmd",
+      "metadata": "fixtures/mermaid/M-tail.metadata.json",
+      "expected": "reject-before-render",
+      "reason": "尾随未解析文字不得成功漏读",
+      "status": "未运行"
+    },
+    {
+      "id": "M-redefinition",
+      "type": "mermaid-flowchart",
+      "input": "fixtures/mermaid/M-redefinition.mmd",
+      "metadata": "fixtures/mermaid/M-redefinition.metadata.json",
+      "expected": "reject-before-render",
+      "reason": "重复定义不能覆盖锁定事实",
+      "status": "未运行"
+    },
+    {
+      "id": "M-mid-rounded",
+      "type": "mermaid-flowchart",
+      "input": "fixtures/mermaid/M-mid-rounded.mmd",
+      "metadata": "fixtures/mermaid/M-mid-rounded.metadata.json",
+      "expected": "reject-before-render",
+      "reason": "中间圆角不自动推断为start/end",
+      "status": "未运行"
+    },
+    {
+      "id": "M-unsupported-direction",
+      "type": "mermaid-flowchart",
+      "input": "fixtures/mermaid/M-unsupported-direction.mmd",
+      "metadata": "fixtures/mermaid/M-unsupported-direction.metadata.json",
+      "expected": "reject-before-render",
+      "reason": "当前只支持RIGHT/DOWN，不能悄悄换方向",
+      "status": "未运行"
+    },
+    {
+      "id": "M-label-click-text",
+      "type": "mermaid-flowchart",
+      "input": "fixtures/mermaid/M-label-click-text.mmd",
+      "metadata": "fixtures/mermaid/M-label-click-text.metadata.json",
+      "expected": "accept-and-render",
+      "reason": "普通标签click字样不当控制指令误删",
+      "status": "未运行"
+    }
+  ],
+  "alignedContractSha256": "940b585939550327e8549e3e7168faa52d3ed1e98b538aa408bf35d9b9e8e2b6",
+  "alignmentNote": "C4 boundary、pair数组、ER FK方向/字段、sequence operands及固定画布最小维度按最新表达对齐；原业务期望未降低。"
+}

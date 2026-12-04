@@ -1,0 +1,127 @@
+{
+  "version": 1,
+  "type": "activity",
+  "title": "X-activity-multiple-decisions",
+  "question": "保留明确分组以及多关系或合适自环的独立语义",
+  "scope": "独立合成事实，禁止由图型猜业务",
+  "sources": {
+    "facts": {
+      "text": "申请区收到发布申请并交审核区。审核有三个互斥结果：常规审批通过则允许发布；紧急授权豁免且值班负责人明确批准也允许发布；审批驳回则回申请区修改后重新审核。两个允许发布渠道条件不同，必须保留两条同端点关系，不能并成空泛成功条件。",
+      "location": "independent-synthetic-fixture:X-activity-multiple-decisions"
+    }
+  },
+  "nodes": [
+    {
+      "id": "start",
+      "label": "收到发布申请",
+      "kind": "start",
+      "evidence": [
+        "facts"
+      ],
+      "group": "request"
+    },
+    {
+      "id": "check",
+      "label": "审批结果",
+      "kind": "decision",
+      "evidence": [
+        "facts"
+      ],
+      "group": "review"
+    },
+    {
+      "id": "revise",
+      "label": "修改发布申请",
+      "kind": "process",
+      "evidence": [
+        "facts"
+      ],
+      "group": "request"
+    },
+    {
+      "id": "end",
+      "label": "允许发布",
+      "kind": "end",
+      "evidence": [
+        "facts"
+      ],
+      "group": "review"
+    }
+  ],
+  "edges": [
+    {
+      "id": "m1",
+      "from": "start",
+      "to": "check",
+      "kind": "flow",
+      "label": "提交审核",
+      "evidence": [
+        "facts"
+      ]
+    },
+    {
+      "id": "approved",
+      "from": "check",
+      "to": "end",
+      "kind": "flow",
+      "label": "常规审批通过：全部检查已完成",
+      "evidence": [
+        "facts"
+      ]
+    },
+    {
+      "id": "waived",
+      "from": "check",
+      "to": "end",
+      "kind": "flow",
+      "label": "紧急授权豁免：值班负责人已明确批准",
+      "evidence": [
+        "facts"
+      ]
+    },
+    {
+      "id": "denied",
+      "from": "check",
+      "to": "revise",
+      "kind": "flow",
+      "label": "审批驳回：必须修改后重新审核",
+      "evidence": [
+        "facts"
+      ]
+    },
+    {
+      "id": "retry",
+      "from": "revise",
+      "to": "check",
+      "kind": "flow",
+      "label": "重新提交完整申请",
+      "evidence": [
+        "facts"
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "id": "request",
+      "label": "申请区",
+      "evidence": [
+        "facts"
+      ]
+    },
+    {
+      "id": "review",
+      "label": "审核区",
+      "evidence": [
+        "facts"
+      ]
+    }
+  ],
+  "composition": {
+    "density": "medium",
+    "focus": [
+      "start"
+    ],
+    "direction": "DOWN",
+    "readingWidth": 3000
+  }
+}

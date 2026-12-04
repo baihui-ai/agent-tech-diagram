@@ -1,0 +1,248 @@
+{
+  "scope": "独立手算oracle先于调用实现；未运行",
+  "oracles": [
+    {
+      "id": "CPM-diamond",
+      "input": "schedule-cases/CPM-diamond.json",
+      "expected": {
+        "ok": true,
+        "duration": 7,
+        "criticalNodes": [
+          "A",
+          "B",
+          "D"
+        ],
+        "nodes": {
+          "A": {
+            "es": 0,
+            "ls": 0,
+            "totalFloat": 0
+          },
+          "B": {
+            "es": 2,
+            "ls": 2,
+            "totalFloat": 0
+          },
+          "C": {
+            "es": 2,
+            "ls": 4,
+            "totalFloat": 2
+          },
+          "D": {
+            "es": 5,
+            "ls": 5,
+            "totalFloat": 0
+          }
+        }
+      },
+      "calculation": "独立手算。以半开完成点F=S+d定义：FS S后>=F前+lag；SS S后>=S前+lag；FF F后>=F前+lag；SF F后>=S前+lag。tasks显示end=F-1，milestone=end=start。所有ES>=0，终点为max EF，再反向求LS。"
+    },
+    {
+      "id": "CPM-SS-lag",
+      "input": "schedule-cases/CPM-SS-lag.json",
+      "expected": {
+        "ok": true,
+        "duration": 5,
+        "criticalNodes": [
+          "A",
+          "C"
+        ],
+        "nodes": {
+          "A": {
+            "es": 0,
+            "ls": 0,
+            "totalFloat": 0
+          },
+          "B": {
+            "es": 1,
+            "ls": 2,
+            "totalFloat": 1
+          },
+          "C": {
+            "es": 4,
+            "ls": 4,
+            "totalFloat": 0
+          }
+        }
+      },
+      "calculation": "独立手算。以半开完成点F=S+d定义：FS S后>=F前+lag；SS S后>=S前+lag；FF F后>=F前+lag；SF F后>=S前+lag。tasks显示end=F-1，milestone=end=start。所有ES>=0，终点为max EF，再反向求LS。"
+    },
+    {
+      "id": "CPM-FF",
+      "input": "schedule-cases/CPM-FF.json",
+      "expected": {
+        "ok": true,
+        "duration": 5,
+        "criticalNodes": [
+          "A",
+          "B",
+          "C"
+        ],
+        "nodes": {
+          "A": {
+            "es": 0,
+            "ls": 0,
+            "totalFloat": 0
+          },
+          "B": {
+            "es": 2,
+            "ls": 2,
+            "totalFloat": 0
+          },
+          "C": {
+            "es": 4,
+            "ls": 4,
+            "totalFloat": 0
+          }
+        }
+      },
+      "calculation": "独立手算。以半开完成点F=S+d定义：FS S后>=F前+lag；SS S后>=S前+lag；FF F后>=F前+lag；SF F后>=S前+lag。tasks显示end=F-1，milestone=end=start。所有ES>=0，终点为max EF，再反向求LS。"
+    },
+    {
+      "id": "CPM-SF-lag",
+      "input": "schedule-cases/CPM-SF-lag.json",
+      "expected": {
+        "ok": true,
+        "duration": 4,
+        "criticalNodes": [
+          "A",
+          "B"
+        ],
+        "nodes": {
+          "A": {
+            "es": 0,
+            "ls": 0,
+            "totalFloat": 0
+          },
+          "B": {
+            "es": 1,
+            "ls": 1,
+            "totalFloat": 0
+          },
+          "C": {
+            "es": 2,
+            "ls": 3,
+            "totalFloat": 1
+          }
+        }
+      },
+      "calculation": "独立手算。以半开完成点F=S+d定义：FS S后>=F前+lag；SS S后>=S前+lag；FF F后>=F前+lag；SF F后>=S前+lag。tasks显示end=F-1，milestone=end=start。所有ES>=0，终点为max EF，再反向求LS。"
+    },
+    {
+      "id": "CPM-negative-lag",
+      "input": "schedule-cases/CPM-negative-lag.json",
+      "expected": {
+        "ok": true,
+        "duration": 3,
+        "criticalNodes": [
+          "A",
+          "B",
+          "C"
+        ],
+        "nodes": {
+          "A": {
+            "es": 0,
+            "ls": 0,
+            "totalFloat": 0
+          },
+          "B": {
+            "es": 1,
+            "ls": 1,
+            "totalFloat": 0
+          },
+          "C": {
+            "es": 2,
+            "ls": 2,
+            "totalFloat": 0
+          }
+        }
+      },
+      "calculation": "独立手算。以半开完成点F=S+d定义：FS S后>=F前+lag；SS S后>=S前+lag；FF F后>=F前+lag；SF F后>=S前+lag。tasks显示end=F-1，milestone=end=start。所有ES>=0，终点为max EF，再反向求LS。"
+    },
+    {
+      "id": "CPM-milestone",
+      "input": "schedule-cases/CPM-milestone.json",
+      "expected": {
+        "ok": true,
+        "duration": 3,
+        "criticalNodes": [
+          "A",
+          "M",
+          "B"
+        ],
+        "nodes": {
+          "A": {
+            "es": 0,
+            "ls": 0,
+            "totalFloat": 0
+          },
+          "M": {
+            "es": 2,
+            "ls": 2,
+            "totalFloat": 0
+          },
+          "B": {
+            "es": 2,
+            "ls": 2,
+            "totalFloat": 0
+          }
+        }
+      },
+      "calculation": "独立手算。以半开完成点F=S+d定义：FS S后>=F前+lag；SS S后>=S前+lag；FF F后>=F前+lag；SF F后>=S前+lag。tasks显示end=F-1，milestone=end=start。所有ES>=0，终点为max EF，再反向求LS。"
+    },
+    {
+      "id": "N-dependency-FS",
+      "input": "schedule-cases/N-dependency-FS.json",
+      "expected": {
+        "ok": false,
+        "error": "SCHEDULE"
+      },
+      "calculation": "独立手算。以半开完成点F=S+d定义：FS S后>=F前+lag；SS S后>=S前+lag；FF F后>=F前+lag；SF F后>=S前+lag。tasks显示end=F-1，milestone=end=start。所有ES>=0，终点为max EF，再反向求LS。"
+    },
+    {
+      "id": "N-dependency-SS",
+      "input": "schedule-cases/N-dependency-SS.json",
+      "expected": {
+        "ok": false,
+        "error": "SCHEDULE"
+      },
+      "calculation": "独立手算。以半开完成点F=S+d定义：FS S后>=F前+lag；SS S后>=S前+lag；FF F后>=F前+lag；SF F后>=S前+lag。tasks显示end=F-1，milestone=end=start。所有ES>=0，终点为max EF，再反向求LS。"
+    },
+    {
+      "id": "N-dependency-FF",
+      "input": "schedule-cases/N-dependency-FF.json",
+      "expected": {
+        "ok": false,
+        "error": "SCHEDULE"
+      },
+      "calculation": "独立手算。以半开完成点F=S+d定义：FS S后>=F前+lag；SS S后>=S前+lag；FF F后>=F前+lag；SF F后>=S前+lag。tasks显示end=F-1，milestone=end=start。所有ES>=0，终点为max EF，再反向求LS。"
+    },
+    {
+      "id": "N-dependency-SF",
+      "input": "schedule-cases/N-dependency-SF.json",
+      "expected": {
+        "ok": false,
+        "error": "SCHEDULE"
+      },
+      "calculation": "独立手算。以半开完成点F=S+d定义：FS S后>=F前+lag；SS S后>=S前+lag；FF F后>=F前+lag；SF F后>=S前+lag。tasks显示end=F-1，milestone=end=start。所有ES>=0，终点为max EF，再反向求LS。"
+    },
+    {
+      "id": "N-CPM-late-input",
+      "input": "schedule-cases/N-CPM-late-input.json",
+      "expected": {
+        "ok": false,
+        "error": "CPM_SCHEDULE"
+      },
+      "calculation": "独立手算。以半开完成点F=S+d定义：FS S后>=F前+lag；SS S后>=S前+lag；FF F后>=F前+lag；SF F后>=S前+lag。tasks显示end=F-1，milestone=end=start。所有ES>=0，终点为max EF，再反向求LS。"
+    },
+    {
+      "id": "N-CPM-no-asap",
+      "input": "schedule-cases/N-CPM-no-asap.json",
+      "expected": {
+        "ok": false,
+        "error": "CPM_SCHEDULE"
+      },
+      "calculation": "独立手算。以半开完成点F=S+d定义：FS S后>=F前+lag；SS S后>=S前+lag；FF F后>=F前+lag；SF F后>=S前+lag。tasks显示end=F-1，milestone=end=start。所有ES>=0，终点为max EF，再反向求LS。"
+    }
+  ]
+}

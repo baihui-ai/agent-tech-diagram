@@ -1,0 +1,20 @@
+{
+  "title": "独立Mermaid测试",
+  "question": "完整表达显式流程",
+  "scope": "测试流程",
+  "sources": {
+    "s": {
+      "text": "flowchart TD\nS([开始])\nD{是否通过}\nE([结束])\nR[重试]\nS --> D\nD -->|通过| E\nD -->|未通过| R\nR --> D\n",
+      "location": "independent-synthetic-fixture:M-decision"
+    }
+  },
+  "evidence": [
+    "s"
+  ],
+  "composition": {
+    "density": "medium",
+    "focus": [],
+    "direction": "DOWN",
+    "readingWidth": 1200
+  }
+}

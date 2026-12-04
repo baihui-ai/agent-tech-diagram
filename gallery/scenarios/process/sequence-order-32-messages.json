@@ -1,0 +1,698 @@
+{
+  "version": 1,
+  "type": "sequence",
+  "title": "订单提交：成功/失败分支、事件循环与后续查询",
+  "question": "同步调用、互斥支付结果、事件循环、显式返回分别发生在哪里？",
+  "scope": "完整明确的合成业务样例；不代表用户真实系统",
+  "sources": {
+    "G_Root": {
+      "text": "【合成事实】边界Root名称为订单交互参与方。根边界。",
+      "location": "synthetic-gallery:process/sequence/G_Root"
+    },
+    "G_Access": {
+      "text": "【合成事实】边界Access名称为访问端。直接父边界为Root。",
+      "location": "synthetic-gallery:process/sequence/G_Access"
+    },
+    "G_Core": {
+      "text": "【合成事实】边界Core名称为核心服务。直接父边界为Root。",
+      "location": "synthetic-gallery:process/sequence/G_Core"
+    },
+    "G_Messaging": {
+      "text": "【合成事实】边界Messaging名称为消息端。直接父边界为Root。",
+      "location": "synthetic-gallery:process/sequence/G_Messaging"
+    },
+    "N_User": {
+      "text": "【合成事实】客户的类型为actor。group=Access；description=负责客户交互；仅表达明确消息顺序",
+      "location": "synthetic-gallery:process/sequence/N_User"
+    },
+    "N_Edge": {
+      "text": "【合成事实】边缘API的类型为participant。group=Access；description=负责边缘API交互；仅表达明确消息顺序",
+      "location": "synthetic-gallery:process/sequence/N_Edge"
+    },
+    "N_Order": {
+      "text": "【合成事实】订单服务的类型为participant。group=Core；description=负责订单服务交互；仅表达明确消息顺序",
+      "location": "synthetic-gallery:process/sequence/N_Order"
+    },
+    "N_Stock": {
+      "text": "【合成事实】库存服务的类型为participant。group=Core；description=负责库存服务交互；仅表达明确消息顺序",
+      "location": "synthetic-gallery:process/sequence/N_Stock"
+    },
+    "N_Pay": {
+      "text": "【合成事实】支付服务的类型为participant。group=Core；description=负责支付服务交互；仅表达明确消息顺序",
+      "location": "synthetic-gallery:process/sequence/N_Pay"
+    },
+    "N_Queue": {
+      "text": "【合成事实】通知总线的类型为participant。group=Messaging；description=负责通知总线交互；仅表达明确消息顺序",
+      "location": "synthetic-gallery:process/sequence/N_Queue"
+    },
+    "R_E1": {
+      "text": "【合成事实】User → Edge：提交订单；关系类型sync；order=1",
+      "location": "synthetic-gallery:process/sequence/R_E1"
+    },
+    "R_E2": {
+      "text": "【合成事实】Edge → Order：创建订单；关系类型sync；order=2",
+      "location": "synthetic-gallery:process/sequence/R_E2"
+    },
+    "R_E3": {
+      "text": "【合成事实】Order → Order：核对价格与幂等键；关系类型sync；order=3",
+      "location": "synthetic-gallery:process/sequence/R_E3"
+    },
+    "R_E4": {
+      "text": "【合成事实】Order → Order：校验完成；关系类型return；order=4；replyTo=E3",
+      "location": "synthetic-gallery:process/sequence/R_E4"
+    },
+    "R_E5": {
+      "text": "【合成事实】Order → Stock：预占库存；关系类型sync；order=5",
+      "location": "synthetic-gallery:process/sequence/R_E5"
+    },
+    "R_E6": {
+      "text": "【合成事实】Stock → Order：返回预占凭证；关系类型return；order=6；replyTo=E5",
+      "location": "synthetic-gallery:process/sequence/R_E6"
+    },
+    "R_E7": {
+      "text": "【合成事实】Order → Pay：扣款；关系类型sync；order=7",
+      "location": "synthetic-gallery:process/sequence/R_E7"
+    },
+    "R_E8": {
+      "text": "【合成事实】Pay → Order：返回已知支付结果；关系类型return；order=8；replyTo=E7",
+      "location": "synthetic-gallery:process/sequence/R_E8"
+    },
+    "R_E9": {
+      "text": "【合成事实】Order → Order：准备一条待发送事件；关系类型sync；order=9",
+      "location": "synthetic-gallery:process/sequence/R_E9"
+    },
+    "R_E10": {
+      "text": "【合成事实】Order → Order：事件快照已生成；关系类型return；order=10；replyTo=E9",
+      "location": "synthetic-gallery:process/sequence/R_E10"
+    },
+    "R_E11": {
+      "text": "【合成事实】Order → Queue：发送订单事件；关系类型async；order=11",
+      "location": "synthetic-gallery:process/sequence/R_E11"
+    },
+    "R_E12": {
+      "text": "【合成事实】Queue → Order：投递确认；关系类型async；order=12",
+      "location": "synthetic-gallery:process/sequence/R_E12"
+    },
+    "R_E13": {
+      "text": "【合成事实】Order → Stock：确认库存扣减；关系类型sync；order=13",
+      "location": "synthetic-gallery:process/sequence/R_E13"
+    },
+    "R_E14": {
+      "text": "【合成事实】Stock → Order：扣减完成；关系类型return；order=14；replyTo=E13",
+      "location": "synthetic-gallery:process/sequence/R_E14"
+    },
+    "R_E15": {
+      "text": "【合成事实】Order → Pay：核对扣款回执；关系类型sync；order=15",
+      "location": "synthetic-gallery:process/sequence/R_E15"
+    },
+    "R_E16": {
+      "text": "【合成事实】Pay → Order：回执一致；关系类型return；order=16；replyTo=E15",
+      "location": "synthetic-gallery:process/sequence/R_E16"
+    },
+    "R_E17": {
+      "text": "【合成事实】Order → Order：标记订单已确认；关系类型sync；order=17",
+      "location": "synthetic-gallery:process/sequence/R_E17"
+    },
+    "R_E18": {
+      "text": "【合成事实】Order → Order：确认状态已保存；关系类型return；order=18；replyTo=E17",
+      "location": "synthetic-gallery:process/sequence/R_E18"
+    },
+    "R_E19": {
+      "text": "【合成事实】Order → Queue：发送通知请求；关系类型async；order=19",
+      "location": "synthetic-gallery:process/sequence/R_E19"
+    },
+    "R_E20": {
+      "text": "【合成事实】Queue → User：通知订单已确认；关系类型async；order=20",
+      "location": "synthetic-gallery:process/sequence/R_E20"
+    },
+    "R_E21": {
+      "text": "【合成事实】Order → Edge：返回成功结果；关系类型return；order=21；replyTo=E2",
+      "location": "synthetic-gallery:process/sequence/R_E21"
+    },
+    "R_E22": {
+      "text": "【合成事实】Edge → User：订单提交成功；关系类型return；order=22；replyTo=E1",
+      "location": "synthetic-gallery:process/sequence/R_E22"
+    },
+    "R_E23": {
+      "text": "【合成事实】Order → Stock：支付拒绝时释放库存；关系类型sync；order=23",
+      "location": "synthetic-gallery:process/sequence/R_E23"
+    },
+    "R_E24": {
+      "text": "【合成事实】Stock → Order：释放完成；关系类型return；order=24；replyTo=E23",
+      "location": "synthetic-gallery:process/sequence/R_E24"
+    },
+    "R_E25": {
+      "text": "【合成事实】Order → Edge：返回支付失败；关系类型return；order=25；replyTo=E2",
+      "location": "synthetic-gallery:process/sequence/R_E25"
+    },
+    "R_E26": {
+      "text": "【合成事实】Edge → User：显示支付失败；关系类型return；order=26；replyTo=E1",
+      "location": "synthetic-gallery:process/sequence/R_E26"
+    },
+    "R_E27": {
+      "text": "【合成事实】User → Edge：查询订单；关系类型sync；order=27",
+      "location": "synthetic-gallery:process/sequence/R_E27"
+    },
+    "R_E28": {
+      "text": "【合成事实】Edge → Order：读取当前订单；关系类型sync；order=28",
+      "location": "synthetic-gallery:process/sequence/R_E28"
+    },
+    "R_E29": {
+      "text": "【合成事实】Order → Order：生成查询快照；关系类型sync；order=29",
+      "location": "synthetic-gallery:process/sequence/R_E29"
+    },
+    "R_E30": {
+      "text": "【合成事实】Order → Order：快照已生成；关系类型return；order=30；replyTo=E29",
+      "location": "synthetic-gallery:process/sequence/R_E30"
+    },
+    "R_E31": {
+      "text": "【合成事实】Order → Edge：返回订单快照；关系类型return；order=31；replyTo=E28",
+      "location": "synthetic-gallery:process/sequence/R_E31"
+    },
+    "R_E32": {
+      "text": "【合成事实】Edge → User：展示订单状态；关系类型return；order=32；replyTo=E27",
+      "location": "synthetic-gallery:process/sequence/R_E32"
+    },
+    "F_Outcome": {
+      "text": "【合成事实】消息7–8先取得支付结果；消息9–22属于支付已批准分支；消息23–26属于支付已拒绝分支；两分支互斥。分支选择是已知业务输入，不推断。",
+      "location": "synthetic-gallery:process/sequence/F_Outcome"
+    },
+    "F_Loop": {
+      "text": "【合成事实】在成功分支中，9–12逐条循环处理已有待投递事件。",
+      "location": "synthetic-gallery:process/sequence/F_Loop"
+    }
+  },
+  "nodes": [
+    {
+      "id": "User",
+      "label": "客户",
+      "kind": "actor",
+      "evidence": [
+        "N_User"
+      ],
+      "group": "Access",
+      "description": "负责客户交互；仅表达明确消息顺序"
+    },
+    {
+      "id": "Edge",
+      "label": "边缘API",
+      "kind": "participant",
+      "evidence": [
+        "N_Edge"
+      ],
+      "group": "Access",
+      "description": "负责边缘API交互；仅表达明确消息顺序"
+    },
+    {
+      "id": "Order",
+      "label": "订单服务",
+      "kind": "participant",
+      "evidence": [
+        "N_Order"
+      ],
+      "group": "Core",
+      "description": "负责订单服务交互；仅表达明确消息顺序"
+    },
+    {
+      "id": "Stock",
+      "label": "库存服务",
+      "kind": "participant",
+      "evidence": [
+        "N_Stock"
+      ],
+      "group": "Core",
+      "description": "负责库存服务交互；仅表达明确消息顺序"
+    },
+    {
+      "id": "Pay",
+      "label": "支付服务",
+      "kind": "participant",
+      "evidence": [
+        "N_Pay"
+      ],
+      "group": "Core",
+      "description": "负责支付服务交互；仅表达明确消息顺序"
+    },
+    {
+      "id": "Queue",
+      "label": "通知总线",
+      "kind": "participant",
+      "evidence": [
+        "N_Queue"
+      ],
+      "group": "Messaging",
+      "description": "负责通知总线交互；仅表达明确消息顺序"
+    }
+  ],
+  "edges": [
+    {
+      "id": "E1",
+      "to": "Edge",
+      "label": "提交订单",
+      "kind": "sync",
+      "evidence": [
+        "R_E1"
+      ],
+      "order": 1,
+      "from": "User"
+    },
+    {
+      "id": "E2",
+      "to": "Order",
+      "label": "创建订单",
+      "kind": "sync",
+      "evidence": [
+        "R_E2"
+      ],
+      "order": 2,
+      "from": "Edge"
+    },
+    {
+      "id": "E3",
+      "to": "Order",
+      "label": "核对价格与幂等键",
+      "kind": "sync",
+      "evidence": [
+        "R_E3"
+      ],
+      "order": 3,
+      "from": "Order"
+    },
+    {
+      "id": "E4",
+      "to": "Order",
+      "label": "校验完成",
+      "kind": "return",
+      "evidence": [
+        "R_E4"
+      ],
+      "order": 4,
+      "replyTo": "E3",
+      "from": "Order"
+    },
+    {
+      "id": "E5",
+      "to": "Stock",
+      "label": "预占库存",
+      "kind": "sync",
+      "evidence": [
+        "R_E5"
+      ],
+      "order": 5,
+      "from": "Order"
+    },
+    {
+      "id": "E6",
+      "to": "Order",
+      "label": "返回预占凭证",
+      "kind": "return",
+      "evidence": [
+        "R_E6"
+      ],
+      "order": 6,
+      "replyTo": "E5",
+      "from": "Stock"
+    },
+    {
+      "id": "E7",
+      "to": "Pay",
+      "label": "扣款",
+      "kind": "sync",
+      "evidence": [
+        "R_E7"
+      ],
+      "order": 7,
+      "from": "Order"
+    },
+    {
+      "id": "E8",
+      "to": "Order",
+      "label": "返回已知支付结果",
+      "kind": "return",
+      "evidence": [
+        "R_E8"
+      ],
+      "order": 8,
+      "replyTo": "E7",
+      "from": "Pay"
+    },
+    {
+      "id": "E9",
+      "to": "Order",
+      "label": "准备一条待发送事件",
+      "kind": "sync",
+      "evidence": [
+        "R_E9"
+      ],
+      "order": 9,
+      "from": "Order"
+    },
+    {
+      "id": "E10",
+      "to": "Order",
+      "label": "事件快照已生成",
+      "kind": "return",
+      "evidence": [
+        "R_E10"
+      ],
+      "order": 10,
+      "replyTo": "E9",
+      "from": "Order"
+    },
+    {
+      "id": "E11",
+      "to": "Queue",
+      "label": "发送订单事件",
+      "kind": "async",
+      "evidence": [
+        "R_E11"
+      ],
+      "order": 11,
+      "from": "Order"
+    },
+    {
+      "id": "E12",
+      "to": "Order",
+      "label": "投递确认",
+      "kind": "async",
+      "evidence": [
+        "R_E12"
+      ],
+      "order": 12,
+      "from": "Queue"
+    },
+    {
+      "id": "E13",
+      "to": "Stock",
+      "label": "确认库存扣减",
+      "kind": "sync",
+      "evidence": [
+        "R_E13"
+      ],
+      "order": 13,
+      "from": "Order"
+    },
+    {
+      "id": "E14",
+      "to": "Order",
+      "label": "扣减完成",
+      "kind": "return",
+      "evidence": [
+        "R_E14"
+      ],
+      "order": 14,
+      "replyTo": "E13",
+      "from": "Stock"
+    },
+    {
+      "id": "E15",
+      "to": "Pay",
+      "label": "核对扣款回执",
+      "kind": "sync",
+      "evidence": [
+        "R_E15"
+      ],
+      "order": 15,
+      "from": "Order"
+    },
+    {
+      "id": "E16",
+      "to": "Order",
+      "label": "回执一致",
+      "kind": "return",
+      "evidence": [
+        "R_E16"
+      ],
+      "order": 16,
+      "replyTo": "E15",
+      "from": "Pay"
+    },
+    {
+      "id": "E17",
+      "to": "Order",
+      "label": "标记订单已确认",
+      "kind": "sync",
+      "evidence": [
+        "R_E17"
+      ],
+      "order": 17,
+      "from": "Order"
+    },
+    {
+      "id": "E18",
+      "to": "Order",
+      "label": "确认状态已保存",
+      "kind": "return",
+      "evidence": [
+        "R_E18"
+      ],
+      "order": 18,
+      "replyTo": "E17",
+      "from": "Order"
+    },
+    {
+      "id": "E19",
+      "to": "Queue",
+      "label": "发送通知请求",
+      "kind": "async",
+      "evidence": [
+        "R_E19"
+      ],
+      "order": 19,
+      "from": "Order"
+    },
+    {
+      "id": "E20",
+      "to": "User",
+      "label": "通知订单已确认",
+      "kind": "async",
+      "evidence": [
+        "R_E20"
+      ],
+      "order": 20,
+      "from": "Queue"
+    },
+    {
+      "id": "E21",
+      "to": "Edge",
+      "label": "返回成功结果",
+      "kind": "return",
+      "evidence": [
+        "R_E21"
+      ],
+      "order": 21,
+      "replyTo": "E2",
+      "from": "Order"
+    },
+    {
+      "id": "E22",
+      "to": "User",
+      "label": "订单提交成功",
+      "kind": "return",
+      "evidence": [
+        "R_E22"
+      ],
+      "order": 22,
+      "replyTo": "E1",
+      "from": "Edge"
+    },
+    {
+      "id": "E23",
+      "to": "Stock",
+      "label": "支付拒绝时释放库存",
+      "kind": "sync",
+      "evidence": [
+        "R_E23"
+      ],
+      "order": 23,
+      "from": "Order"
+    },
+    {
+      "id": "E24",
+      "to": "Order",
+      "label": "释放完成",
+      "kind": "return",
+      "evidence": [
+        "R_E24"
+      ],
+      "order": 24,
+      "replyTo": "E23",
+      "from": "Stock"
+    },
+    {
+      "id": "E25",
+      "to": "Edge",
+      "label": "返回支付失败",
+      "kind": "return",
+      "evidence": [
+        "R_E25"
+      ],
+      "order": 25,
+      "replyTo": "E2",
+      "from": "Order"
+    },
+    {
+      "id": "E26",
+      "to": "User",
+      "label": "显示支付失败",
+      "kind": "return",
+      "evidence": [
+        "R_E26"
+      ],
+      "order": 26,
+      "replyTo": "E1",
+      "from": "Edge"
+    },
+    {
+      "id": "E27",
+      "to": "Edge",
+      "label": "查询订单",
+      "kind": "sync",
+      "evidence": [
+        "R_E27"
+      ],
+      "order": 27,
+      "from": "User"
+    },
+    {
+      "id": "E28",
+      "to": "Order",
+      "label": "读取当前订单",
+      "kind": "sync",
+      "evidence": [
+        "R_E28"
+      ],
+      "order": 28,
+      "from": "Edge"
+    },
+    {
+      "id": "E29",
+      "to": "Order",
+      "label": "生成查询快照",
+      "kind": "sync",
+      "evidence": [
+        "R_E29"
+      ],
+      "order": 29,
+      "from": "Order"
+    },
+    {
+      "id": "E30",
+      "to": "Order",
+      "label": "快照已生成",
+      "kind": "return",
+      "evidence": [
+        "R_E30"
+      ],
+      "order": 30,
+      "replyTo": "E29",
+      "from": "Order"
+    },
+    {
+      "id": "E31",
+      "to": "Edge",
+      "label": "返回订单快照",
+      "kind": "return",
+      "evidence": [
+        "R_E31"
+      ],
+      "order": 31,
+      "replyTo": "E28",
+      "from": "Order"
+    },
+    {
+      "id": "E32",
+      "to": "User",
+      "label": "展示订单状态",
+      "kind": "return",
+      "evidence": [
+        "R_E32"
+      ],
+      "order": 32,
+      "replyTo": "E27",
+      "from": "Edge"
+    }
+  ],
+  "groups": [
+    {
+      "id": "Root",
+      "label": "订单交互参与方",
+      "evidence": [
+        "G_Root"
+      ]
+    },
+    {
+      "id": "Access",
+      "label": "访问端",
+      "evidence": [
+        "G_Access"
+      ],
+      "parent": "Root"
+    },
+    {
+      "id": "Core",
+      "label": "核心服务",
+      "evidence": [
+        "G_Core"
+      ],
+      "parent": "Root"
+    },
+    {
+      "id": "Messaging",
+      "label": "消息端",
+      "evidence": [
+        "G_Messaging"
+      ],
+      "parent": "Root"
+    }
+  ],
+  "composition": {
+    "density": "high",
+    "readingWidth": 6000,
+    "direction": "DOWN",
+    "focus": [
+      "Order"
+    ]
+  },
+  "fragments": [
+    {
+      "id": "Outcome",
+      "label": "已知支付结果",
+      "kind": "alt",
+      "start": 9,
+      "end": 26,
+      "operands": [
+        {
+          "guard": "支付已获批准",
+          "start": 9,
+          "end": 22
+        },
+        {
+          "guard": "支付已拒绝",
+          "start": 23,
+          "end": 26
+        }
+      ],
+      "evidence": [
+        "F_Outcome"
+      ]
+    },
+    {
+      "id": "DeliveryLoop",
+      "label": "逐条发送待投递事件",
+      "kind": "loop",
+      "start": 9,
+      "end": 12,
+      "operands": [
+        {
+          "guard": "仍有待投递事件",
+          "start": 9,
+          "end": 12
+        }
+      ],
+      "evidence": [
+        "F_Loop"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "version": 1,
+  "type": "event-storming",
+  "title": "event-storming：独立显式测试输入",
+  "question": "准确表达测试原文中的对象、关系与约束",
+  "scope": "订单测试范围",
+  "sources": {
+    "s": {
+      "text": "订单组盘点：创建订单→订单已创建；查询订单没有业务事件。这里只盘点，不表达时序或因果箭头。",
+      "location": "independent-synthetic-fixture:event-storming"
+    }
+  },
+  "nodes": [
+    {
+      "id": "create",
+      "label": "创建订单",
+      "kind": "command",
+      "evidence": [
+        "s"
+      ],
+      "group": "orders",
+      "pair": [
+        "created"
+      ]
+    },
+    {
+      "id": "created",
+      "label": "订单已创建",
+      "kind": "event",
+      "evidence": [
+        "s"
+      ],
+      "group": "orders"
+    },
+    {
+      "id": "query",
+      "label": "查询订单",
+      "kind": "query",
+      "evidence": [
+        "s"
+      ],
+      "group": "orders",
+      "pair": [
+        "created"
+      ]
+    }
+  ],
+  "edges": [],
+  "groups": [
+    {
+      "id": "orders",
+      "label": "订单组",
+      "evidence": [
+        "s"
+      ]
+    }
+  ],
+  "composition": {
+    "density": "medium",
+    "focus": [
+      "create"
+    ],
+    "direction": "RIGHT",
+    "readingWidth": 1200
+  }
+}

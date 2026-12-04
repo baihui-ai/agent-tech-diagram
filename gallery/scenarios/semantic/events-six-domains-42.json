@@ -1,0 +1,520 @@
+{
+  "version": 1,
+  "type": "event-storming",
+  "title": "六领域业务事件盘点｜42贴纸（大图）",
+  "question": "六个领域分别有哪些命令、已发生事件与只读查询？",
+  "scope": "明确合成的分组事件盘点；非流程图、非时间轴、非真实生产业务",
+  "sources": {
+    "events_customer": {
+      "text": "客户领域明确包含三对命令/事件：创建客户／客户已创建；更新联系人／联系人已更新；停用客户／客户已停用；以及只读查询“查询客户”。每个事件只归属对应命令；查询不配事件。排列顺序仅为盘点次序，不表达因果或时间。",
+      "location": "synthetic-gallery-facts:events_customer"
+    },
+    "events_catalog": {
+      "text": "商品领域明确包含三对命令/事件：创建商品／商品已创建；新增规格／商品规格已新增；下架商品／商品已下架；以及只读查询“查询商品”。每个事件只归属对应命令；查询不配事件。排列顺序仅为盘点次序，不表达因果或时间。",
+      "location": "synthetic-gallery-facts:events_catalog"
+    },
+    "events_inventory": {
+      "text": "库存领域明确包含三对命令/事件：登记入库／库存已入库；预留库存／库存已预留；释放预留／库存预留已释放；以及只读查询“查询可用库存”。每个事件只归属对应命令；查询不配事件。排列顺序仅为盘点次序，不表达因果或时间。",
+      "location": "synthetic-gallery-facts:events_inventory"
+    },
+    "events_ordering": {
+      "text": "订单领域明确包含三对命令/事件：提交订单／订单已提交；确认订单／订单已确认；取消订单／订单已取消；以及只读查询“查询订单”。每个事件只归属对应命令；查询不配事件。排列顺序仅为盘点次序，不表达因果或时间。",
+      "location": "synthetic-gallery-facts:events_ordering"
+    },
+    "events_payment": {
+      "text": "支付领域明确包含三对命令/事件：发起支付／支付已发起；登记到账／款项已到账；登记退款／退款已登记；以及只读查询“查询支付”。每个事件只归属对应命令；查询不配事件。排列顺序仅为盘点次序，不表达因果或时间。",
+      "location": "synthetic-gallery-facts:events_payment"
+    },
+    "events_shipping": {
+      "text": "发运领域明确包含三对命令/事件：创建运单／运单已创建；登记发货／货物已发出；确认签收／货物已签收；以及只读查询“查询物流”。每个事件只归属对应命令；查询不配事件。排列顺序仅为盘点次序，不表达因果或时间。",
+      "location": "synthetic-gallery-facts:events_shipping"
+    }
+  },
+  "nodes": [
+    {
+      "id": "customer_cmd0",
+      "label": "创建客户",
+      "kind": "command",
+      "evidence": [
+        "events_customer"
+      ],
+      "group": "customer",
+      "pair": [
+        "customer_evt0"
+      ]
+    },
+    {
+      "id": "customer_evt0",
+      "label": "客户已创建",
+      "kind": "event",
+      "evidence": [
+        "events_customer"
+      ],
+      "group": "customer"
+    },
+    {
+      "id": "customer_cmd1",
+      "label": "更新联系人",
+      "kind": "command",
+      "evidence": [
+        "events_customer"
+      ],
+      "group": "customer",
+      "pair": [
+        "customer_evt1"
+      ]
+    },
+    {
+      "id": "customer_evt1",
+      "label": "联系人已更新",
+      "kind": "event",
+      "evidence": [
+        "events_customer"
+      ],
+      "group": "customer"
+    },
+    {
+      "id": "customer_cmd2",
+      "label": "停用客户",
+      "kind": "command",
+      "evidence": [
+        "events_customer"
+      ],
+      "group": "customer",
+      "pair": [
+        "customer_evt2"
+      ]
+    },
+    {
+      "id": "customer_evt2",
+      "label": "客户已停用",
+      "kind": "event",
+      "evidence": [
+        "events_customer"
+      ],
+      "group": "customer"
+    },
+    {
+      "id": "customer_query",
+      "label": "查询客户",
+      "kind": "query",
+      "evidence": [
+        "events_customer"
+      ],
+      "group": "customer"
+    },
+    {
+      "id": "catalog_cmd0",
+      "label": "创建商品",
+      "kind": "command",
+      "evidence": [
+        "events_catalog"
+      ],
+      "group": "catalog",
+      "pair": [
+        "catalog_evt0"
+      ]
+    },
+    {
+      "id": "catalog_evt0",
+      "label": "商品已创建",
+      "kind": "event",
+      "evidence": [
+        "events_catalog"
+      ],
+      "group": "catalog"
+    },
+    {
+      "id": "catalog_cmd1",
+      "label": "新增规格",
+      "kind": "command",
+      "evidence": [
+        "events_catalog"
+      ],
+      "group": "catalog",
+      "pair": [
+        "catalog_evt1"
+      ]
+    },
+    {
+      "id": "catalog_evt1",
+      "label": "商品规格已新增",
+      "kind": "event",
+      "evidence": [
+        "events_catalog"
+      ],
+      "group": "catalog"
+    },
+    {
+      "id": "catalog_cmd2",
+      "label": "下架商品",
+      "kind": "command",
+      "evidence": [
+        "events_catalog"
+      ],
+      "group": "catalog",
+      "pair": [
+        "catalog_evt2"
+      ]
+    },
+    {
+      "id": "catalog_evt2",
+      "label": "商品已下架",
+      "kind": "event",
+      "evidence": [
+        "events_catalog"
+      ],
+      "group": "catalog"
+    },
+    {
+      "id": "catalog_query",
+      "label": "查询商品",
+      "kind": "query",
+      "evidence": [
+        "events_catalog"
+      ],
+      "group": "catalog"
+    },
+    {
+      "id": "inventory_cmd0",
+      "label": "登记入库",
+      "kind": "command",
+      "evidence": [
+        "events_inventory"
+      ],
+      "group": "inventory",
+      "pair": [
+        "inventory_evt0"
+      ]
+    },
+    {
+      "id": "inventory_evt0",
+      "label": "库存已入库",
+      "kind": "event",
+      "evidence": [
+        "events_inventory"
+      ],
+      "group": "inventory"
+    },
+    {
+      "id": "inventory_cmd1",
+      "label": "预留库存",
+      "kind": "command",
+      "evidence": [
+        "events_inventory"
+      ],
+      "group": "inventory",
+      "pair": [
+        "inventory_evt1"
+      ]
+    },
+    {
+      "id": "inventory_evt1",
+      "label": "库存已预留",
+      "kind": "event",
+      "evidence": [
+        "events_inventory"
+      ],
+      "group": "inventory"
+    },
+    {
+      "id": "inventory_cmd2",
+      "label": "释放预留",
+      "kind": "command",
+      "evidence": [
+        "events_inventory"
+      ],
+      "group": "inventory",
+      "pair": [
+        "inventory_evt2"
+      ]
+    },
+    {
+      "id": "inventory_evt2",
+      "label": "库存预留已释放",
+      "kind": "event",
+      "evidence": [
+        "events_inventory"
+      ],
+      "group": "inventory"
+    },
+    {
+      "id": "inventory_query",
+      "label": "查询可用库存",
+      "kind": "query",
+      "evidence": [
+        "events_inventory"
+      ],
+      "group": "inventory"
+    },
+    {
+      "id": "ordering_cmd0",
+      "label": "提交订单",
+      "kind": "command",
+      "evidence": [
+        "events_ordering"
+      ],
+      "group": "ordering",
+      "pair": [
+        "ordering_evt0"
+      ]
+    },
+    {
+      "id": "ordering_evt0",
+      "label": "订单已提交",
+      "kind": "event",
+      "evidence": [
+        "events_ordering"
+      ],
+      "group": "ordering"
+    },
+    {
+      "id": "ordering_cmd1",
+      "label": "确认订单",
+      "kind": "command",
+      "evidence": [
+        "events_ordering"
+      ],
+      "group": "ordering",
+      "pair": [
+        "ordering_evt1"
+      ]
+    },
+    {
+      "id": "ordering_evt1",
+      "label": "订单已确认",
+      "kind": "event",
+      "evidence": [
+        "events_ordering"
+      ],
+      "group": "ordering"
+    },
+    {
+      "id": "ordering_cmd2",
+      "label": "取消订单",
+      "kind": "command",
+      "evidence": [
+        "events_ordering"
+      ],
+      "group": "ordering",
+      "pair": [
+        "ordering_evt2"
+      ]
+    },
+    {
+      "id": "ordering_evt2",
+      "label": "订单已取消",
+      "kind": "event",
+      "evidence": [
+        "events_ordering"
+      ],
+      "group": "ordering"
+    },
+    {
+      "id": "ordering_query",
+      "label": "查询订单",
+      "kind": "query",
+      "evidence": [
+        "events_ordering"
+      ],
+      "group": "ordering"
+    },
+    {
+      "id": "payment_cmd0",
+      "label": "发起支付",
+      "kind": "command",
+      "evidence": [
+        "events_payment"
+      ],
+      "group": "payment",
+      "pair": [
+        "payment_evt0"
+      ]
+    },
+    {
+      "id": "payment_evt0",
+      "label": "支付已发起",
+      "kind": "event",
+      "evidence": [
+        "events_payment"
+      ],
+      "group": "payment"
+    },
+    {
+      "id": "payment_cmd1",
+      "label": "登记到账",
+      "kind": "command",
+      "evidence": [
+        "events_payment"
+      ],
+      "group": "payment",
+      "pair": [
+        "payment_evt1"
+      ]
+    },
+    {
+      "id": "payment_evt1",
+      "label": "款项已到账",
+      "kind": "event",
+      "evidence": [
+        "events_payment"
+      ],
+      "group": "payment"
+    },
+    {
+      "id": "payment_cmd2",
+      "label": "登记退款",
+      "kind": "command",
+      "evidence": [
+        "events_payment"
+      ],
+      "group": "payment",
+      "pair": [
+        "payment_evt2"
+      ]
+    },
+    {
+      "id": "payment_evt2",
+      "label": "退款已登记",
+      "kind": "event",
+      "evidence": [
+        "events_payment"
+      ],
+      "group": "payment"
+    },
+    {
+      "id": "payment_query",
+      "label": "查询支付",
+      "kind": "query",
+      "evidence": [
+        "events_payment"
+      ],
+      "group": "payment"
+    },
+    {
+      "id": "shipping_cmd0",
+      "label": "创建运单",
+      "kind": "command",
+      "evidence": [
+        "events_shipping"
+      ],
+      "group": "shipping",
+      "pair": [
+        "shipping_evt0"
+      ]
+    },
+    {
+      "id": "shipping_evt0",
+      "label": "运单已创建",
+      "kind": "event",
+      "evidence": [
+        "events_shipping"
+      ],
+      "group": "shipping"
+    },
+    {
+      "id": "shipping_cmd1",
+      "label": "登记发货",
+      "kind": "command",
+      "evidence": [
+        "events_shipping"
+      ],
+      "group": "shipping",
+      "pair": [
+        "shipping_evt1"
+      ]
+    },
+    {
+      "id": "shipping_evt1",
+      "label": "货物已发出",
+      "kind": "event",
+      "evidence": [
+        "events_shipping"
+      ],
+      "group": "shipping"
+    },
+    {
+      "id": "shipping_cmd2",
+      "label": "确认签收",
+      "kind": "command",
+      "evidence": [
+        "events_shipping"
+      ],
+      "group": "shipping",
+      "pair": [
+        "shipping_evt2"
+      ]
+    },
+    {
+      "id": "shipping_evt2",
+      "label": "货物已签收",
+      "kind": "event",
+      "evidence": [
+        "events_shipping"
+      ],
+      "group": "shipping"
+    },
+    {
+      "id": "shipping_query",
+      "label": "查询物流",
+      "kind": "query",
+      "evidence": [
+        "events_shipping"
+      ],
+      "group": "shipping"
+    }
+  ],
+  "edges": [],
+  "groups": [
+    {
+      "id": "customer",
+      "label": "客户领域",
+      "evidence": [
+        "events_customer"
+      ]
+    },
+    {
+      "id": "catalog",
+      "label": "商品领域",
+      "evidence": [
+        "events_catalog"
+      ]
+    },
+    {
+      "id": "inventory",
+      "label": "库存领域",
+      "evidence": [
+        "events_inventory"
+      ]
+    },
+    {
+      "id": "ordering",
+      "label": "订单领域",
+      "evidence": [
+        "events_ordering"
+      ]
+    },
+    {
+      "id": "payment",
+      "label": "支付领域",
+      "evidence": [
+        "events_payment"
+      ]
+    },
+    {
+      "id": "shipping",
+      "label": "发运领域",
+      "evidence": [
+        "events_shipping"
+      ]
+    }
+  ],
+  "composition": {
+    "density": "high",
+    "focus": [
+      "ordering_cmd0"
+    ],
+    "direction": "RIGHT",
+    "readingWidth": 4000
+  }
+}

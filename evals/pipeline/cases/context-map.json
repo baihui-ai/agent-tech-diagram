@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "type": "context-map",
+  "title": "context-map：独立显式测试输入",
+  "question": "准确表达测试原文中的对象、关系与约束",
+  "scope": "订单测试范围",
+  "sources": {
+    "s": {
+      "text": "订单为核心域上游，计费为支撑域下游，计费用ACL隔离订单模型。认证为通用域，订单和认证共享小型模型，关系为Shared-Kernel。",
+      "location": "independent-synthetic-fixture:context-map"
+    }
+  },
+  "nodes": [
+    {
+      "id": "order",
+      "label": "订单",
+      "kind": "core",
+      "evidence": [
+        "s"
+      ],
+      "description": "订单业务模型"
+    },
+    {
+      "id": "billing",
+      "label": "计费",
+      "kind": "supporting",
+      "evidence": [
+        "s"
+      ],
+      "description": "计费业务模型"
+    },
+    {
+      "id": "identity",
+      "label": "认证",
+      "kind": "generic",
+      "evidence": [
+        "s"
+      ],
+      "description": "认证通用模型"
+    }
+  ],
+  "edges": [
+    {
+      "id": "x1",
+      "from": "order",
+      "to": "billing",
+      "kind": "integration",
+      "label": "防腐层",
+      "evidence": [
+        "s"
+      ],
+      "pattern": "ACL"
+    },
+    {
+      "id": "x2",
+      "from": "order",
+      "to": "identity",
+      "kind": "integration",
+      "label": "共享内核",
+      "evidence": [
+        "s"
+      ],
+      "pattern": "Shared-Kernel"
+    }
+  ],
+  "groups": [],
+  "composition": {
+    "density": "medium",
+    "focus": [
+      "order"
+    ],
+    "direction": "RIGHT",
+    "readingWidth": 1200
+  }
+}

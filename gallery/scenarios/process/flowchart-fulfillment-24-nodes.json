@@ -1,0 +1,734 @@
+{
+  "version": 1,
+  "type": "flowchart",
+  "title": "订单履约流程：资料补正、风险复核与缺货回流",
+  "question": "三个判断如何改变路径，补正和补货如何回到既有步骤？",
+  "scope": "完整明确的合成业务样例；不代表用户真实系统",
+  "sources": {
+    "G_Intake": {
+      "text": "【合成事实】边界Intake名称为申请受理。根边界。",
+      "location": "synthetic-gallery:process/flowchart/G_Intake"
+    },
+    "G_Review": {
+      "text": "【合成事实】边界Review名称为风险与定价。根边界。",
+      "location": "synthetic-gallery:process/flowchart/G_Review"
+    },
+    "G_Delivery": {
+      "text": "【合成事实】边界Delivery名称为库存与履约。根边界。",
+      "location": "synthetic-gallery:process/flowchart/G_Delivery"
+    },
+    "N_Start": {
+      "text": "【合成事实】收到申请的类型为start。group=Intake",
+      "location": "synthetic-gallery:process/flowchart/N_Start"
+    },
+    "N_Receive": {
+      "text": "【合成事实】登记申请的类型为process。group=Intake",
+      "location": "synthetic-gallery:process/flowchart/N_Receive"
+    },
+    "N_Validate": {
+      "text": "【合成事实】校验资料的类型为process。group=Intake",
+      "location": "synthetic-gallery:process/flowchart/N_Validate"
+    },
+    "N_Complete": {
+      "text": "【合成事实】资料完整？的类型为decision。group=Intake",
+      "location": "synthetic-gallery:process/flowchart/N_Complete"
+    },
+    "N_Fix": {
+      "text": "【合成事实】请求补正的类型为process。group=Intake",
+      "location": "synthetic-gallery:process/flowchart/N_Fix"
+    },
+    "N_Classify": {
+      "text": "【合成事实】识别订单类型的类型为process。group=Intake",
+      "location": "synthetic-gallery:process/flowchart/N_Classify"
+    },
+    "N_Risk": {
+      "text": "【合成事实】需要人工复核？的类型为decision。group=Review",
+      "location": "synthetic-gallery:process/flowchart/N_Risk"
+    },
+    "N_Manual": {
+      "text": "【合成事实】人工审核的类型为process。group=Review",
+      "location": "synthetic-gallery:process/flowchart/N_Manual"
+    },
+    "N_Approve": {
+      "text": "【合成事实】确认可受理的类型为process。group=Review",
+      "location": "synthetic-gallery:process/flowchart/N_Approve"
+    },
+    "N_Price": {
+      "text": "【合成事实】锁定报价的类型为process。group=Review",
+      "location": "synthetic-gallery:process/flowchart/N_Price"
+    },
+    "N_Hold": {
+      "text": "【合成事实】申请库存预占的类型为process。group=Delivery",
+      "location": "synthetic-gallery:process/flowchart/N_Hold"
+    },
+    "N_Available": {
+      "text": "【合成事实】库存可用？的类型为decision。group=Delivery",
+      "location": "synthetic-gallery:process/flowchart/N_Available"
+    },
+    "N_Wait": {
+      "text": "【合成事实】等待补货通知的类型为process。group=Delivery",
+      "location": "synthetic-gallery:process/flowchart/N_Wait"
+    },
+    "N_Charge": {
+      "text": "【合成事实】扣款处理的类型为process。group=Delivery",
+      "location": "synthetic-gallery:process/flowchart/N_Charge"
+    },
+    "N_Reconcile": {
+      "text": "【合成事实】核对支付回执的类型为process。group=Delivery",
+      "location": "synthetic-gallery:process/flowchart/N_Reconcile"
+    },
+    "N_Pack": {
+      "text": "【合成事实】生成拣货单的类型为process。group=Delivery",
+      "location": "synthetic-gallery:process/flowchart/N_Pack"
+    },
+    "N_Dispatch": {
+      "text": "【合成事实】安排发货的类型为process。group=Delivery",
+      "location": "synthetic-gallery:process/flowchart/N_Dispatch"
+    },
+    "N_Notify": {
+      "text": "【合成事实】通知客户的类型为process。group=Delivery",
+      "location": "synthetic-gallery:process/flowchart/N_Notify"
+    },
+    "N_Audit": {
+      "text": "【合成事实】记录履约审计的类型为process。group=Delivery",
+      "location": "synthetic-gallery:process/flowchart/N_Audit"
+    },
+    "N_End": {
+      "text": "【合成事实】履约完成的类型为end。group=Delivery",
+      "location": "synthetic-gallery:process/flowchart/N_End"
+    },
+    "N_RejectReason": {
+      "text": "【合成事实】记录命中禁止规则的类型为process。group=Review",
+      "location": "synthetic-gallery:process/flowchart/N_RejectReason"
+    },
+    "N_RejectNotify": {
+      "text": "【合成事实】告知客户拒绝原因的类型为process。group=Review",
+      "location": "synthetic-gallery:process/flowchart/N_RejectNotify"
+    },
+    "N_RejectAudit": {
+      "text": "【合成事实】保存拒绝处理记录的类型为process。group=Review",
+      "location": "synthetic-gallery:process/flowchart/N_RejectAudit"
+    },
+    "N_RejectedEnd": {
+      "text": "【合成事实】拒绝处理结束的类型为end。group=Review",
+      "location": "synthetic-gallery:process/flowchart/N_RejectedEnd"
+    },
+    "R_E1": {
+      "text": "【合成事实】Start → Receive：登记；关系类型flow；",
+      "location": "synthetic-gallery:process/flowchart/R_E1"
+    },
+    "R_E2": {
+      "text": "【合成事实】Receive → Validate：核验；关系类型flow；",
+      "location": "synthetic-gallery:process/flowchart/R_E2"
+    },
+    "R_E3": {
+      "text": "【合成事实】Validate → Complete：检查结果；关系类型flow；",
+      "location": "synthetic-gallery:process/flowchart/R_E3"
+    },
+    "R_E4": {
+      "text": "【合成事实】Complete → Fix：缺少收货地址或联系人；客户须补齐后重新提交；关系类型flow；",
+      "location": "synthetic-gallery:process/flowchart/R_E4"
+    },
+    "R_E5": {
+      "text": "【合成事实】Fix → Receive：提交补正资料；关系类型flow；",
+      "location": "synthetic-gallery:process/flowchart/R_E5"
+    },
+    "R_E6": {
+      "text": "【合成事实】Complete → Classify：所有必填资料齐全；关系类型flow；",
+      "location": "synthetic-gallery:process/flowchart/R_E6"
+    },
+    "R_E7": {
+      "text": "【合成事实】Classify → Risk：风险分类完成；关系类型flow；",
+      "location": "synthetic-gallery:process/flowchart/R_E7"
+    },
+    "R_E8": {
+      "text": "【合成事实】Risk → Manual：订单金额超过人工复核阈值，且没有禁止受理规则；关系类型flow；",
+      "location": "synthetic-gallery:process/flowchart/R_E8"
+    },
+    "R_E9": {
+      "text": "【合成事实】Risk → Approve：未命中人工复核规则，且没有禁止受理规则；关系类型flow；",
+      "location": "synthetic-gallery:process/flowchart/R_E9"
+    },
+    "R_E10": {
+      "text": "【合成事实】Risk → RejectReason：已明确命中禁止受理规则；此路径不扣款、不预占库存；关系类型flow；",
+      "location": "synthetic-gallery:process/flowchart/R_E10"
+    },
+    "R_E11": {
+      "text": "【合成事实】RejectReason → RejectNotify：拒绝原因已登记；关系类型flow；",
+      "location": "synthetic-gallery:process/flowchart/R_E11"
+    },
+    "R_E12": {
+      "text": "【合成事实】RejectNotify → RejectAudit：拒绝通知已提交；关系类型flow；",
+      "location": "synthetic-gallery:process/flowchart/R_E12"
+    },
+    "R_E13": {
+      "text": "【合成事实】RejectAudit → RejectedEnd：拒绝审计已保存；关系类型flow；",
+      "location": "synthetic-gallery:process/flowchart/R_E13"
+    },
+    "R_E14": {
+      "text": "【合成事实】Manual → Approve：审核通过；关系类型flow；",
+      "location": "synthetic-gallery:process/flowchart/R_E14"
+    },
+    "R_E15": {
+      "text": "【合成事实】Approve → Price：计算可用报价；关系类型flow；",
+      "location": "synthetic-gallery:process/flowchart/R_E15"
+    },
+    "R_E16": {
+      "text": "【合成事实】Price → Hold：报价已确认；关系类型flow；",
+      "location": "synthetic-gallery:process/flowchart/R_E16"
+    },
+    "R_E17": {
+      "text": "【合成事实】Hold → Available：查看预占结果；关系类型flow；",
+      "location": "synthetic-gallery:process/flowchart/R_E17"
+    },
+    "R_E18": {
+      "text": "【合成事实】Available → Wait：可用库存少于申请数量；进入补货等待并保留未确认状态；关系类型flow；",
+      "location": "synthetic-gallery:process/flowchart/R_E18"
+    },
+    "R_E19": {
+      "text": "【合成事实】Wait → Hold：收到补货通知；关系类型flow；",
+      "location": "synthetic-gallery:process/flowchart/R_E19"
+    },
+    "R_E20": {
+      "text": "【合成事实】Available → Charge：库存预占成功；关系类型flow；",
+      "location": "synthetic-gallery:process/flowchart/R_E20"
+    },
+    "R_E21": {
+      "text": "【合成事实】Charge → Reconcile：收单返回；关系类型flow；",
+      "location": "synthetic-gallery:process/flowchart/R_E21"
+    },
+    "R_E22": {
+      "text": "【合成事实】Reconcile → Pack：回执一致；关系类型flow；",
+      "location": "synthetic-gallery:process/flowchart/R_E22"
+    },
+    "R_E23": {
+      "text": "【合成事实】Pack → Dispatch：拣货完成；关系类型flow；",
+      "location": "synthetic-gallery:process/flowchart/R_E23"
+    },
+    "R_E24": {
+      "text": "【合成事实】Dispatch → Notify：物流委托成功；关系类型flow；",
+      "location": "synthetic-gallery:process/flowchart/R_E24"
+    },
+    "R_E25": {
+      "text": "【合成事实】Notify → Audit：通知已提交；关系类型flow；",
+      "location": "synthetic-gallery:process/flowchart/R_E25"
+    },
+    "R_E26": {
+      "text": "【合成事实】Audit → End：审计完成；关系类型flow；",
+      "location": "synthetic-gallery:process/flowchart/R_E26"
+    }
+  },
+  "nodes": [
+    {
+      "id": "Start",
+      "label": "收到申请",
+      "kind": "start",
+      "evidence": [
+        "N_Start"
+      ],
+      "group": "Intake"
+    },
+    {
+      "id": "Receive",
+      "label": "登记申请",
+      "kind": "process",
+      "evidence": [
+        "N_Receive"
+      ],
+      "group": "Intake"
+    },
+    {
+      "id": "Validate",
+      "label": "校验资料",
+      "kind": "process",
+      "evidence": [
+        "N_Validate"
+      ],
+      "group": "Intake"
+    },
+    {
+      "id": "Complete",
+      "label": "资料完整？",
+      "kind": "decision",
+      "evidence": [
+        "N_Complete"
+      ],
+      "group": "Intake"
+    },
+    {
+      "id": "Fix",
+      "label": "请求补正",
+      "kind": "process",
+      "evidence": [
+        "N_Fix"
+      ],
+      "group": "Intake"
+    },
+    {
+      "id": "Classify",
+      "label": "识别订单类型",
+      "kind": "process",
+      "evidence": [
+        "N_Classify"
+      ],
+      "group": "Intake"
+    },
+    {
+      "id": "Risk",
+      "label": "需要人工复核？",
+      "kind": "decision",
+      "evidence": [
+        "N_Risk"
+      ],
+      "group": "Review"
+    },
+    {
+      "id": "Manual",
+      "label": "人工审核",
+      "kind": "process",
+      "evidence": [
+        "N_Manual"
+      ],
+      "group": "Review"
+    },
+    {
+      "id": "Approve",
+      "label": "确认可受理",
+      "kind": "process",
+      "evidence": [
+        "N_Approve"
+      ],
+      "group": "Review"
+    },
+    {
+      "id": "Price",
+      "label": "锁定报价",
+      "kind": "process",
+      "evidence": [
+        "N_Price"
+      ],
+      "group": "Review"
+    },
+    {
+      "id": "Hold",
+      "label": "申请库存预占",
+      "kind": "process",
+      "evidence": [
+        "N_Hold"
+      ],
+      "group": "Delivery"
+    },
+    {
+      "id": "Available",
+      "label": "库存可用？",
+      "kind": "decision",
+      "evidence": [
+        "N_Available"
+      ],
+      "group": "Delivery"
+    },
+    {
+      "id": "Wait",
+      "label": "等待补货通知",
+      "kind": "process",
+      "evidence": [
+        "N_Wait"
+      ],
+      "group": "Delivery"
+    },
+    {
+      "id": "Charge",
+      "label": "扣款处理",
+      "kind": "process",
+      "evidence": [
+        "N_Charge"
+      ],
+      "group": "Delivery"
+    },
+    {
+      "id": "Reconcile",
+      "label": "核对支付回执",
+      "kind": "process",
+      "evidence": [
+        "N_Reconcile"
+      ],
+      "group": "Delivery"
+    },
+    {
+      "id": "Pack",
+      "label": "生成拣货单",
+      "kind": "process",
+      "evidence": [
+        "N_Pack"
+      ],
+      "group": "Delivery"
+    },
+    {
+      "id": "Dispatch",
+      "label": "安排发货",
+      "kind": "process",
+      "evidence": [
+        "N_Dispatch"
+      ],
+      "group": "Delivery"
+    },
+    {
+      "id": "Notify",
+      "label": "通知客户",
+      "kind": "process",
+      "evidence": [
+        "N_Notify"
+      ],
+      "group": "Delivery"
+    },
+    {
+      "id": "Audit",
+      "label": "记录履约审计",
+      "kind": "process",
+      "evidence": [
+        "N_Audit"
+      ],
+      "group": "Delivery"
+    },
+    {
+      "id": "End",
+      "label": "履约完成",
+      "kind": "end",
+      "evidence": [
+        "N_End"
+      ],
+      "group": "Delivery"
+    },
+    {
+      "id": "RejectReason",
+      "label": "记录命中禁止规则",
+      "kind": "process",
+      "evidence": [
+        "N_RejectReason"
+      ],
+      "group": "Review"
+    },
+    {
+      "id": "RejectNotify",
+      "label": "告知客户拒绝原因",
+      "kind": "process",
+      "evidence": [
+        "N_RejectNotify"
+      ],
+      "group": "Review"
+    },
+    {
+      "id": "RejectAudit",
+      "label": "保存拒绝处理记录",
+      "kind": "process",
+      "evidence": [
+        "N_RejectAudit"
+      ],
+      "group": "Review"
+    },
+    {
+      "id": "RejectedEnd",
+      "label": "拒绝处理结束",
+      "kind": "end",
+      "evidence": [
+        "N_RejectedEnd"
+      ],
+      "group": "Review"
+    }
+  ],
+  "edges": [
+    {
+      "id": "E1",
+      "to": "Receive",
+      "label": "登记",
+      "kind": "flow",
+      "evidence": [
+        "R_E1"
+      ],
+      "from": "Start"
+    },
+    {
+      "id": "E2",
+      "to": "Validate",
+      "label": "核验",
+      "kind": "flow",
+      "evidence": [
+        "R_E2"
+      ],
+      "from": "Receive"
+    },
+    {
+      "id": "E3",
+      "to": "Complete",
+      "label": "检查结果",
+      "kind": "flow",
+      "evidence": [
+        "R_E3"
+      ],
+      "from": "Validate"
+    },
+    {
+      "id": "E4",
+      "to": "Fix",
+      "label": "缺少收货地址或联系人；客户须补齐后重新提交",
+      "kind": "flow",
+      "evidence": [
+        "R_E4"
+      ],
+      "from": "Complete"
+    },
+    {
+      "id": "E5",
+      "to": "Receive",
+      "label": "提交补正资料",
+      "kind": "flow",
+      "evidence": [
+        "R_E5"
+      ],
+      "from": "Fix"
+    },
+    {
+      "id": "E6",
+      "to": "Classify",
+      "label": "所有必填资料齐全",
+      "kind": "flow",
+      "evidence": [
+        "R_E6"
+      ],
+      "from": "Complete"
+    },
+    {
+      "id": "E7",
+      "to": "Risk",
+      "label": "风险分类完成",
+      "kind": "flow",
+      "evidence": [
+        "R_E7"
+      ],
+      "from": "Classify"
+    },
+    {
+      "id": "E8",
+      "to": "Manual",
+      "label": "订单金额超过人工复核阈值，且没有禁止受理规则",
+      "kind": "flow",
+      "evidence": [
+        "R_E8"
+      ],
+      "from": "Risk"
+    },
+    {
+      "id": "E9",
+      "to": "Approve",
+      "label": "未命中人工复核规则，且没有禁止受理规则",
+      "kind": "flow",
+      "evidence": [
+        "R_E9"
+      ],
+      "from": "Risk"
+    },
+    {
+      "id": "E10",
+      "to": "RejectReason",
+      "label": "已明确命中禁止受理规则；此路径不扣款、不预占库存",
+      "kind": "flow",
+      "evidence": [
+        "R_E10"
+      ],
+      "from": "Risk"
+    },
+    {
+      "id": "E11",
+      "to": "RejectNotify",
+      "label": "拒绝原因已登记",
+      "kind": "flow",
+      "evidence": [
+        "R_E11"
+      ],
+      "from": "RejectReason"
+    },
+    {
+      "id": "E12",
+      "to": "RejectAudit",
+      "label": "拒绝通知已提交",
+      "kind": "flow",
+      "evidence": [
+        "R_E12"
+      ],
+      "from": "RejectNotify"
+    },
+    {
+      "id": "E13",
+      "to": "RejectedEnd",
+      "label": "拒绝审计已保存",
+      "kind": "flow",
+      "evidence": [
+        "R_E13"
+      ],
+      "from": "RejectAudit"
+    },
+    {
+      "id": "E14",
+      "to": "Approve",
+      "label": "审核通过",
+      "kind": "flow",
+      "evidence": [
+        "R_E14"
+      ],
+      "from": "Manual"
+    },
+    {
+      "id": "E15",
+      "to": "Price",
+      "label": "计算可用报价",
+      "kind": "flow",
+      "evidence": [
+        "R_E15"
+      ],
+      "from": "Approve"
+    },
+    {
+      "id": "E16",
+      "to": "Hold",
+      "label": "报价已确认",
+      "kind": "flow",
+      "evidence": [
+        "R_E16"
+      ],
+      "from": "Price"
+    },
+    {
+      "id": "E17",
+      "to": "Available",
+      "label": "查看预占结果",
+      "kind": "flow",
+      "evidence": [
+        "R_E17"
+      ],
+      "from": "Hold"
+    },
+    {
+      "id": "E18",
+      "to": "Wait",
+      "label": "可用库存少于申请数量；进入补货等待并保留未确认状态",
+      "kind": "flow",
+      "evidence": [
+        "R_E18"
+      ],
+      "from": "Available"
+    },
+    {
+      "id": "E19",
+      "to": "Hold",
+      "label": "收到补货通知",
+      "kind": "flow",
+      "evidence": [
+        "R_E19"
+      ],
+      "from": "Wait"
+    },
+    {
+      "id": "E20",
+      "to": "Charge",
+      "label": "库存预占成功",
+      "kind": "flow",
+      "evidence": [
+        "R_E20"
+      ],
+      "from": "Available"
+    },
+    {
+      "id": "E21",
+      "to": "Reconcile",
+      "label": "收单返回",
+      "kind": "flow",
+      "evidence": [
+        "R_E21"
+      ],
+      "from": "Charge"
+    },
+    {
+      "id": "E22",
+      "to": "Pack",
+      "label": "回执一致",
+      "kind": "flow",
+      "evidence": [
+        "R_E22"
+      ],
+      "from": "Reconcile"
+    },
+    {
+      "id": "E23",
+      "to": "Dispatch",
+      "label": "拣货完成",
+      "kind": "flow",
+      "evidence": [
+        "R_E23"
+      ],
+      "from": "Pack"
+    },
+    {
+      "id": "E24",
+      "to": "Notify",
+      "label": "物流委托成功",
+      "kind": "flow",
+      "evidence": [
+        "R_E24"
+      ],
+      "from": "Dispatch"
+    },
+    {
+      "id": "E25",
+      "to": "Audit",
+      "label": "通知已提交",
+      "kind": "flow",
+      "evidence": [
+        "R_E25"
+      ],
+      "from": "Notify"
+    },
+    {
+      "id": "E26",
+      "to": "End",
+      "label": "审计完成",
+      "kind": "flow",
+      "evidence": [
+        "R_E26"
+      ],
+      "from": "Audit"
+    }
+  ],
+  "groups": [
+    {
+      "id": "Intake",
+      "label": "申请受理",
+      "evidence": [
+        "G_Intake"
+      ]
+    },
+    {
+      "id": "Review",
+      "label": "风险与定价",
+      "evidence": [
+        "G_Review"
+      ]
+    },
+    {
+      "id": "Delivery",
+      "label": "库存与履约",
+      "evidence": [
+        "G_Delivery"
+      ]
+    }
+  ],
+  "composition": {
+    "density": "high",
+    "readingWidth": 6000,
+    "direction": "DOWN",
+    "focus": [
+      "Risk",
+      "Hold",
+      "Charge"
+    ]
+  }
+}

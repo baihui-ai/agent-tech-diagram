@@ -1,0 +1,98 @@
+{
+  "version": 1,
+  "type": "flowchart",
+  "title": "flowchart：独立显式测试输入",
+  "question": "准确表达测试原文中的对象、关系与约束",
+  "scope": "订单测试范围",
+  "sources": {
+    "s": {
+      "text": "流程实际为开始→核验→是否通过；通过→结束，重试→核验。判断条件和回流均为此合成输入明确提供。",
+      "location": "independent-synthetic-fixture:flowchart"
+    }
+  },
+  "nodes": [
+    {
+      "id": "start",
+      "label": "开始",
+      "kind": "start",
+      "evidence": [
+        "s"
+      ]
+    },
+    {
+      "id": "check",
+      "label": "核验",
+      "kind": "process",
+      "evidence": [
+        "s"
+      ]
+    },
+    {
+      "id": "decide",
+      "label": "是否通过",
+      "kind": "decision",
+      "evidence": [
+        "s"
+      ]
+    },
+    {
+      "id": "end",
+      "label": "结束",
+      "kind": "end",
+      "evidence": [
+        "s"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "f1",
+      "from": "start",
+      "to": "check",
+      "kind": "flow",
+      "label": "提交",
+      "evidence": [
+        "s"
+      ]
+    },
+    {
+      "id": "f2",
+      "from": "check",
+      "to": "decide",
+      "kind": "flow",
+      "label": "检查完成",
+      "evidence": [
+        "s"
+      ]
+    },
+    {
+      "id": "f3",
+      "from": "decide",
+      "to": "end",
+      "kind": "flow",
+      "label": "通过",
+      "evidence": [
+        "s"
+      ]
+    },
+    {
+      "id": "f4",
+      "from": "decide",
+      "to": "check",
+      "kind": "flow",
+      "label": "重试",
+      "evidence": [
+        "s"
+      ]
+    }
+  ],
+  "groups": [],
+  "composition": {
+    "density": "medium",
+    "focus": [
+      "start"
+    ],
+    "direction": "RIGHT",
+    "readingWidth": 1200
+  }
+}

@@ -1,0 +1,13 @@
+import{classVariablePanels}from'./class-panel-layout.mjs';
+import{routeRelationalDeferred}from'./relational-deferred-router.mjs';import{relationalPackingScore}from'./relational-packing-score.mjs';import{typography}from'./typography.mjs';import{renderSvg}from'./svg.mjs';import{auditLayout}from'./quality.mjs';
+/** Shared pure dispatch guard; routing, typography and facts are not modified. */
+export function isOneScreenClassEligible(m){return m.type==='class'&&typography(m).explicit&&!!m.composition.targetWidth&&m.composition.focusDecoration!=='ring'&&m.nodes.length>=20&&m.nodes.length<=80&&m.edges.length<=120&&m.groups.length>0&&!m.groups.some(g=>g.parent)&&!m.nodes.some(n=>!n.group);}
+/** Original UML groups, members, full text and markers; one geometry × 12 routes. */
+export async function oneScreenClassLayout(m,measures,tools){
+ if(!isOneScreenClassEligible(m))return null;
+ const cap=Math.min(m.composition.targetWidth,m.composition.maxWidth??m.composition.targetWidth)-24,page=await renderSvg(m,{width:cap,height:200,nodes:[],groups:[],edges:[],kind:'graph'},'koala-orange',{outline:'normal'}),overhead=page.height-200,bodyLimit=Math.floor(1080-overhead)-2,cache=new Map(),cached={...tools,measureAtWidth:(n,w)=>{if(!cache.has(n.id))cache.set(n.id,tools.measureAtWidth(n,w));return cache.get(n.id);}},geometries=[];
+ for(const rowGap of[64,56,52,48,40,38])for(const columnGap of[112,96,80])for(const panelOrder of['source','hub'])for(const nodeOrder of['source','bfs','hub']){const g=classVariablePanels(m,new Map(m.nodes.map(n=>[n.id,cached.measureAtWidth(n,1)])),tools,{rowGap,columnGap,panelOrder,nodeOrder,bodyLimit});if(g)geometries.push(g);}
+ if(!geometries.length)return null;
+ const suitable=geometries.filter(g=>g.presentation.rowGap>=38),chosen=(suitable.length?suitable:geometries).sort((a,b)=>relationalPackingScore(m,a).score-relationalPackingScore(m,b).score)[0];chosen.height=Math.min(bodyLimit,chosen.height+16);
+ tools.onDiagnostic?.({phase:'class-columns-geometry',count:geometries.length,presentation:chosen.presentation,width:chosen.width,height:chosen.height});const routeTools={...tools,localLimit:8000,goalJumps:true,routeSearchOptions:{parallelClearance:0,crossingCost:8,heuristicWeight:2}},candidate=routeRelationalDeferred(m,chosen,routeTools,{attempts:12});if(!candidate)return null;for(const e of candidate.edges)for(const l of e.labels??[])l.text=l.text.replaceAll('\\n','\n');tools.finalize?.(candidate);const audit=auditLayout(m,candidate);if(!audit.ok)return null;candidate.presentation={...candidate.presentation,strategy:'class-source-group-columns',routeBudget:12};return candidate;
+}

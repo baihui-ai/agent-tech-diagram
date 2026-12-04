@@ -1,0 +1,688 @@
+{
+  "version": 1,
+  "type": "flowchart",
+  "title": "部分售后退款｜额度、渠道不确定性与幂等（合成业务）",
+  "question": "如何防止部分退款超退、重复发款，以及把退货入库误当库存预留释放？",
+  "scope": "已支付且已发货订单行的部分售后；不是订单取消；24个有业务含义的步骤/判断，非节点压力样例",
+  "sources": {
+    "scope": {
+      "text": "这是明确编写的合成业务规则，不代表用户生产流程。仅处理已支付且已发货订单行的部分售后退款，不处理未支付或未发货订单的业务取消。唯一入口接收两类消息：售后退款申请，或原退款单的渠道回执/异步通知。渠道通知只加载原退款单，不重新走资格、退货入库或发款流程。",
+      "location": "synthetic-business-rules:partial-refund:scope"
+    },
+    "eligibility": {
+      "text": "新申请需同时满足：订单行已支付且已发货、处于约定售后期、售后方案已获规则允许。售后方案为需退货验收或仅退款，图不自行推断。任一条件不满足则拒绝本次售后，不触发订单取消。请求键已存在时返回原退款单状态与结果，不再占额度、登记库存或请求渠道。",
+      "location": "synthetic-business-rules:partial-refund:eligibility"
+    },
+    "money": {
+      "text": "可退数量等于原订单行已支付且已发货数量，减去已经成功退款对应数量和其他进行中退款占用数量；申请数量须为正整数且不超过可退数量。金额须币种一致且大于零，不超过该数量对应的原实付分摊额度；累计成功退款金额加进行中占用及本次申请不得超过订单行原实付分摊额。不重新虚构优惠、运费或汇率。创建退款单与占用可退数量/金额须同一事务，并重验并发余额；占用失败全回滚并拒绝。这里占用的是退款额度，不是库存预留。",
+      "location": "synthetic-business-rules:partial-refund:money"
+    },
+    "inventory": {
+      "text": "需退货时等待并验收本次部分退货；只有实收总数量与本次申请一致，且可售/残损分类数量合计等于实收量，才可继续。数量不符或验收未定交人工核对，不能自动按申请量入库或退款。可售实收数量增加可用库存，残损数量进隔离库存不增加可用量。原订单已发货，原库存预留已消耗，本次售后不得再释放该预留；仅退款方案不改变库存。业务取消时释放未发货预留是另一流程，不在此图中。",
+      "location": "synthetic-business-rules:partial-refund:inventory"
+    },
+    "channels": {
+      "text": "原退款单保存唯一渠道退款请求号。初次请求后结果分明确成功、明确失败、未知；超时不是失败。明确失败另保存渠道是否允许重试，未知结果必须先查询原请求，不能新建另一笔退款。初次提交之外最多允许2次额外动作（查询或同号重试合计），每次执行前原子扣一次预算并持久化；查询仍未知只可在预算允许时继续查询，明确可重试失败才可用同一渠道请求号重试。预算耗尽或失败不可重试交人工，不自动补发或判退款完成。人工核对决定后续结单及退款额度释放，本图不自动释放占用，更不释放库存预留。",
+      "location": "synthetic-business-rules:partial-refund:channels"
+    },
+    "idempotency": {
+      "text": "回执/通知须唯一匹配原退款单及渠道请求号；未匹配、映射歧义或已人工接管的交人工。原退款已成功完成时直接返回已完成结果，迟到失败或未知不能回退成功状态。待渠道结果才进入渠道状态分支。成功处理按退款单加渠道退款号判断是否已成功入账，不只按消息ID；重复通知即使消息ID变化也不重复累加。未入账时用唯一约束与原子状态更新把占用数量/金额转为已退款数量/金额，并保存渠道结果；并发唯一键冲突读取原结果。成功后原销售订单不被当作业务取消。",
+      "location": "synthetic-business-rules:partial-refund:idempotency"
+    }
+  },
+  "nodes": [
+    {
+      "id": "start",
+      "label": "接收售后申请或原退款单渠道通知",
+      "kind": "start",
+      "evidence": [
+        "scope"
+      ]
+    },
+    {
+      "id": "message_kind",
+      "label": "本次消息类型",
+      "kind": "decision",
+      "evidence": [
+        "scope"
+      ]
+    },
+    {
+      "id": "request_seen",
+      "label": "该退款请求键是否已受理",
+      "kind": "decision",
+      "evidence": [
+        "eligibility"
+      ]
+    },
+    {
+      "id": "return_existing",
+      "label": "返回原退款单状态与结果，不重复处理",
+      "kind": "end",
+      "evidence": [
+        "eligibility"
+      ]
+    },
+    {
+      "id": "eligible",
+      "label": "是否具备本次售后退款资格",
+      "kind": "decision",
+      "evidence": [
+        "eligibility"
+      ]
+    },
+    {
+      "id": "reject",
+      "label": "拒绝本次售后，不触发订单取消",
+      "kind": "end",
+      "evidence": [
+        "eligibility"
+      ]
+    },
+    {
+      "id": "limits",
+      "label": "申请数量、币种及金额是否均在可退范围",
+      "kind": "decision",
+      "evidence": [
+        "money"
+      ],
+      "details": [
+        "正整数数量且不超剩余可退数量",
+        "金额不超该数量实付分摊额及累计可退余额"
+      ]
+    },
+    {
+      "id": "create_reserve",
+      "label": "原子创建退款单并占用可退额度",
+      "kind": "process",
+      "evidence": [
+        "money"
+      ],
+      "details": [
+        "并发重验数量与金额；失败整体回滚",
+        "占用退款额度，不是库存预留",
+        "持久化唯一渠道请求号与2次额外动作预算"
+      ]
+    },
+    {
+      "id": "reserve_ok",
+      "label": "退款单与可退额度占用是否原子提交成功",
+      "kind": "decision",
+      "evidence": [
+        "money"
+      ]
+    },
+    {
+      "id": "return_required",
+      "label": "已允许的售后方案是否要求退货验收",
+      "kind": "decision",
+      "evidence": [
+        "inventory"
+      ]
+    },
+    {
+      "id": "receive",
+      "label": "等待并验收本次部分退货",
+      "kind": "process",
+      "evidence": [
+        "inventory"
+      ],
+      "details": [
+        "登记实收数量及可售/残损分类"
+      ]
+    },
+    {
+      "id": "receipt_match",
+      "label": "实收及分类数量是否与本次申请一致",
+      "kind": "decision",
+      "evidence": [
+        "inventory"
+      ]
+    },
+    {
+      "id": "inventory",
+      "label": "按实际验收结果登记库存",
+      "kind": "process",
+      "evidence": [
+        "inventory"
+      ],
+      "details": [
+        "可售实收数量入可用库存",
+        "残损数量入隔离库存",
+        "已发货预留已消耗，本次不释放预留"
+      ]
+    },
+    {
+      "id": "submit_channel",
+      "label": "使用原退款单唯一请求号提交渠道",
+      "kind": "process",
+      "evidence": [
+        "channels"
+      ],
+      "details": [
+        "初次提交或明确允许的同号重试",
+        "不新建第二笔渠道退款"
+      ]
+    },
+    {
+      "id": "channel_state",
+      "label": "原请求的渠道结果状态",
+      "kind": "decision",
+      "evidence": [
+        "channels"
+      ]
+    },
+    {
+      "id": "action_budget",
+      "label": "状态与剩余额外动作预算是否允许继续",
+      "kind": "decision",
+      "evidence": [
+        "channels"
+      ],
+      "details": [
+        "每次查询/同号重试前原子扣预算",
+        "初次提交之外合计最多2次"
+      ]
+    },
+    {
+      "id": "query_channel",
+      "label": "查询原渠道请求，不重新发款",
+      "kind": "process",
+      "evidence": [
+        "channels"
+      ]
+    },
+    {
+      "id": "query_state",
+      "label": "原请求查询结果",
+      "kind": "decision",
+      "evidence": [
+        "channels"
+      ]
+    },
+    {
+      "id": "lookup_callback",
+      "label": "按渠道请求号加载原退款单及状态",
+      "kind": "process",
+      "evidence": [
+        "idempotency"
+      ]
+    },
+    {
+      "id": "callback_route",
+      "label": "通知匹配与原退款单当前状态",
+      "kind": "decision",
+      "evidence": [
+        "idempotency"
+      ]
+    },
+    {
+      "id": "ledger_seen",
+      "label": "该退款单与渠道退款号是否已成功入账",
+      "kind": "decision",
+      "evidence": [
+        "idempotency"
+      ],
+      "details": [
+        "不能只按通知消息ID去重"
+      ]
+    },
+    {
+      "id": "apply_result",
+      "label": "原子登记成功并将占用转为已退款",
+      "kind": "process",
+      "evidence": [
+        "idempotency"
+      ],
+      "details": [
+        "唯一键：退款单＋渠道退款号",
+        "成功数量/金额仅累加一次",
+        "并发冲突读取原结果，不重复入账"
+      ]
+    },
+    {
+      "id": "done",
+      "label": "返回退款完成结果，原订单不作业务取消",
+      "kind": "end",
+      "evidence": [
+        "idempotency"
+      ]
+    },
+    {
+      "id": "manual",
+      "label": "转人工核对，保留占用，不自动补发",
+      "kind": "end",
+      "evidence": [
+        "channels"
+      ],
+      "details": [
+        "未知不判失败或成功",
+        "人工决定结单及退款额度释放",
+        "不自动释放库存预留"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "f01",
+      "from": "start",
+      "to": "message_kind",
+      "kind": "flow",
+      "label": "识别消息，不把通知当新申请",
+      "evidence": [
+        "scope"
+      ]
+    },
+    {
+      "id": "f02",
+      "from": "message_kind",
+      "to": "request_seen",
+      "kind": "flow",
+      "label": "售后退款申请",
+      "evidence": [
+        "scope"
+      ]
+    },
+    {
+      "id": "f03",
+      "from": "message_kind",
+      "to": "lookup_callback",
+      "kind": "flow",
+      "label": "原退款单的渠道回执/异步通知",
+      "evidence": [
+        "scope"
+      ]
+    },
+    {
+      "id": "f04",
+      "from": "request_seen",
+      "to": "return_existing",
+      "kind": "flow",
+      "label": "是：同请求键已受理，返回原单",
+      "evidence": [
+        "eligibility"
+      ]
+    },
+    {
+      "id": "f05",
+      "from": "request_seen",
+      "to": "eligible",
+      "kind": "flow",
+      "label": "否：新的售后退款申请",
+      "evidence": [
+        "eligibility"
+      ]
+    },
+    {
+      "id": "f06",
+      "from": "eligible",
+      "to": "limits",
+      "kind": "flow",
+      "label": "是：已支付已发货、售后期内且方案允许",
+      "evidence": [
+        "eligibility"
+      ]
+    },
+    {
+      "id": "f07",
+      "from": "eligible",
+      "to": "reject",
+      "kind": "flow",
+      "label": "否：未满足资格，不改走订单取消",
+      "evidence": [
+        "eligibility"
+      ]
+    },
+    {
+      "id": "f08",
+      "from": "limits",
+      "to": "create_reserve",
+      "kind": "flow",
+      "label": "是：数量、币种、分摊额与累计余额均合法",
+      "evidence": [
+        "money"
+      ]
+    },
+    {
+      "id": "f09",
+      "from": "limits",
+      "to": "reject",
+      "kind": "flow",
+      "label": "否：超数量、超金额、币种不同或非正数",
+      "evidence": [
+        "money"
+      ]
+    },
+    {
+      "id": "f10",
+      "from": "create_reserve",
+      "to": "reserve_ok",
+      "kind": "flow",
+      "label": "事务重验并发可退余额并提交",
+      "evidence": [
+        "money"
+      ]
+    },
+    {
+      "id": "f11",
+      "from": "reserve_ok",
+      "to": "return_required",
+      "kind": "flow",
+      "label": "是：退款单与占用同时成功",
+      "evidence": [
+        "money"
+      ]
+    },
+    {
+      "id": "f12",
+      "from": "reserve_ok",
+      "to": "reject",
+      "kind": "flow",
+      "label": "否：并发余额不足或提交失败，整体回滚",
+      "evidence": [
+        "money"
+      ]
+    },
+    {
+      "id": "f13",
+      "from": "return_required",
+      "to": "receive",
+      "kind": "flow",
+      "label": "是：需退货后才可申请渠道退款",
+      "evidence": [
+        "inventory"
+      ]
+    },
+    {
+      "id": "f14",
+      "from": "return_required",
+      "to": "submit_channel",
+      "kind": "flow",
+      "label": "否：允许仅退款，不改库存",
+      "evidence": [
+        "inventory"
+      ]
+    },
+    {
+      "id": "f15",
+      "from": "receive",
+      "to": "receipt_match",
+      "kind": "flow",
+      "label": "取得本次实收与分类记录",
+      "evidence": [
+        "inventory"
+      ]
+    },
+    {
+      "id": "f16",
+      "from": "receipt_match",
+      "to": "inventory",
+      "kind": "flow",
+      "label": "是：实收等于申请且分类合计一致",
+      "evidence": [
+        "inventory"
+      ]
+    },
+    {
+      "id": "f17",
+      "from": "receipt_match",
+      "to": "manual",
+      "kind": "flow",
+      "label": "否或验收未定：人工核对，不按申请量入库",
+      "evidence": [
+        "inventory"
+      ]
+    },
+    {
+      "id": "f18",
+      "from": "inventory",
+      "to": "submit_channel",
+      "kind": "flow",
+      "label": "库存按实收登记后继续；不释放原预留",
+      "evidence": [
+        "inventory"
+      ]
+    },
+    {
+      "id": "f19",
+      "from": "submit_channel",
+      "to": "channel_state",
+      "kind": "flow",
+      "label": "接收原请求结果；超时保持未知",
+      "evidence": [
+        "channels"
+      ]
+    },
+    {
+      "id": "f20",
+      "from": "channel_state",
+      "to": "ledger_seen",
+      "kind": "flow",
+      "label": "明确成功：进入成功入账幂等检查",
+      "evidence": [
+        "channels"
+      ]
+    },
+    {
+      "id": "f21",
+      "from": "channel_state",
+      "to": "action_budget",
+      "kind": "flow",
+      "label": "明确失败：保留渠道可重试性",
+      "evidence": [
+        "channels"
+      ]
+    },
+    {
+      "id": "f22",
+      "from": "channel_state",
+      "to": "action_budget",
+      "kind": "flow",
+      "label": "未知或超时：只允许查询原请求",
+      "evidence": [
+        "channels"
+      ]
+    },
+    {
+      "id": "f23",
+      "from": "action_budget",
+      "to": "query_channel",
+      "kind": "flow",
+      "label": "结果未知且预算大于0：扣1次后查询",
+      "evidence": [
+        "channels"
+      ]
+    },
+    {
+      "id": "f24",
+      "from": "action_budget",
+      "to": "submit_channel",
+      "kind": "flow",
+      "label": "明确可重试失败且预算大于0：扣1次后同号重试",
+      "evidence": [
+        "channels"
+      ]
+    },
+    {
+      "id": "f25",
+      "from": "action_budget",
+      "to": "manual",
+      "kind": "flow",
+      "label": "预算耗尽或明确不可重试：交人工，不自动补发",
+      "evidence": [
+        "channels"
+      ]
+    },
+    {
+      "id": "f26",
+      "from": "query_channel",
+      "to": "query_state",
+      "kind": "flow",
+      "label": "读取原请求渠道查询结果",
+      "evidence": [
+        "channels"
+      ]
+    },
+    {
+      "id": "f27",
+      "from": "query_state",
+      "to": "ledger_seen",
+      "kind": "flow",
+      "label": "查询明确成功：进入成功入账检查",
+      "evidence": [
+        "channels"
+      ]
+    },
+    {
+      "id": "f28",
+      "from": "query_state",
+      "to": "action_budget",
+      "kind": "flow",
+      "label": "查询明确失败：按渠道可重试性再判断",
+      "evidence": [
+        "channels"
+      ]
+    },
+    {
+      "id": "f29",
+      "from": "query_state",
+      "to": "action_budget",
+      "kind": "flow",
+      "label": "查询仍未知：只可继续查询或转人工",
+      "evidence": [
+        "channels"
+      ]
+    },
+    {
+      "id": "f30",
+      "from": "lookup_callback",
+      "to": "callback_route",
+      "kind": "flow",
+      "label": "核对唯一映射及持久化退款状态",
+      "evidence": [
+        "idempotency"
+      ]
+    },
+    {
+      "id": "f31",
+      "from": "callback_route",
+      "to": "done",
+      "kind": "flow",
+      "label": "原退款已成功：忽略重复或迟到失败，不回退",
+      "evidence": [
+        "idempotency"
+      ]
+    },
+    {
+      "id": "f32",
+      "from": "callback_route",
+      "to": "channel_state",
+      "kind": "flow",
+      "label": "唯一匹配且仍待渠道结果：处理原单通知",
+      "evidence": [
+        "idempotency"
+      ]
+    },
+    {
+      "id": "f33",
+      "from": "callback_route",
+      "to": "manual",
+      "kind": "flow",
+      "label": "未匹配、映射歧义或已人工接管：人工核对",
+      "evidence": [
+        "idempotency"
+      ]
+    },
+    {
+      "id": "f34",
+      "from": "ledger_seen",
+      "to": "done",
+      "kind": "flow",
+      "label": "是：重复成功通知，返回原结果不累加",
+      "evidence": [
+        "idempotency"
+      ]
+    },
+    {
+      "id": "f35",
+      "from": "ledger_seen",
+      "to": "apply_result",
+      "kind": "flow",
+      "label": "否：按唯一键与状态原子提交",
+      "evidence": [
+        "idempotency"
+      ]
+    },
+    {
+      "id": "f36",
+      "from": "apply_result",
+      "to": "done",
+      "kind": "flow",
+      "label": "成功或并发唯一键冲突读到原成功结果",
+      "evidence": [
+        "idempotency"
+      ]
+    }
+  ],
+  "groups": [],
+  "composition": {
+    "density": "high",
+    "focus": [
+      "limits",
+      "apply_result"
+    ],
+    "direction": "DOWN",
+    "readingWidth": 6000,
+    "minFontSize": 12
+  },
+  "lockText": [
+    "识别消息，不把通知当新申请",
+    "售后退款申请",
+    "原退款单的渠道回执/异步通知",
+    "是：同请求键已受理，返回原单",
+    "否：新的售后退款申请",
+    "是：已支付已发货、售后期内且方案允许",
+    "否：未满足资格，不改走订单取消",
+    "是：数量、币种、分摊额与累计余额均合法",
+    "否：超数量、超金额、币种不同或非正数",
+    "事务重验并发可退余额并提交",
+    "是：退款单与占用同时成功",
+    "否：并发余额不足或提交失败，整体回滚",
+    "是：需退货后才可申请渠道退款",
+    "否：允许仅退款，不改库存",
+    "取得本次实收与分类记录",
+    "是：实收等于申请且分类合计一致",
+    "否或验收未定：人工核对，不按申请量入库",
+    "库存按实收登记后继续；不释放原预留",
+    "接收原请求结果；超时保持未知",
+    "明确成功：进入成功入账幂等检查",
+    "明确失败：保留渠道可重试性",
+    "未知或超时：只允许查询原请求",
+    "结果未知且预算大于0：扣1次后查询",
+    "明确可重试失败且预算大于0：扣1次后同号重试",
+    "预算耗尽或明确不可重试：交人工，不自动补发",
+    "读取原请求渠道查询结果",
+    "查询明确成功：进入成功入账检查",
+    "查询明确失败：按渠道可重试性再判断",
+    "查询仍未知：只可继续查询或转人工",
+    "核对唯一映射及持久化退款状态",
+    "原退款已成功：忽略重复或迟到失败，不回退",
+    "唯一匹配且仍待渠道结果：处理原单通知",
+    "未匹配、映射歧义或已人工接管：人工核对",
+    "是：重复成功通知，返回原结果不累加",
+    "否：按唯一键与状态原子提交",
+    "成功或并发唯一键冲突读到原成功结果",
+    "本次消息类型",
+    "该退款请求键是否已受理",
+    "是否具备本次售后退款资格",
+    "申请数量、币种及金额是否均在可退范围",
+    "退款单与可退额度占用是否原子提交成功",
+    "已允许的售后方案是否要求退货验收",
+    "实收及分类数量是否与本次申请一致",
+    "原请求的渠道结果状态",
+    "状态与剩余额外动作预算是否允许继续",
+    "原请求查询结果",
+    "通知匹配与原退款单当前状态",
+    "该退款单与渠道退款号是否已成功入账"
+  ]
+}

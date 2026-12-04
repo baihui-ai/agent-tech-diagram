@@ -1,0 +1,16 @@
+import{isDeepStrictEqual}from'node:util';
+const normalize=text=>String(text).replace(/\s+/g,'');
+const uniqueIds=items=>Array.isArray(items)&&items.every(v=>v&&typeof v.id==='string')&&new Set(items.map(v=>v.id)).size===items.length;
+const sameIds=(actual,expected)=>uniqueIds(actual)&&uniqueIds(expected)&&actual.length===expected.length&&expected.every(v=>actual.some(a=>a.id===v.id));
+const sameObjects=(actual,expected)=>sameIds(actual,expected)&&expected.every(v=>isDeepStrictEqual(actual.find(a=>a.id===v.id),v));
+/** Immutable source-bound entry labels, never candidate-declared expected text. */
+export function createRouteContentGuard(model,geometry,{edgeText}={}){
+ if(typeof edgeText!=='function')throw new TypeError('Route content guard requires original edgeText');
+ const source=structuredClone(model),placed=structuredClone(geometry),labels=new Map((source.edges??[]).map(e=>[e.id,normalize(edgeText(structuredClone(e),structuredClone(source))??'')])),byId=new Map((source.edges??[]).map(e=>[e.id,e])),unchanged=()=>isDeepStrictEqual(model,source)&&isDeepStrictEqual(geometry,placed);
+ const ownerMatches=edge=>{const original=byId.get(edge?.id);return Boolean(original)&&!['from','to','fromField','toField','fromPort','toPort'].some(k=>Object.hasOwn(edge,k)&&edge[k]!==original[k]);};
+ const textMatches=edge=>{if(!byId.has(edge?.id))return false;const actual=edge.labels??[],expected=labels.get(edge.id);if(!Array.isArray(actual))return false;return expected?actual.length===1&&normalize(actual[0]?.text)===expected&&(source.composition?.fontProfile!=='ppt-readable'||(actual[0]?.size??12)===12):actual.length===0;};
+ const entrySeedsValid=uniqueIds(placed.edges)&&placed.edges.every(edge=>ownerMatches(edge)&&Array.isArray(edge.labels)&&(edge.labels.length===0||textMatches(edge))),entryValid=uniqueIds(source.nodes)&&uniqueIds(source.groups)&&uniqueIds(source.edges)&&sameIds(placed.nodes,source.nodes)&&sameIds(placed.groups,source.groups)&&entrySeedsValid;
+ const trustedEntryLabelIds=Object.freeze(entrySeedsValid?placed.edges.filter(edge=>labels.get(edge.id)&&textMatches(edge)).map(edge=>edge.id):[]),matchesEdgeContent=edge=>unchanged()&&ownerMatches(edge)&&textMatches(edge);
+ const inspect=candidate=>{const findings=[];if(!entryValid)findings.push('invalid-trusted-entry');if(!unchanged())findings.push('entry-model-or-geometry-mutated');if(!candidate||!sameObjects(candidate.nodes,placed.nodes))findings.push('node-content-or-metadata-changed');if(!candidate||!sameObjects(candidate.groups,placed.groups))findings.push('group-content-or-metadata-changed');if(!candidate||['width','height','kind'].some(k=>!isDeepStrictEqual(candidate[k],placed[k])))findings.push('placed-page-geometry-changed');if(!candidate||!sameIds(candidate.edges,source.edges))findings.push('edge-id-set-changed');else for(const edge of candidate.edges){if(!ownerMatches(edge))findings.push('edge-owner-changed:'+edge.id);if(!textMatches(edge))findings.push('edge-text-changed:'+edge.id);}return{ok:findings.length===0,findings};};
+ return Object.freeze({entryValid:entryValid&&unchanged(),entryUnchanged:unchanged,trustedEntryLabelIds,matchesEdgeContent,inspect,verify:candidate=>inspect(candidate).ok});
+}

@@ -1,0 +1,47 @@
+{
+  "name": "agent-tech-diagram",
+  "version": "1.12.0",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/baihui-ai/agent-tech-diagram#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/baihui-ai/agent-tech-diagram.git"
+  },
+  "bugs": {
+    "url": "https://github.com/baihui-ai/agent-tech-diagram/issues"
+  },
+  "description": "Deterministic SVG/PNG technical diagram engine and AI Agent Skill: AI extracts structured facts, deterministic code handles CJK word wrapping, orthogonal routing, browser DOM collision checks, and 18 diagram types across 12 themes.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "keywords": [
+    "ai-agent",
+    "agent-skill",
+    "diagram",
+    "svg",
+    "architecture",
+    "c4",
+    "uml",
+    "er-diagram",
+    "ddd",
+    "flowchart"
+  ],
+  "scripts": {
+    "preview": "node scripts/preview-styles.mjs",
+    "check": "node scripts/check-assets.mjs",
+    "diagram": "node scripts/diagram.mjs",
+    "evaluate": "node scripts/evaluate.mjs",
+    "test": "node scripts/test-all.mjs",
+    "test:quick": "node scripts/test-all.mjs --quick"
+  },
+  "dependencies": {
+    "elkjs": "0.12.2",
+    "libavoid-js": "0.5.0-beta.8",
+    "playwright": "1.65.1",
+    "z3-solver": "5.4.1"
+  },
+  "devDependencies": {
+    "js-tiktoken": "1.0.21"
+  }
+}

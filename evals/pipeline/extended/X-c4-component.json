@@ -1,0 +1,113 @@
+{
+  "version": 1,
+  "type": "c4",
+  "title": "X-c4-component",
+  "question": "完整保留明确的合成业务事实与图型符号",
+  "scope": "被放大的唯一容器：订单应用",
+  "sources": {
+    "facts": {
+      "text": "只放大订单应用容器。内部控制器调用订单服务，订单服务调用订单仓储，均为Java进程内调用。仓储用SQL访问容器外PostgreSQL数据库；数据库不是内部组件。",
+      "location": "independent-synthetic-fixture:X-c4-component"
+    }
+  },
+  "nodes": [
+    {
+      "id": "controller",
+      "label": "订单控制器",
+      "kind": "component",
+      "evidence": [
+        "facts"
+      ],
+      "description": "接收订单请求",
+      "technology": "Java",
+      "group": "app"
+    },
+    {
+      "id": "service",
+      "label": "订单服务",
+      "kind": "component",
+      "evidence": [
+        "facts"
+      ],
+      "description": "执行订单规则",
+      "technology": "Java",
+      "group": "app"
+    },
+    {
+      "id": "repo",
+      "label": "订单仓储",
+      "kind": "component",
+      "evidence": [
+        "facts"
+      ],
+      "description": "持久化订单",
+      "technology": "Java",
+      "group": "app"
+    },
+    {
+      "id": "db",
+      "label": "订单数据库",
+      "kind": "container",
+      "evidence": [
+        "facts"
+      ],
+      "description": "外部持久化容器",
+      "technology": "PostgreSQL",
+      "external": true
+    }
+  ],
+  "edges": [
+    {
+      "id": "cp1",
+      "to": "service",
+      "kind": "uses",
+      "label": "执行下单",
+      "evidence": [
+        "facts"
+      ],
+      "protocol": "in-process",
+      "from": "controller"
+    },
+    {
+      "id": "cp2",
+      "to": "repo",
+      "kind": "uses",
+      "label": "保存订单",
+      "evidence": [
+        "facts"
+      ],
+      "protocol": "in-process",
+      "from": "service"
+    },
+    {
+      "id": "cp3",
+      "to": "db",
+      "kind": "uses",
+      "label": "写入订单",
+      "evidence": [
+        "facts"
+      ],
+      "protocol": "SQL",
+      "from": "repo"
+    }
+  ],
+  "groups": [
+    {
+      "id": "app",
+      "label": "订单应用容器",
+      "evidence": [
+        "facts"
+      ]
+    }
+  ],
+  "composition": {
+    "density": "medium",
+    "focus": [
+      "controller"
+    ],
+    "direction": "RIGHT",
+    "readingWidth": 1800
+  },
+  "level": "component",
+  "boundary": "app"
+}

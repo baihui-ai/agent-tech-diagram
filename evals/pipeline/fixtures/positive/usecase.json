@@ -1,0 +1,80 @@
+{
+  "version": 1,
+  "type": "usecase",
+  "title": "usecase：独立显式测试输入",
+  "question": "准确表达测试原文中的对象、关系与约束",
+  "scope": "订单测试范围",
+  "sources": {
+    "s": {
+      "text": "客户在订单系统外，关联提交订单用例；提交订单包含核验库存用例，两用例均在订单系统内。无时间顺序语义。",
+      "location": "independent-synthetic-fixture:usecase"
+    }
+  },
+  "nodes": [
+    {
+      "id": "customer",
+      "label": "客户",
+      "kind": "actor",
+      "evidence": [
+        "s"
+      ]
+    },
+    {
+      "id": "submit",
+      "label": "提交订单",
+      "kind": "usecase",
+      "evidence": [
+        "s"
+      ],
+      "group": "system"
+    },
+    {
+      "id": "check",
+      "label": "核验库存",
+      "kind": "usecase",
+      "evidence": [
+        "s"
+      ],
+      "group": "system"
+    }
+  ],
+  "edges": [
+    {
+      "id": "uc1",
+      "from": "customer",
+      "to": "submit",
+      "kind": "association",
+      "label": "参与",
+      "evidence": [
+        "s"
+      ]
+    },
+    {
+      "id": "uc2",
+      "from": "submit",
+      "to": "check",
+      "kind": "include",
+      "label": "包含",
+      "evidence": [
+        "s"
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "id": "system",
+      "label": "订单系统",
+      "evidence": [
+        "s"
+      ]
+    }
+  ],
+  "composition": {
+    "density": "medium",
+    "focus": [
+      "customer"
+    ],
+    "direction": "RIGHT",
+    "readingWidth": 1200
+  }
+}

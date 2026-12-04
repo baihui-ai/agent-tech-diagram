@@ -1,0 +1,110 @@
+{
+  "version": 1,
+  "type": "event-storming",
+  "title": "X-event-multi-nested",
+  "question": "完整保留明确的合成业务事实与图型符号",
+  "scope": "独立合成测试；不代表真实生产系统",
+  "sources": {
+    "facts": {
+      "text": "业务盘点根范围下包含订单领域与支付领域。订单领域的提交订单命令对应订单已提交和库存已预留两个事件；查询订单是查询，不产生事件。支付领域登记付款对应付款已登记。只盘点不画因果或时间关系。",
+      "location": "independent-synthetic-fixture:X-event-multi-nested"
+    }
+  },
+  "nodes": [
+    {
+      "id": "cmd",
+      "label": "提交订单",
+      "kind": "command",
+      "evidence": [
+        "facts"
+      ],
+      "group": "orders",
+      "pair": [
+        "submitted",
+        "reserved"
+      ]
+    },
+    {
+      "id": "submitted",
+      "label": "订单已提交",
+      "kind": "event",
+      "evidence": [
+        "facts"
+      ],
+      "group": "orders"
+    },
+    {
+      "id": "reserved",
+      "label": "库存已预留",
+      "kind": "event",
+      "evidence": [
+        "facts"
+      ],
+      "group": "orders"
+    },
+    {
+      "id": "query",
+      "label": "查询订单",
+      "kind": "query",
+      "evidence": [
+        "facts"
+      ],
+      "group": "orders"
+    },
+    {
+      "id": "pay",
+      "label": "登记付款",
+      "kind": "command",
+      "evidence": [
+        "facts"
+      ],
+      "group": "paydomain",
+      "pair": [
+        "paid"
+      ]
+    },
+    {
+      "id": "paid",
+      "label": "付款已登记",
+      "kind": "event",
+      "evidence": [
+        "facts"
+      ],
+      "group": "paydomain"
+    }
+  ],
+  "edges": [],
+  "groups": [
+    {
+      "id": "inventory",
+      "label": "业务盘点",
+      "evidence": [
+        "facts"
+      ]
+    },
+    {
+      "id": "orders",
+      "label": "订单领域",
+      "evidence": [
+        "facts"
+      ],
+      "parent": "inventory"
+    },
+    {
+      "id": "paydomain",
+      "label": "支付领域",
+      "evidence": [
+        "facts"
+      ],
+      "parent": "inventory"
+    }
+  ],
+  "composition": {
+    "density": "medium",
+    "focus": [
+      "cmd"
+    ],
+    "direction": "RIGHT",
+    "readingWidth": 1800
+  }
+}

@@ -1,0 +1,160 @@
+{
+  "version": 1,
+  "type": "sequence",
+  "title": "X-sequence-nested",
+  "question": "完整保留明确的合成业务事实与图型符号",
+  "scope": "独立合成测试；不代表真实生产系统",
+  "sources": {
+    "facts": {
+      "text": "客户同步提交申请。alt中有效分支含自调用校验、异步通知、接收返回与成功响应；无效分支仅拒绝响应。有效分支内部loop重试异步通知和接收返回，不跨分支。图中消息order1至6依次为提交申请、校验自己、发送通知、接收结果、成功响应、拒绝响应。",
+      "location": "independent-synthetic-fixture:X-sequence-nested"
+    }
+  },
+  "nodes": [
+    {
+      "id": "client",
+      "label": "客户",
+      "kind": "actor",
+      "evidence": [
+        "facts"
+      ],
+      "description": "提交申请"
+    },
+    {
+      "id": "app",
+      "label": "订单应用",
+      "kind": "participant",
+      "evidence": [
+        "facts"
+      ],
+      "description": "处理申请"
+    },
+    {
+      "id": "worker",
+      "label": "通知服务",
+      "kind": "participant",
+      "evidence": [
+        "facts"
+      ],
+      "description": "异步通知"
+    }
+  ],
+  "edges": [
+    {
+      "id": "s1",
+      "to": "app",
+      "kind": "sync",
+      "label": "提交申请",
+      "evidence": [
+        "facts"
+      ],
+      "order": 1,
+      "from": "client"
+    },
+    {
+      "id": "s2",
+      "to": "app",
+      "kind": "sync",
+      "label": "校验自己",
+      "evidence": [
+        "facts"
+      ],
+      "order": 2,
+      "from": "app"
+    },
+    {
+      "id": "s3",
+      "to": "worker",
+      "kind": "async",
+      "label": "发送通知",
+      "evidence": [
+        "facts"
+      ],
+      "order": 3,
+      "from": "app"
+    },
+    {
+      "id": "s4",
+      "to": "app",
+      "kind": "return",
+      "label": "接收结果",
+      "evidence": [
+        "facts"
+      ],
+      "order": 4,
+      "from": "worker"
+    },
+    {
+      "id": "s5",
+      "to": "client",
+      "kind": "return",
+      "label": "成功响应",
+      "evidence": [
+        "facts"
+      ],
+      "order": 5,
+      "from": "app"
+    },
+    {
+      "id": "s6",
+      "to": "client",
+      "kind": "return",
+      "label": "拒绝响应",
+      "evidence": [
+        "facts"
+      ],
+      "order": 6,
+      "from": "app"
+    }
+  ],
+  "groups": [],
+  "composition": {
+    "density": "medium",
+    "focus": [
+      "client"
+    ],
+    "direction": "RIGHT",
+    "readingWidth": 1800
+  },
+  "fragments": [
+    {
+      "id": "alt",
+      "label": "申请结果",
+      "kind": "alt",
+      "start": 2,
+      "end": 6,
+      "operands": [
+        {
+          "guard": "申请有效",
+          "start": 2,
+          "end": 5
+        },
+        {
+          "guard": "申请无效",
+          "start": 6,
+          "end": 6
+        }
+      ],
+      "evidence": [
+        "facts"
+      ]
+    },
+    {
+      "id": "loop",
+      "label": "通知重试",
+      "kind": "loop",
+      "start": 3,
+      "end": 4,
+      "operands": [
+        {
+          "guard": "仍需通知",
+          "start": 3,
+          "end": 4
+        }
+      ],
+      "evidence": [
+        "facts"
+      ]
+    }
+  ]
+}

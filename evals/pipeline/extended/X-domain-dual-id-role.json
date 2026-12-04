@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "type": "domain-model",
+  "title": "X-domain-dual-id-role",
+  "question": "保留明确分组以及多关系或合适自环的独立语义",
+  "scope": "独立合成事实，禁止由图型猜业务",
+  "sources": {
+    "facts": {
+      "text": "订单上下文包含订单聚合根Order和客户聚合根Customer。每订单恰有一个购买人和一个付款人，二者都用客户ID引用客户聚合：buyerId与payerId；一个客户可作为零至多订单的购买人，也可作为零至多订单的付款人。两种角色是不同关系，不合并。",
+      "location": "independent-synthetic-fixture:X-domain-dual-id-role"
+    }
+  },
+  "nodes": [
+    {
+      "id": "order",
+      "label": "Order",
+      "kind": "root",
+      "evidence": [
+        "facts"
+      ],
+      "group": "orders"
+    },
+    {
+      "id": "customer",
+      "label": "Customer",
+      "kind": "root",
+      "evidence": [
+        "facts"
+      ],
+      "group": "customers"
+    }
+  ],
+  "edges": [
+    {
+      "id": "buyer",
+      "from": "order",
+      "to": "customer",
+      "kind": "id-reference",
+      "label": "购买人",
+      "evidence": [
+        "facts"
+      ],
+      "reference": "buyerId",
+      "fromCard": "0..*",
+      "toCard": "1"
+    },
+    {
+      "id": "payer",
+      "from": "order",
+      "to": "customer",
+      "kind": "id-reference",
+      "label": "付款人",
+      "evidence": [
+        "facts"
+      ],
+      "reference": "payerId",
+      "fromCard": "0..*",
+      "toCard": "1"
+    }
+  ],
+  "groups": [
+    {
+      "id": "orders",
+      "label": "订单聚合",
+      "evidence": [
+        "facts"
+      ],
+      "kind": "aggregate"
+    },
+    {
+      "id": "customers",
+      "label": "客户聚合",
+      "evidence": [
+        "facts"
+      ],
+      "kind": "aggregate"
+    }
+  ],
+  "composition": {
+    "density": "medium",
+    "focus": [
+      "order"
+    ],
+    "direction": "DOWN",
+    "readingWidth": 3000
+  },
+  "context": "订单上下文"
+}

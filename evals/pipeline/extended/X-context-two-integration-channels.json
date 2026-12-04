@@ -1,0 +1,76 @@
+{
+  "version": 1,
+  "type": "context-map",
+  "title": "X-context-two-integration-channels",
+  "question": "保留明确分组以及多关系或合适自环的独立语义",
+  "scope": "独立合成事实，禁止由图型猜业务",
+  "sources": {
+    "facts": {
+      "text": "交易业务域内有订单核心上下文与对账支撑上下文。订单为上游，对账为下游；订单通过OHS开放只读查询服务，并另用Published-Language发布订单事件契约。两条是不同集成渠道，不合并，不把对账画成上游。",
+      "location": "independent-synthetic-fixture:X-context-two-integration-channels"
+    }
+  },
+  "nodes": [
+    {
+      "id": "orders",
+      "label": "订单上下文",
+      "kind": "core",
+      "evidence": [
+        "facts"
+      ],
+      "group": "trade",
+      "description": "订单事实的上游"
+    },
+    {
+      "id": "billing",
+      "label": "对账上下文",
+      "kind": "supporting",
+      "evidence": [
+        "facts"
+      ],
+      "group": "trade",
+      "description": "消费订单事实的下游"
+    }
+  ],
+  "edges": [
+    {
+      "id": "query",
+      "from": "orders",
+      "to": "billing",
+      "kind": "integration",
+      "label": "只读查询服务",
+      "evidence": [
+        "facts"
+      ],
+      "pattern": "OHS"
+    },
+    {
+      "id": "events",
+      "from": "orders",
+      "to": "billing",
+      "kind": "integration",
+      "label": "订单事件契约",
+      "evidence": [
+        "facts"
+      ],
+      "pattern": "Published-Language"
+    }
+  ],
+  "groups": [
+    {
+      "id": "trade",
+      "label": "交易业务域",
+      "evidence": [
+        "facts"
+      ]
+    }
+  ],
+  "composition": {
+    "density": "medium",
+    "focus": [
+      "orders"
+    ],
+    "direction": "DOWN",
+    "readingWidth": 3000
+  }
+}

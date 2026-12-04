@@ -1,0 +1,25 @@
+{
+  "scope": "Pinned corresponding-source provenance from official npm gitHead + exact generate.py ADAPTAGRAMS_VERSION; source-distribution inputs, not a business acceptance claim",
+  "sources": [
+    {
+      "package": "libavoid-js",
+      "version": "0.5.0-beta.8",
+      "repository": "Aksem/libavoid-js",
+      "commit": "679e4837b0fe8c3a9b9049481866b8b8d054d100",
+      "url": "https://codeload.github.com/Aksem/libavoid-js/tar.gz/679e4837b0fe8c3a9b9049481866b8b8d054d100",
+      "file": "libavoid-js-source.tar.gz",
+      "bytes": 2291270,
+      "sha256": "903d7f3b96ca6066734f60c0dbfecd0817e9cb7524b2046ebc12639c88ff9c7a"
+    },
+    {
+      "package": "adaptagrams/libavoid",
+      "version": "v1.0.9",
+      "repository": "Aksem/adaptagrams",
+      "commit": "4e6a54e11b9c5b8c6dc0226b404e29bb21eb20f7",
+      "url": "https://codeload.github.com/Aksem/adaptagrams/tar.gz/4e6a54e11b9c5b8c6dc0226b404e29bb21eb20f7",
+      "file": "adaptagrams-libavoid-source.tar.gz",
+      "bytes": 2294704,
+      "sha256": "e5ed89844575f96b3acc68216f8f828bc47c742399fc8ce94a2957e00f37e668"
+    }
+  ]
+}

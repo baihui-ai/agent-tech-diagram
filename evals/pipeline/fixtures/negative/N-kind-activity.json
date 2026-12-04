@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "type": "activity",
+  "title": "activity：独立显式测试输入",
+  "question": "准确表达测试原文中的对象、关系与约束",
+  "scope": "订单测试范围",
+  "sources": {
+    "s": {
+      "text": "客服泳道：开始→客服核验→结束。所有处理步骤属于客服。",
+      "location": "independent-synthetic-fixture:activity"
+    }
+  },
+  "nodes": [
+    {
+      "id": "start",
+      "label": "开始",
+      "kind": "made-up-kind",
+      "evidence": [
+        "s"
+      ]
+    },
+    {
+      "id": "check",
+      "label": "客服核验",
+      "kind": "process",
+      "evidence": [
+        "s"
+      ],
+      "group": "lane"
+    },
+    {
+      "id": "end",
+      "label": "结束",
+      "kind": "end",
+      "evidence": [
+        "s"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "a1",
+      "from": "start",
+      "to": "check",
+      "kind": "flow",
+      "label": "受理",
+      "evidence": [
+        "s"
+      ]
+    },
+    {
+      "id": "a2",
+      "from": "check",
+      "to": "end",
+      "kind": "flow",
+      "label": "核验完成",
+      "evidence": [
+        "s"
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "id": "lane",
+      "label": "客服",
+      "evidence": [
+        "s"
+      ]
+    }
+  ],
+  "composition": {
+    "density": "medium",
+    "focus": [
+      "start"
+    ],
+    "direction": "RIGHT",
+    "readingWidth": 1200
+  }
+}

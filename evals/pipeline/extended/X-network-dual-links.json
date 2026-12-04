@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "type": "network-topology",
+  "title": "X-network-dual-links",
+  "question": "保留明确分组以及多关系或合适自环的独立语义",
+  "scope": "独立合成事实，禁止由图型猜业务",
+  "sources": {
+    "facts": {
+      "text": "逻辑网络有边缘域网关10.0.0.1与应用域服务10.1.0.10。网关平时通过独立主链路HTTPS TCP/443单向访问该服务，主链路故障后通过备链路HTTPS TCP/8443访问同一服务。它们是同端点两条不同渠道，不是两个服务，也不推断实际可达。",
+      "location": "independent-synthetic-fixture:X-network-dual-links"
+    }
+  },
+  "nodes": [
+    {
+      "id": "gateway",
+      "label": "业务网关",
+      "kind": "router",
+      "evidence": [
+        "facts"
+      ],
+      "group": "edge",
+      "address": "10.0.0.1"
+    },
+    {
+      "id": "app",
+      "label": "业务服务",
+      "kind": "service",
+      "evidence": [
+        "facts"
+      ],
+      "group": "appzone",
+      "address": "10.1.0.10"
+    }
+  ],
+  "edges": [
+    {
+      "id": "primary",
+      "from": "gateway",
+      "to": "app",
+      "kind": "primary",
+      "label": "主链路正常访问",
+      "evidence": [
+        "facts"
+      ],
+      "protocol": "HTTPS",
+      "ports": "TCP/443",
+      "direction": "forward"
+    },
+    {
+      "id": "backup",
+      "from": "gateway",
+      "to": "app",
+      "kind": "backup",
+      "label": "主链路故障时启用",
+      "evidence": [
+        "facts"
+      ],
+      "protocol": "HTTPS",
+      "ports": "TCP/8443",
+      "direction": "forward"
+    }
+  ],
+  "groups": [
+    {
+      "id": "edge",
+      "label": "边缘域",
+      "evidence": [
+        "facts"
+      ]
+    },
+    {
+      "id": "appzone",
+      "label": "应用域",
+      "evidence": [
+        "facts"
+      ]
+    }
+  ],
+  "composition": {
+    "density": "medium",
+    "focus": [
+      "gateway"
+    ],
+    "direction": "DOWN",
+    "readingWidth": 3000
+  },
+  "topology": "logical"
+}

@@ -1,0 +1,121 @@
+{
+  "version": 1,
+  "type": "domain-model",
+  "title": "domain-model：独立显式测试输入",
+  "question": "准确表达测试原文中的对象、关系与约束",
+  "scope": "订单测试范围",
+  "sources": {
+    "s": {
+      "text": "订单上下文含订单聚合（Order订单为根，OrderLine订单项为实体，Money金额为值对象）与客户聚合（Customer客户为根）。订单1组合0..*订单项，订单1组合1金额；订单0..*通过customerId引用客户1。",
+      "location": "independent-synthetic-fixture:domain-model"
+    }
+  },
+  "nodes": [
+    {
+      "id": "order",
+      "label": "订单",
+      "kind": "root",
+      "evidence": [
+        "s"
+      ],
+      "english": "Order",
+      "group": "orders"
+    },
+    {
+      "id": "line",
+      "label": "订单项",
+      "kind": "entity",
+      "evidence": [
+        "s"
+      ],
+      "english": "OrderLine",
+      "group": "orders"
+    },
+    {
+      "id": "money",
+      "label": "金额",
+      "kind": "value-object",
+      "evidence": [
+        "s"
+      ],
+      "english": "Money",
+      "group": "orders"
+    },
+    {
+      "id": "customer",
+      "label": "客户",
+      "kind": "root",
+      "evidence": [
+        "s"
+      ],
+      "english": "Customer",
+      "group": "customers"
+    }
+  ],
+  "edges": [
+    {
+      "id": "d1",
+      "from": "order",
+      "to": "line",
+      "kind": "composition",
+      "label": "包含",
+      "evidence": [
+        "s"
+      ],
+      "fromCard": "1",
+      "toCard": "0..*"
+    },
+    {
+      "id": "d2",
+      "from": "order",
+      "to": "money",
+      "kind": "composition",
+      "label": "金额",
+      "evidence": [
+        "s"
+      ],
+      "fromCard": "1",
+      "toCard": "1"
+    },
+    {
+      "id": "d3",
+      "from": "order",
+      "to": "customer",
+      "kind": "association",
+      "label": "客户标识",
+      "evidence": [
+        "s"
+      ],
+      "fromCard": "0..*",
+      "toCard": "1",
+      "reference": "customerId"
+    }
+  ],
+  "groups": [
+    {
+      "id": "orders",
+      "label": "订单聚合",
+      "evidence": [
+        "s"
+      ],
+      "kind": "aggregate"
+    },
+    {
+      "id": "customers",
+      "label": "客户聚合",
+      "evidence": [
+        "s"
+      ],
+      "kind": "aggregate"
+    }
+  ],
+  "composition": {
+    "density": "medium",
+    "focus": [
+      "order"
+    ],
+    "direction": "RIGHT",
+    "readingWidth": 1200
+  },
+  "context": "订单上下文"
+}

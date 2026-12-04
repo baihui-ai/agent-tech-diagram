@@ -1,0 +1,9 @@
+import{typography}from'./typography.mjs';
+/** Presentation-only measured ER rows; original strings, sizes and DOM order remain intact. */
+export function compactErRows(m,n,box,tools,{fieldColumns=1}={}){
+ const t=typography(m);if(m.type!=='er'||!t.explicit||n.kind!=='table'||n.icon||n.technology||n.status||box.lines[0]?.role!=='name'||box.lines[1]?.text!=='[table]'||box.lines.slice(2).some(l=>l.role!=='field'))return box;
+ const [title,type,...fields]=box.lines,pad=t.paddingX,typeInset=Math.max(pad,20),badgeGap=8,badgeWidth=tools.textWidth(type.text,type.size),titleWidth=tools.textWidth(title.text,title.size,700);if(titleWidth+2*(typeInset+badgeWidth+badgeGap)>box.width)return box;
+ const columns=fieldColumns===2&&fields.length>1?2:1,gap=18,widths=Array.from({length:columns},(_,c)=>Math.max(0,...fields.filter((_,i)=>i%columns===c).map(l=>tools.textWidth(l.text,l.size)))),required=widths.reduce((a,b)=>a+b,0)+gap*(columns-1)+2*pad;if(required>box.width)return columns===2?compactErRows(m,n,box,tools,{fieldColumns:1}):box;
+ const width=Math.ceil(Math.max(required,titleWidth+2*(typeInset+badgeWidth+badgeGap))),titleY=t.paddingY+title.size/2,separatorY=t.paddingY+title.size+6,firstFieldY=separatorY+3+(fields[0]?.size??t.body)/2,step=t.body+t.nodeGap,positions=[{x:width/2,y:titleY,anchor:'middle'},{x:width-typeInset-badgeWidth,y:titleY,anchor:'start'},...fields.map((line,i)=>({x:pad+(i%columns?widths[0]+gap:0),y:firstFieldY+Math.floor(i/columns)*step,anchor:'start'}))],height=fields.length?firstFieldY+(Math.ceil(fields.length/columns)-1)*step+(fields.at(-1)?.size??t.body)/2+t.paddingY:separatorY+t.paddingY;
+ if(height>=box.height)return box;return{...box,width,contentWidth:width,height,contentHeight:height,inlineTypeHeader:{version:1,typeInset,positions,separatorY,fieldColumns:columns,...(columns===2?{fieldDividerX:pad+widths[0]+gap/2}:{}),originalHeight:box.height,savedHeight:box.height-height}};
+}

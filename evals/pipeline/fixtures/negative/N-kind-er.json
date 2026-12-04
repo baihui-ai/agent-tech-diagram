@@ -1,0 +1,79 @@
+{
+  "version": 1,
+  "type": "er",
+  "title": "er：独立显式测试输入",
+  "question": "准确表达测试原文中的对象、关系与约束",
+  "scope": "订单测试范围",
+  "sources": {
+    "s": {
+      "text": "Customer表PK为id:bigint，Order表PK为id:bigint，FK customer_id:bigint引用Customer.id；一个Customer可有零到多Order，一个Order属于一个Customer。",
+      "location": "independent-synthetic-fixture:er"
+    }
+  },
+  "nodes": [
+    {
+      "id": "customer",
+      "label": "Customer",
+      "kind": "made-up-kind",
+      "evidence": [
+        "s"
+      ],
+      "fields": [
+        {
+          "name": "id",
+          "type": "bigint",
+          "key": "PK"
+        }
+      ]
+    },
+    {
+      "id": "order",
+      "label": "Order",
+      "kind": "table",
+      "evidence": [
+        "s"
+      ],
+      "fields": [
+        {
+          "name": "id",
+          "type": "bigint",
+          "key": "PK"
+        },
+        {
+          "name": "customer_id",
+          "type": "bigint",
+          "key": "FK",
+          "references": {
+            "table": "customer",
+            "field": "id"
+          }
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "er1",
+      "from": "order",
+      "to": "customer",
+      "kind": "relationship",
+      "label": "拥有订单",
+      "evidence": [
+        "s"
+      ],
+      "fromCard": "0..*",
+      "toCard": "1",
+      "fromField": "customer_id",
+      "toField": "id"
+    }
+  ],
+  "groups": [],
+  "composition": {
+    "density": "medium",
+    "focus": [
+      "customer"
+    ],
+    "direction": "RIGHT",
+    "readingWidth": 1200
+  }
+}

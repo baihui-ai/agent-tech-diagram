@@ -1,0 +1,2903 @@
+{
+  "version": 1,
+  "default": "koala-orange",
+  "defaultOutfit": "cape",
+  "approved": true,
+  "upright": true,
+  "positionIndependent": true,
+  "styleIds": [
+    "minimal",
+    "claude",
+    "tech",
+    "animated",
+    "sticky",
+    "koala",
+    "sketch-orange",
+    "koala-orange",
+    "whiteboard",
+    "modern-cards",
+    "pastel",
+    "cloud"
+  ],
+  "poses": {
+    "thinking": {
+      "label": "思考",
+      "state": "thinking",
+      "outfit": "cape",
+      "sourceOutfit": "none",
+      "category": "work",
+      "origin": "existing-pose-reuse",
+      "semanticTags": [
+        "thinking",
+        "illustration-only"
+      ],
+      "capeEnabled": true,
+      "styles": {
+        "minimal": {
+          "file": "mascots/cape/minimal/thinking.svg",
+          "sha256": "67b172d7c085243039385202ca84f1a92541fa161d1fa2e2953bc15d985658d6",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#1F2328",
+            "accent": "#2563EB",
+            "background": "#FFFFFF"
+          }
+        },
+        "claude": {
+          "file": "mascots/cape/claude/thinking.svg",
+          "sha256": "098a1921cfdb555572eaf6b0a3aa8ed1ac0a490a84a6ea648131aa6baca6cd39",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#2B2118",
+            "accent": "#D97757",
+            "background": "#F5F1EA"
+          }
+        },
+        "tech": {
+          "file": "mascots/cape/tech/thinking.svg",
+          "sha256": "10eb8fe36ea0154a78982c9304c6e95cd6c17020f73776fecd6fe7c7052f2fe3",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#E6EDF3",
+            "accent": "#22D3EE",
+            "background": "#0D1117"
+          }
+        },
+        "animated": {
+          "file": "mascots/cape/animated/thinking.svg",
+          "sha256": "35800600f45e9c482edfeb704f3c18031baeeaa18c605e830abbbd02ff6a207e",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#1F2328",
+            "accent": "#2563EB",
+            "background": "#FFFFFF"
+          }
+        },
+        "sticky": {
+          "file": "mascots/cape/sticky/thinking.svg",
+          "sha256": "83c8b29ed21cbb26edce132860f456176ff76570c7eb4fe10134198666a35574",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#343A40",
+            "accent": "#B08C00",
+            "background": "#FFFFFF"
+          }
+        },
+        "koala": {
+          "file": "mascots/cape/koala/thinking.svg",
+          "sha256": "18d9ab81b0b392d0ce78dc2355032245af21e2d854ea9d1d5c5491394fe4a5f1",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#111111",
+            "accent": "#FF6A00",
+            "background": "#FFFFFF"
+          }
+        },
+        "sketch-orange": {
+          "file": "mascots/cape/sketch-orange/thinking.svg",
+          "sha256": "9c823bb1a92826bb0de62d35266f6619d8b3945b75fad77a6c3586d9ea9d19a0",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#111111",
+            "accent": "#F04A2A",
+            "background": "#FFFFFF"
+          }
+        },
+        "koala-orange": {
+          "file": "mascots/cape/koala-orange/thinking.svg",
+          "sha256": "af2c3cc46492175aeb52b9b00199b4017089329c0686406137b0bab18b4175cb",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#111111",
+            "accent": "#FF6A00",
+            "background": "#FFFFFF"
+          }
+        },
+        "whiteboard": {
+          "file": "mascots/cape/whiteboard/thinking.svg",
+          "sha256": "e3bfd3354f4db523adbef7345f1d69cd2f68139b881213b889a8d4c1cde456e7",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#111111",
+            "accent": "#C44732",
+            "background": "#FFFFFF"
+          }
+        },
+        "modern-cards": {
+          "file": "mascots/cape/modern-cards/thinking.svg",
+          "sha256": "62834e2726ea2b88cb511cc8581343090024659bd5d1ad131f7213658e658ef7",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#24334A",
+            "accent": "#4C6EF5",
+            "background": "#F7F9FC"
+          }
+        },
+        "pastel": {
+          "file": "mascots/cape/pastel/thinking.svg",
+          "sha256": "04c74c466e905d6812547b097f80bd3b7eede11d6193a889436b2737bd0de14f",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#263238",
+            "accent": "#486D88",
+            "background": "#FFFFFF"
+          }
+        },
+        "cloud": {
+          "file": "mascots/cape/cloud/thinking.svg",
+          "sha256": "37a339b901a81cf295720b47ec238e091d35043a9dfd131136c84e16e4dd1177",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#1F2937",
+            "accent": "#1473E6",
+            "background": "#FFFFFF"
+          }
+        }
+      }
+    },
+    "explaining": {
+      "label": "讲解",
+      "state": "explaining",
+      "outfit": "cape",
+      "sourceOutfit": "none",
+      "category": "work",
+      "origin": "existing-pose-reuse",
+      "semanticTags": [
+        "explaining",
+        "illustration-only"
+      ],
+      "capeEnabled": true,
+      "styles": {
+        "minimal": {
+          "file": "mascots/cape/minimal/explaining.svg",
+          "sha256": "18a4f9c394fb55a1838378b25b8cbd49ee60a9c375bb6964737cea37915346ae",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#1F2328",
+            "accent": "#2563EB",
+            "background": "#FFFFFF"
+          }
+        },
+        "claude": {
+          "file": "mascots/cape/claude/explaining.svg",
+          "sha256": "e1318782b691c5c9b923a70e014c89a23204b1d321321a8e1a1e0d5d3ee6fade",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#2B2118",
+            "accent": "#D97757",
+            "background": "#F5F1EA"
+          }
+        },
+        "tech": {
+          "file": "mascots/cape/tech/explaining.svg",
+          "sha256": "dc61433e963a7c7c2b18768243a7c940f249fb9d4607a92c6d8a294887c3a97d",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#E6EDF3",
+            "accent": "#22D3EE",
+            "background": "#0D1117"
+          }
+        },
+        "animated": {
+          "file": "mascots/cape/animated/explaining.svg",
+          "sha256": "47c4a807cddfb671e03f5e373a15ac70f2f9f45d5106af154b193b1814f9af3c",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#1F2328",
+            "accent": "#2563EB",
+            "background": "#FFFFFF"
+          }
+        },
+        "sticky": {
+          "file": "mascots/cape/sticky/explaining.svg",
+          "sha256": "55b211dc349700476ab8ec512d9c6bc555ba6f23cdb05ee26f522a0284b57067",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#343A40",
+            "accent": "#B08C00",
+            "background": "#FFFFFF"
+          }
+        },
+        "koala": {
+          "file": "mascots/cape/koala/explaining.svg",
+          "sha256": "a8afc7bfc0f057ebef0f578fe61565ce15e9d38e43c4f0d891d0d3cba80dc716",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#111111",
+            "accent": "#FF6A00",
+            "background": "#FFFFFF"
+          }
+        },
+        "sketch-orange": {
+          "file": "mascots/cape/sketch-orange/explaining.svg",
+          "sha256": "4f6c9b2c40b3a266f09fee7d518383650205d96949421c69b0fd857bae2843ca",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#111111",
+            "accent": "#F04A2A",
+            "background": "#FFFFFF"
+          }
+        },
+        "koala-orange": {
+          "file": "mascots/cape/koala-orange/explaining.svg",
+          "sha256": "04ea6c8ad561ace27ab3bef595c854ca5852f1314dd37067a50b1fe56aa8d07d",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#111111",
+            "accent": "#FF6A00",
+            "background": "#FFFFFF"
+          }
+        },
+        "whiteboard": {
+          "file": "mascots/cape/whiteboard/explaining.svg",
+          "sha256": "3960e78c0665958e751722e3f29b3d69af963ad2c91e6f9a32fcc20a52417bfb",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#111111",
+            "accent": "#C44732",
+            "background": "#FFFFFF"
+          }
+        },
+        "modern-cards": {
+          "file": "mascots/cape/modern-cards/explaining.svg",
+          "sha256": "7a1c1bfcf237112dbaa77ab794f7d775a63d4c583c93f2054c36ecb9e37cf95d",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#24334A",
+            "accent": "#4C6EF5",
+            "background": "#F7F9FC"
+          }
+        },
+        "pastel": {
+          "file": "mascots/cape/pastel/explaining.svg",
+          "sha256": "3c5909dc6c6f3564ad10ee931de745b12a565ab3254e8b5dd16816189b60e594",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#263238",
+            "accent": "#486D88",
+            "background": "#FFFFFF"
+          }
+        },
+        "cloud": {
+          "file": "mascots/cape/cloud/explaining.svg",
+          "sha256": "55c4e18d3e75e83e90efce9734604ac08f7fcd853fc083296aede0665c41fc13",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#1F2937",
+            "accent": "#1473E6",
+            "background": "#FFFFFF"
+          }
+        }
+      }
+    },
+    "checking": {
+      "label": "检查",
+      "state": "checking",
+      "outfit": "cape",
+      "sourceOutfit": "none",
+      "category": "work",
+      "origin": "existing-pose-reuse",
+      "semanticTags": [
+        "checking",
+        "illustration-only"
+      ],
+      "capeEnabled": true,
+      "styles": {
+        "minimal": {
+          "file": "mascots/cape/minimal/checking.svg",
+          "sha256": "dccf828df9b2766115c13123548e9aad3e9a6046c1afc265dae3825db9735841",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#1F2328",
+            "accent": "#2563EB",
+            "background": "#FFFFFF"
+          }
+        },
+        "claude": {
+          "file": "mascots/cape/claude/checking.svg",
+          "sha256": "d923a0beae6c405c8d469affdcb972ea35ce8eff24690ca6a7d72923f69dbae8",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#2B2118",
+            "accent": "#D97757",
+            "background": "#F5F1EA"
+          }
+        },
+        "tech": {
+          "file": "mascots/cape/tech/checking.svg",
+          "sha256": "1778854eae0be027d63cf9b98f0309c2dc0353b70d5686479f6c8386de230695",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#E6EDF3",
+            "accent": "#22D3EE",
+            "background": "#0D1117"
+          }
+        },
+        "animated": {
+          "file": "mascots/cape/animated/checking.svg",
+          "sha256": "f93d9747aeb83bd326f94930697ada56da423cdca118c8615c7d631e93139110",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#1F2328",
+            "accent": "#2563EB",
+            "background": "#FFFFFF"
+          }
+        },
+        "sticky": {
+          "file": "mascots/cape/sticky/checking.svg",
+          "sha256": "2a98513996fbcfee36b36c0e6923710c181d8c56cdaf7db5329ee1b1fb2c659a",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#343A40",
+            "accent": "#B08C00",
+            "background": "#FFFFFF"
+          }
+        },
+        "koala": {
+          "file": "mascots/cape/koala/checking.svg",
+          "sha256": "9ce8b0e896efc49ae4165594911da7ba9fdc418aa86fa6eb44ed0fdf592024bb",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#111111",
+            "accent": "#FF6A00",
+            "background": "#FFFFFF"
+          }
+        },
+        "sketch-orange": {
+          "file": "mascots/cape/sketch-orange/checking.svg",
+          "sha256": "e295960a685078a61bf4593b313c6e7d26335d1252b57f3b0b3cebd205eafede",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#111111",
+            "accent": "#F04A2A",
+            "background": "#FFFFFF"
+          }
+        },
+        "koala-orange": {
+          "file": "mascots/cape/koala-orange/checking.svg",
+          "sha256": "65347bf352ea9ac853877666cd13b0bc2afaa6bd430fc970b64def4e0af0e6fa",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#111111",
+            "accent": "#FF6A00",
+            "background": "#FFFFFF"
+          }
+        },
+        "whiteboard": {
+          "file": "mascots/cape/whiteboard/checking.svg",
+          "sha256": "b745d076d69601e8f67e502127e187020072bcfb1abfa00e3eb1d42f969ea358",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#111111",
+            "accent": "#C44732",
+            "background": "#FFFFFF"
+          }
+        },
+        "modern-cards": {
+          "file": "mascots/cape/modern-cards/checking.svg",
+          "sha256": "b8ebb74668fcd3a42b6f597d34908568474f1681c26926d8cd7de893dc8585f9",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#24334A",
+            "accent": "#4C6EF5",
+            "background": "#F7F9FC"
+          }
+        },
+        "pastel": {
+          "file": "mascots/cape/pastel/checking.svg",
+          "sha256": "a0ff8e7a60543706f9d33f5340437f078ac9f3bf76c697461aabc01afea2bbdf",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#263238",
+            "accent": "#486D88",
+            "background": "#FFFFFF"
+          }
+        },
+        "cloud": {
+          "file": "mascots/cape/cloud/checking.svg",
+          "sha256": "4ee757df86f5562af1c48cbfc2c95e18651ab70791105998297b2731150b6fae",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#1F2937",
+            "accent": "#1473E6",
+            "background": "#FFFFFF"
+          }
+        }
+      }
+    },
+    "waiting": {
+      "label": "等待",
+      "state": "waiting",
+      "outfit": "cape",
+      "sourceOutfit": "none",
+      "category": "work",
+      "origin": "existing-pose-reuse",
+      "semanticTags": [
+        "waiting",
+        "illustration-only"
+      ],
+      "capeEnabled": true,
+      "styles": {
+        "minimal": {
+          "file": "mascots/cape/minimal/waiting.svg",
+          "sha256": "6b631609df6ffb2ac0e70e0c8bb08321d57ec663a080175e62a1b0bf323779e3",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#1F2328",
+            "accent": "#2563EB",
+            "background": "#FFFFFF"
+          }
+        },
+        "claude": {
+          "file": "mascots/cape/claude/waiting.svg",
+          "sha256": "67d5744b0b4d061b35b828660aa4c75c44e3ff81e19ad0be76ee071c8ecac8c5",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#2B2118",
+            "accent": "#D97757",
+            "background": "#F5F1EA"
+          }
+        },
+        "tech": {
+          "file": "mascots/cape/tech/waiting.svg",
+          "sha256": "fb4e3ee88db7189de47535023a9108cdcd87c49c5ef0e59da3879aa405bbc43a",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#E6EDF3",
+            "accent": "#22D3EE",
+            "background": "#0D1117"
+          }
+        },
+        "animated": {
+          "file": "mascots/cape/animated/waiting.svg",
+          "sha256": "fadeab44a3845b76b077611a8f4871323cd91370465684409c6c35cdaec2cf55",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#1F2328",
+            "accent": "#2563EB",
+            "background": "#FFFFFF"
+          }
+        },
+        "sticky": {
+          "file": "mascots/cape/sticky/waiting.svg",
+          "sha256": "c7311dd6cb1d7777b36b4bc496d24234a345c953238f3e9204609fd3863d5132",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#343A40",
+            "accent": "#B08C00",
+            "background": "#FFFFFF"
+          }
+        },
+        "koala": {
+          "file": "mascots/cape/koala/waiting.svg",
+          "sha256": "1a27d0fb5fd5fb161a1d3947906e42e3503f16e7d85e392aee8012e91bee33b2",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#111111",
+            "accent": "#FF6A00",
+            "background": "#FFFFFF"
+          }
+        },
+        "sketch-orange": {
+          "file": "mascots/cape/sketch-orange/waiting.svg",
+          "sha256": "1c59a10d50ae362e1a2dc23b66fceecd242a84c70f192a0d94ead9c0ab96ca5c",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#111111",
+            "accent": "#F04A2A",
+            "background": "#FFFFFF"
+          }
+        },
+        "koala-orange": {
+          "file": "mascots/cape/koala-orange/waiting.svg",
+          "sha256": "b2187386d786c32a312bacb6000fe4f7f06dabf02949ea35e5ccc0632b416839",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#111111",
+            "accent": "#FF6A00",
+            "background": "#FFFFFF"
+          }
+        },
+        "whiteboard": {
+          "file": "mascots/cape/whiteboard/waiting.svg",
+          "sha256": "57a639ad653258479023a0cb563f05e4e8719b4ce4f4e9821f7838f8e5d4c4e3",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#111111",
+            "accent": "#C44732",
+            "background": "#FFFFFF"
+          }
+        },
+        "modern-cards": {
+          "file": "mascots/cape/modern-cards/waiting.svg",
+          "sha256": "2b842f85a87fa10caa24b1223fcf875b9e7ca28ef31f7bef0bbe8be533785325",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#24334A",
+            "accent": "#4C6EF5",
+            "background": "#F7F9FC"
+          }
+        },
+        "pastel": {
+          "file": "mascots/cape/pastel/waiting.svg",
+          "sha256": "113676f8608d2f645ba1ce43de4610e7a0893006ebcbdc563be48cba56164fe8",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#263238",
+            "accent": "#486D88",
+            "background": "#FFFFFF"
+          }
+        },
+        "cloud": {
+          "file": "mascots/cape/cloud/waiting.svg",
+          "sha256": "6b6ab702caae8d0bea2b51de0a73ed8134b6cdf6b1a2f1511508199b186bf279",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#1F2937",
+            "accent": "#1473E6",
+            "background": "#FFFFFF"
+          }
+        }
+      }
+    },
+    "success": {
+      "label": "完成",
+      "state": "success",
+      "outfit": "cape",
+      "sourceOutfit": "none",
+      "category": "work",
+      "origin": "existing-pose-reuse",
+      "semanticTags": [
+        "success",
+        "illustration-only"
+      ],
+      "capeEnabled": true,
+      "styles": {
+        "minimal": {
+          "file": "mascots/cape/minimal/success.svg",
+          "sha256": "b3bf0978364532269990269e81118203cf8cc9501e52f20a8a34408ee5694abe",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#1F2328",
+            "accent": "#2563EB",
+            "background": "#FFFFFF"
+          }
+        },
+        "claude": {
+          "file": "mascots/cape/claude/success.svg",
+          "sha256": "28d9a8048924d85d850b32c5f3a46f6978908331d3b16558f86dd2d7bfb6dadc",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#2B2118",
+            "accent": "#D97757",
+            "background": "#F5F1EA"
+          }
+        },
+        "tech": {
+          "file": "mascots/cape/tech/success.svg",
+          "sha256": "ad29be4658935af1d458f73f282c9a543e6f9dd4d4df991e3199485e2984e615",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#E6EDF3",
+            "accent": "#22D3EE",
+            "background": "#0D1117"
+          }
+        },
+        "animated": {
+          "file": "mascots/cape/animated/success.svg",
+          "sha256": "adf58a6543fab2bb2d54e3a2b88af1c4836646152106542c1bb6e3ba1b80e394",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#1F2328",
+            "accent": "#2563EB",
+            "background": "#FFFFFF"
+          }
+        },
+        "sticky": {
+          "file": "mascots/cape/sticky/success.svg",
+          "sha256": "d6c05db5315442906dc87a4902d71c3c9b58f29a24db9c4664ac447001affcd0",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#343A40",
+            "accent": "#B08C00",
+            "background": "#FFFFFF"
+          }
+        },
+        "koala": {
+          "file": "mascots/cape/koala/success.svg",
+          "sha256": "00fa0c20b3d6b4aa06a653f78db0e48e4487569082b5113dafc646f8d0dce2a0",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#111111",
+            "accent": "#FF6A00",
+            "background": "#FFFFFF"
+          }
+        },
+        "sketch-orange": {
+          "file": "mascots/cape/sketch-orange/success.svg",
+          "sha256": "952ac39b6b56bf5f90d66e8b8b7a200f027fb78d7322616c5698fbf515fafac8",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#111111",
+            "accent": "#F04A2A",
+            "background": "#FFFFFF"
+          }
+        },
+        "koala-orange": {
+          "file": "mascots/cape/koala-orange/success.svg",
+          "sha256": "3c5df78f4084d6372860a4017edfb1777d90375e439befaac2b66be8dc149f8f",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#111111",
+            "accent": "#FF6A00",
+            "background": "#FFFFFF"
+          }
+        },
+        "whiteboard": {
+          "file": "mascots/cape/whiteboard/success.svg",
+          "sha256": "6c058d493c1b76faf59d88b28ec4e3b23bd338d24b08c5f26150fdd5e7207d5d",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#111111",
+            "accent": "#C44732",
+            "background": "#FFFFFF"
+          }
+        },
+        "modern-cards": {
+          "file": "mascots/cape/modern-cards/success.svg",
+          "sha256": "09a1f5713a5dd80f599de03e5c0512cbbbc5ac11942385e17acfe568a9db5c30",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#24334A",
+            "accent": "#4C6EF5",
+            "background": "#F7F9FC"
+          }
+        },
+        "pastel": {
+          "file": "mascots/cape/pastel/success.svg",
+          "sha256": "3c9af121d08f8aa4bdddd053cf9a94102842ddf5d507bc7d0fd2abb5cdb65958",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#263238",
+            "accent": "#486D88",
+            "background": "#FFFFFF"
+          }
+        },
+        "cloud": {
+          "file": "mascots/cape/cloud/success.svg",
+          "sha256": "30d6b7d1b4e0840f9b2670ef31ba2d45f5369e1d94fc8ba51ab587389a45abdb",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#1F2937",
+            "accent": "#1473E6",
+            "background": "#FFFFFF"
+          }
+        }
+      }
+    },
+    "alert": {
+      "label": "警觉",
+      "state": "alert",
+      "outfit": "cape",
+      "sourceOutfit": "none",
+      "category": "work",
+      "origin": "existing-pose-reuse",
+      "semanticTags": [
+        "alert",
+        "illustration-only"
+      ],
+      "capeEnabled": true,
+      "styles": {
+        "minimal": {
+          "file": "mascots/cape/minimal/alert.svg",
+          "sha256": "449072e26e621490ff78459956d62e301a3542f389070a94286ba022ee478438",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#1F2328",
+            "accent": "#2563EB",
+            "background": "#FFFFFF"
+          }
+        },
+        "claude": {
+          "file": "mascots/cape/claude/alert.svg",
+          "sha256": "052086c65c327beef9562a32e4ac4b598a04563705ae78f4f3f80dfae5cbf4ff",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#2B2118",
+            "accent": "#D97757",
+            "background": "#F5F1EA"
+          }
+        },
+        "tech": {
+          "file": "mascots/cape/tech/alert.svg",
+          "sha256": "d6b35d46264739779635d03ba69b0ce2af9473bdad559faa289ba6436fef2bc2",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#E6EDF3",
+            "accent": "#22D3EE",
+            "background": "#0D1117"
+          }
+        },
+        "animated": {
+          "file": "mascots/cape/animated/alert.svg",
+          "sha256": "0f80ef7519d630750b81042734a71b10caaebaf926940ee9dd3982a31fcc8aaf",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#1F2328",
+            "accent": "#2563EB",
+            "background": "#FFFFFF"
+          }
+        },
+        "sticky": {
+          "file": "mascots/cape/sticky/alert.svg",
+          "sha256": "68e03e106213917b5b9238ec0a1c8a1011cbe0c224ad70687f5e5c4cfc894ad8",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#343A40",
+            "accent": "#B08C00",
+            "background": "#FFFFFF"
+          }
+        },
+        "koala": {
+          "file": "mascots/cape/koala/alert.svg",
+          "sha256": "f17608612fd0eca1ae38f202a127f7fbbd54bf24b05362c4bc83cbd54d42f28f",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#111111",
+            "accent": "#FF6A00",
+            "background": "#FFFFFF"
+          }
+        },
+        "sketch-orange": {
+          "file": "mascots/cape/sketch-orange/alert.svg",
+          "sha256": "e6b4837c3eb6cc31670fbd7bfe0d657d8ce8cedd4712b80f5181021bebfc8b50",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#111111",
+            "accent": "#F04A2A",
+            "background": "#FFFFFF"
+          }
+        },
+        "koala-orange": {
+          "file": "mascots/cape/koala-orange/alert.svg",
+          "sha256": "022e0b837e8d7857d94c9e3efdf5d6adb1cb5d8e1ca6f6ac81aca64823c91ab8",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#111111",
+            "accent": "#FF6A00",
+            "background": "#FFFFFF"
+          }
+        },
+        "whiteboard": {
+          "file": "mascots/cape/whiteboard/alert.svg",
+          "sha256": "5fc8a609c6c8e51055b8bb57b7c4e5214f8a2d215bd356153c11d3087ea64e4d",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#111111",
+            "accent": "#C44732",
+            "background": "#FFFFFF"
+          }
+        },
+        "modern-cards": {
+          "file": "mascots/cape/modern-cards/alert.svg",
+          "sha256": "067f7e48ceaea39acae89199c5ec7e372497d2c716e9fada5d36766faeab62d0",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#24334A",
+            "accent": "#4C6EF5",
+            "background": "#F7F9FC"
+          }
+        },
+        "pastel": {
+          "file": "mascots/cape/pastel/alert.svg",
+          "sha256": "0f163d860bc5e07a60d73e8ff5a320258d48d4784702b3d11ec27846d484dae0",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#263238",
+            "accent": "#486D88",
+            "background": "#FFFFFF"
+          }
+        },
+        "cloud": {
+          "file": "mascots/cape/cloud/alert.svg",
+          "sha256": "d7d2a0adccf70e250bcf805673b3d3c760001c9944a665f123ff4217aff900f7",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#1F2937",
+            "accent": "#1473E6",
+            "background": "#FFFFFF"
+          }
+        }
+      }
+    },
+    "confused": {
+      "label": "疑惑",
+      "state": "confused",
+      "outfit": "cape",
+      "sourceOutfit": "none",
+      "category": "work",
+      "origin": "existing-pose-reuse",
+      "semanticTags": [
+        "confused",
+        "illustration-only"
+      ],
+      "capeEnabled": true,
+      "styles": {
+        "minimal": {
+          "file": "mascots/cape/minimal/confused.svg",
+          "sha256": "773ec3fda36ed30c327413adb6f3ea8912b1d0a661317f0dbc8258beccd23d80",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#1F2328",
+            "accent": "#2563EB",
+            "background": "#FFFFFF"
+          }
+        },
+        "claude": {
+          "file": "mascots/cape/claude/confused.svg",
+          "sha256": "5f5cea4fd61d489857ff12a3f835dcecb5b21e5f844b32785ab4b59b18ce5804",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#2B2118",
+            "accent": "#D97757",
+            "background": "#F5F1EA"
+          }
+        },
+        "tech": {
+          "file": "mascots/cape/tech/confused.svg",
+          "sha256": "305abd506d191807c39edb16da3763967ba22025999091bb0d66c26ebbc866e5",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#E6EDF3",
+            "accent": "#22D3EE",
+            "background": "#0D1117"
+          }
+        },
+        "animated": {
+          "file": "mascots/cape/animated/confused.svg",
+          "sha256": "e3f4085cee4ed80e15dfb9e818f64775eda37799e95cd59fb5d8c8b50317cd95",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#1F2328",
+            "accent": "#2563EB",
+            "background": "#FFFFFF"
+          }
+        },
+        "sticky": {
+          "file": "mascots/cape/sticky/confused.svg",
+          "sha256": "bed4ade77eb101893c3a12433c59ff3a39f24518e481c03e39731755e70dffc9",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#343A40",
+            "accent": "#B08C00",
+            "background": "#FFFFFF"
+          }
+        },
+        "koala": {
+          "file": "mascots/cape/koala/confused.svg",
+          "sha256": "67229505e1e43af7e8ac2f1708da892077c42f279f7129d35ea504f9597778b0",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#111111",
+            "accent": "#FF6A00",
+            "background": "#FFFFFF"
+          }
+        },
+        "sketch-orange": {
+          "file": "mascots/cape/sketch-orange/confused.svg",
+          "sha256": "2a6ed50d511ea5459c0924167a6e8f234103e081f2bc1a16401a38385a11c8a7",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#111111",
+            "accent": "#F04A2A",
+            "background": "#FFFFFF"
+          }
+        },
+        "koala-orange": {
+          "file": "mascots/cape/koala-orange/confused.svg",
+          "sha256": "72d235c2fe77ba97d37de4eccbc208b9ba06804e103f10f2a4f69e882557f16c",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#111111",
+            "accent": "#FF6A00",
+            "background": "#FFFFFF"
+          }
+        },
+        "whiteboard": {
+          "file": "mascots/cape/whiteboard/confused.svg",
+          "sha256": "08e35f82c662b277625224a5a552f199483dfae55093bbecb25975195c8ef681",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#111111",
+            "accent": "#C44732",
+            "background": "#FFFFFF"
+          }
+        },
+        "modern-cards": {
+          "file": "mascots/cape/modern-cards/confused.svg",
+          "sha256": "303707bb3bc3d26087e35ecdd482c47409e433dba64f891f6620dbd709f78b4b",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#24334A",
+            "accent": "#4C6EF5",
+            "background": "#F7F9FC"
+          }
+        },
+        "pastel": {
+          "file": "mascots/cape/pastel/confused.svg",
+          "sha256": "d9a6fc34844b5e25f909a049277199a00fde081ab5c74f5f1798e4d9dd9a4337",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#263238",
+            "accent": "#486D88",
+            "background": "#FFFFFF"
+          }
+        },
+        "cloud": {
+          "file": "mascots/cape/cloud/confused.svg",
+          "sha256": "3be6a170661d33b3a914360bfce7851f3eb4a2086f38c399a35039ec82a0417b",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#1F2937",
+            "accent": "#1473E6",
+            "background": "#FFFFFF"
+          }
+        }
+      }
+    },
+    "failure": {
+      "label": "失败",
+      "state": "failure",
+      "outfit": "cape",
+      "sourceOutfit": "none",
+      "category": "work",
+      "origin": "existing-pose-reuse",
+      "semanticTags": [
+        "failure",
+        "illustration-only"
+      ],
+      "capeEnabled": true,
+      "styles": {
+        "minimal": {
+          "file": "mascots/cape/minimal/failure.svg",
+          "sha256": "0826f5fd9f2f050b943d50391f976fdf7d094d46eee21a0be71e2b83a31053fb",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#1F2328",
+            "accent": "#2563EB",
+            "background": "#FFFFFF"
+          }
+        },
+        "claude": {
+          "file": "mascots/cape/claude/failure.svg",
+          "sha256": "782e8db81dd722c2568979245572a21587c8bc17da1adcda1911ba1f13038ed5",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#2B2118",
+            "accent": "#D97757",
+            "background": "#F5F1EA"
+          }
+        },
+        "tech": {
+          "file": "mascots/cape/tech/failure.svg",
+          "sha256": "302979641bb97f1bfffdcaaca3b7df086d466511d41d5e234d71a3ca6d38b5f5",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#E6EDF3",
+            "accent": "#22D3EE",
+            "background": "#0D1117"
+          }
+        },
+        "animated": {
+          "file": "mascots/cape/animated/failure.svg",
+          "sha256": "d0b9665a404b66b2730acef814c07e829b4dc54c248d1260da3b94e84eed4604",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#1F2328",
+            "accent": "#2563EB",
+            "background": "#FFFFFF"
+          }
+        },
+        "sticky": {
+          "file": "mascots/cape/sticky/failure.svg",
+          "sha256": "a69e604f3a4df7b1267067812f22c7a7765dd104b4e31994c4439e3cd46d5c1d",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#343A40",
+            "accent": "#B08C00",
+            "background": "#FFFFFF"
+          }
+        },
+        "koala": {
+          "file": "mascots/cape/koala/failure.svg",
+          "sha256": "d4a4eb2932272601cee095d8d183104a40586095927ae21753020a93b036f797",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#111111",
+            "accent": "#FF6A00",
+            "background": "#FFFFFF"
+          }
+        },
+        "sketch-orange": {
+          "file": "mascots/cape/sketch-orange/failure.svg",
+          "sha256": "288e7f5c52e062fd2518fa81cdcfc83a3f8862f11df3b0349fda0097b3118404",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#111111",
+            "accent": "#F04A2A",
+            "background": "#FFFFFF"
+          }
+        },
+        "koala-orange": {
+          "file": "mascots/cape/koala-orange/failure.svg",
+          "sha256": "e937e485163e31513c848a36a287e3f2dd956cc16e5b3333059d2428a0992dc3",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#111111",
+            "accent": "#FF6A00",
+            "background": "#FFFFFF"
+          }
+        },
+        "whiteboard": {
+          "file": "mascots/cape/whiteboard/failure.svg",
+          "sha256": "4316485c447bdcc64a65c8f316385e87f12bfbb2b72e9550a144af1ed333846f",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#111111",
+            "accent": "#C44732",
+            "background": "#FFFFFF"
+          }
+        },
+        "modern-cards": {
+          "file": "mascots/cape/modern-cards/failure.svg",
+          "sha256": "2257bb81c559c9df9f118e7dbf1b2ad3470c2c8f5d23c856af3a36755a314614",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#24334A",
+            "accent": "#4C6EF5",
+            "background": "#F7F9FC"
+          }
+        },
+        "pastel": {
+          "file": "mascots/cape/pastel/failure.svg",
+          "sha256": "c0001e9e6f7515609e30436b04b5372996254a487673cdfcd79cd03c928fa541",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#263238",
+            "accent": "#486D88",
+            "background": "#FFFFFF"
+          }
+        },
+        "cloud": {
+          "file": "mascots/cape/cloud/failure.svg",
+          "sha256": "cacbe61047b169946745fde7e2b71837cc8e525c5f7a2e191dbc55affca7a279",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#1F2937",
+            "accent": "#1473E6",
+            "background": "#FFFFFF"
+          }
+        }
+      }
+    },
+    "celebrating": {
+      "label": "庆祝",
+      "state": "celebrating",
+      "outfit": "cape",
+      "sourceOutfit": "none",
+      "category": "work",
+      "origin": "existing-pose-reuse",
+      "semanticTags": [
+        "celebrating",
+        "illustration-only"
+      ],
+      "capeEnabled": true,
+      "styles": {
+        "minimal": {
+          "file": "mascots/cape/minimal/celebrating.svg",
+          "sha256": "f0ff590b4ae692f5243153a16b0488fec77647c6c0bf3b484565a6916539c5b5",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#1F2328",
+            "accent": "#2563EB",
+            "background": "#FFFFFF"
+          }
+        },
+        "claude": {
+          "file": "mascots/cape/claude/celebrating.svg",
+          "sha256": "02bb4ce7faa04002ef7f0e2d7316171737c7befc33e6210c77739ff0bf7ffdfe",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#2B2118",
+            "accent": "#D97757",
+            "background": "#F5F1EA"
+          }
+        },
+        "tech": {
+          "file": "mascots/cape/tech/celebrating.svg",
+          "sha256": "bf896954786404fb76bd208ecd30b039646a398bc1c23f284eef38ef4918f5d1",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#E6EDF3",
+            "accent": "#22D3EE",
+            "background": "#0D1117"
+          }
+        },
+        "animated": {
+          "file": "mascots/cape/animated/celebrating.svg",
+          "sha256": "49e5997251440a3b527e8b315f4a1c7141274a39f9b3a1c854e2bf6188e371e2",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#1F2328",
+            "accent": "#2563EB",
+            "background": "#FFFFFF"
+          }
+        },
+        "sticky": {
+          "file": "mascots/cape/sticky/celebrating.svg",
+          "sha256": "aaf4f0766c2c3455d72202edd5c278fc936ad66307a2b8fa37c60c12f85c5daf",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#343A40",
+            "accent": "#B08C00",
+            "background": "#FFFFFF"
+          }
+        },
+        "koala": {
+          "file": "mascots/cape/koala/celebrating.svg",
+          "sha256": "ae584425ce8d612c84d5718b58ca809fc21ce6091f2e39e7bc01228e1bbded60",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#111111",
+            "accent": "#FF6A00",
+            "background": "#FFFFFF"
+          }
+        },
+        "sketch-orange": {
+          "file": "mascots/cape/sketch-orange/celebrating.svg",
+          "sha256": "c774945203c42056780f0425ff11af9aba10e01d9f7f023a9205abcc6f6f0f5a",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#111111",
+            "accent": "#F04A2A",
+            "background": "#FFFFFF"
+          }
+        },
+        "koala-orange": {
+          "file": "mascots/cape/koala-orange/celebrating.svg",
+          "sha256": "2d1294a446525016be17789dc2de37c09a9abb6366242d50edb5faf9bfdd8579",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#111111",
+            "accent": "#FF6A00",
+            "background": "#FFFFFF"
+          }
+        },
+        "whiteboard": {
+          "file": "mascots/cape/whiteboard/celebrating.svg",
+          "sha256": "74c6868c2e7641579f5c41a9a5d1ee5988ed4cd4a409cc00fb3fd3ee76bf0b46",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#111111",
+            "accent": "#C44732",
+            "background": "#FFFFFF"
+          }
+        },
+        "modern-cards": {
+          "file": "mascots/cape/modern-cards/celebrating.svg",
+          "sha256": "753ea7e13a35ac2e89c9a174112033f77e55602a891a5df4947863c356065202",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#24334A",
+            "accent": "#4C6EF5",
+            "background": "#F7F9FC"
+          }
+        },
+        "pastel": {
+          "file": "mascots/cape/pastel/celebrating.svg",
+          "sha256": "29e014dde50fa2980ed2a035f4a39d7daecd9d85d3c51707d491b8e5f424499d",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#263238",
+            "accent": "#486D88",
+            "background": "#FFFFFF"
+          }
+        },
+        "cloud": {
+          "file": "mascots/cape/cloud/celebrating.svg",
+          "sha256": "f4ccc580ef3734f50462a95f4735044dab87e79d4e75c65be5985d11300b4553",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#1F2937",
+            "accent": "#1473E6",
+            "background": "#FFFFFF"
+          }
+        }
+      }
+    },
+    "defense": {
+      "label": "盾牌防御",
+      "state": "explaining",
+      "outfit": "shield+cape",
+      "sourceOutfit": "shield",
+      "category": "guardian",
+      "origin": "new-original-accessory",
+      "semanticTags": [
+        "protection-motif",
+        "illustration-only"
+      ],
+      "capeEnabled": true,
+      "styles": {
+        "minimal": {
+          "file": "mascots/cape/minimal/defense.svg",
+          "sha256": "5ce7c22c12d0883c7908d3109a92a791221b9bdc0b67dc049f0829b3429e1c7b",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#1F2328",
+            "accent": "#2563EB",
+            "background": "#FFFFFF"
+          }
+        },
+        "claude": {
+          "file": "mascots/cape/claude/defense.svg",
+          "sha256": "3e9b929f852e478a3df677487110e4abed4bdf3e6ccd1cd68d200f2da4a51a7b",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#2B2118",
+            "accent": "#D97757",
+            "background": "#F5F1EA"
+          }
+        },
+        "tech": {
+          "file": "mascots/cape/tech/defense.svg",
+          "sha256": "90a91aff79987406c2fb589b1c6c10c516d63507e1f6177aff1fd5c7d16afdf9",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#E6EDF3",
+            "accent": "#22D3EE",
+            "background": "#0D1117"
+          }
+        },
+        "animated": {
+          "file": "mascots/cape/animated/defense.svg",
+          "sha256": "5bb0228483aa5f2b94f126339d563a670edbb01c08b11bbb5a9f8f1a8831f668",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#1F2328",
+            "accent": "#2563EB",
+            "background": "#FFFFFF"
+          }
+        },
+        "sticky": {
+          "file": "mascots/cape/sticky/defense.svg",
+          "sha256": "adf7a94fb10bbaf7198e1ac144525c30481923de5cebf6ab2ccff865e79ae7e8",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#343A40",
+            "accent": "#B08C00",
+            "background": "#FFFFFF"
+          }
+        },
+        "koala": {
+          "file": "mascots/cape/koala/defense.svg",
+          "sha256": "23f39a33d187bf01523958746d5b2de4eb57408022e680221672a34f97f90c75",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#111111",
+            "accent": "#FF6A00",
+            "background": "#FFFFFF"
+          }
+        },
+        "sketch-orange": {
+          "file": "mascots/cape/sketch-orange/defense.svg",
+          "sha256": "f25c26f3d57e3246848cde777ab93a6e2e28761097dbf245444d35574cdf2f0a",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#111111",
+            "accent": "#F04A2A",
+            "background": "#FFFFFF"
+          }
+        },
+        "koala-orange": {
+          "file": "mascots/cape/koala-orange/defense.svg",
+          "sha256": "6a1a789f5868707d53540dc01d9d1d8594e5df9aad7cae47841ec99c9b259975",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#111111",
+            "accent": "#FF6A00",
+            "background": "#FFFFFF"
+          }
+        },
+        "whiteboard": {
+          "file": "mascots/cape/whiteboard/defense.svg",
+          "sha256": "d060aec8c71a05a44942089961d828f2763c4bdafce4dd2e97957b773d7692db",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#111111",
+            "accent": "#C44732",
+            "background": "#FFFFFF"
+          }
+        },
+        "modern-cards": {
+          "file": "mascots/cape/modern-cards/defense.svg",
+          "sha256": "c4332d87b5dcc3e7c7edc98a4f4fadf00f5afffbedf479f7554e5d9a4bf797b8",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#24334A",
+            "accent": "#4C6EF5",
+            "background": "#F7F9FC"
+          }
+        },
+        "pastel": {
+          "file": "mascots/cape/pastel/defense.svg",
+          "sha256": "d5a5934906f00f4817fa77820f9ca5919bc653f5499a4d22e6219a1711b1d2e0",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#263238",
+            "accent": "#486D88",
+            "background": "#FFFFFF"
+          }
+        },
+        "cloud": {
+          "file": "mascots/cape/cloud/defense.svg",
+          "sha256": "c9f87ecce11104d4bc7e1cd1057a66247cfbdd8f469cd6827b3c9c2ba72a5e12",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#1F2937",
+            "accent": "#1473E6",
+            "background": "#FFFFFF"
+          }
+        }
+      }
+    },
+    "guardian": {
+      "label": "披风守护",
+      "state": "explaining",
+      "outfit": "cape-shield+cape",
+      "sourceOutfit": "cape-shield",
+      "category": "guardian",
+      "origin": "new-original-accessory",
+      "semanticTags": [
+        "protection-motif",
+        "illustration-only"
+      ],
+      "capeEnabled": true,
+      "styles": {
+        "minimal": {
+          "file": "mascots/cape/minimal/guardian.svg",
+          "sha256": "aa764d8aee68f13f3ceba250b7f5c198c11634951a98755630ad860d7919c4b7",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#1F2328",
+            "accent": "#2563EB",
+            "background": "#FFFFFF"
+          }
+        },
+        "claude": {
+          "file": "mascots/cape/claude/guardian.svg",
+          "sha256": "b4a33316883409c82f8e055052d2139ff6c5efc70b1cf2263b49b199e660fa39",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#2B2118",
+            "accent": "#D97757",
+            "background": "#F5F1EA"
+          }
+        },
+        "tech": {
+          "file": "mascots/cape/tech/guardian.svg",
+          "sha256": "fff7781c9f46c742f274c497bd7577dc264bf9b57f9404be810bbd4d1230a9bb",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#E6EDF3",
+            "accent": "#22D3EE",
+            "background": "#0D1117"
+          }
+        },
+        "animated": {
+          "file": "mascots/cape/animated/guardian.svg",
+          "sha256": "032a03915c6b077a7548c79dbd91ddd6fbbf8e7f3757c7a4b701d4afc6d3bee3",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#1F2328",
+            "accent": "#2563EB",
+            "background": "#FFFFFF"
+          }
+        },
+        "sticky": {
+          "file": "mascots/cape/sticky/guardian.svg",
+          "sha256": "7f7a537ac2ce21e2bdd32128d2acda9f141ddcc61eb816826b5e317f81f9d962",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#343A40",
+            "accent": "#B08C00",
+            "background": "#FFFFFF"
+          }
+        },
+        "koala": {
+          "file": "mascots/cape/koala/guardian.svg",
+          "sha256": "ad93fedb25fef877d6f469ee1ae63c8a5893dacf2c1b7070deafc91caa133fc2",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#111111",
+            "accent": "#FF6A00",
+            "background": "#FFFFFF"
+          }
+        },
+        "sketch-orange": {
+          "file": "mascots/cape/sketch-orange/guardian.svg",
+          "sha256": "321da01850a8f5b860618ed7ac1d548c36edab65db42fbbff4c087bdc94f1482",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#111111",
+            "accent": "#F04A2A",
+            "background": "#FFFFFF"
+          }
+        },
+        "koala-orange": {
+          "file": "mascots/cape/koala-orange/guardian.svg",
+          "sha256": "28ef5570c0bfeec3b080867ff7e0155d7e0159090066b9b66f021b2daea0e0ed",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#111111",
+            "accent": "#FF6A00",
+            "background": "#FFFFFF"
+          }
+        },
+        "whiteboard": {
+          "file": "mascots/cape/whiteboard/guardian.svg",
+          "sha256": "1a47dbc7e9818cb2dca3b3f79e8486fbd69406bf860ca15c31eb74e3ab95e9fb",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#111111",
+            "accent": "#C44732",
+            "background": "#FFFFFF"
+          }
+        },
+        "modern-cards": {
+          "file": "mascots/cape/modern-cards/guardian.svg",
+          "sha256": "1446aec26f632fdd673c5f938717893189dab8a2e6e0d709ae3dd9efad5d4229",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#24334A",
+            "accent": "#4C6EF5",
+            "background": "#F7F9FC"
+          }
+        },
+        "pastel": {
+          "file": "mascots/cape/pastel/guardian.svg",
+          "sha256": "2f685862bf578cfa5bd14877c7a59c12fdaf1a7534639e0379bfb9914a542cd9",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#263238",
+            "accent": "#486D88",
+            "background": "#FFFFFF"
+          }
+        },
+        "cloud": {
+          "file": "mascots/cape/cloud/guardian.svg",
+          "sha256": "c5056c6795058df4c6bac0a320dc2da7cdc5d8d77adfc30bb2df210c033ac599",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#1F2937",
+            "accent": "#1473E6",
+            "background": "#FFFFFF"
+          }
+        }
+      }
+    },
+    "hero": {
+      "label": "英雄披风",
+      "state": "celebrating",
+      "outfit": "hero-cape+cape",
+      "sourceOutfit": "hero-cape",
+      "category": "guardian",
+      "origin": "new-original-accessory",
+      "semanticTags": [
+        "protection-motif",
+        "illustration-only"
+      ],
+      "capeEnabled": true,
+      "styles": {
+        "minimal": {
+          "file": "mascots/cape/minimal/hero.svg",
+          "sha256": "aafee16b5662e0e082f9748e023930239e7eb482f70ceecb5e1617d45f924be8",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#1F2328",
+            "accent": "#2563EB",
+            "background": "#FFFFFF"
+          }
+        },
+        "claude": {
+          "file": "mascots/cape/claude/hero.svg",
+          "sha256": "507872644b3b45abb09a4b2e0aa3f92a7f1fe41a38944b9840407af8b52cca91",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#2B2118",
+            "accent": "#D97757",
+            "background": "#F5F1EA"
+          }
+        },
+        "tech": {
+          "file": "mascots/cape/tech/hero.svg",
+          "sha256": "2b50bfb88ddc824fce815f6d9c5a0a2b162ef84d2ddbe68ca9670bf7858c48ee",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#E6EDF3",
+            "accent": "#22D3EE",
+            "background": "#0D1117"
+          }
+        },
+        "animated": {
+          "file": "mascots/cape/animated/hero.svg",
+          "sha256": "8d5c58ebd3379f6d0727e0b3e9eefc23b750a642ed3355c1f51aa05fb2f41ece",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#1F2328",
+            "accent": "#2563EB",
+            "background": "#FFFFFF"
+          }
+        },
+        "sticky": {
+          "file": "mascots/cape/sticky/hero.svg",
+          "sha256": "f397782f000d33c26bf648b2e5c52c09e85dca2ddddfef37447c8b5a20b143af",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#343A40",
+            "accent": "#B08C00",
+            "background": "#FFFFFF"
+          }
+        },
+        "koala": {
+          "file": "mascots/cape/koala/hero.svg",
+          "sha256": "316dd3ce788811cc1dc4044aa35e52930ae3b63627818a3ddfef44f4c5eed11b",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#111111",
+            "accent": "#FF6A00",
+            "background": "#FFFFFF"
+          }
+        },
+        "sketch-orange": {
+          "file": "mascots/cape/sketch-orange/hero.svg",
+          "sha256": "da9a131b49e59c281ff424439fc9e5480b21e42355aa161f8d25bd7d0fde4fc7",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#111111",
+            "accent": "#F04A2A",
+            "background": "#FFFFFF"
+          }
+        },
+        "koala-orange": {
+          "file": "mascots/cape/koala-orange/hero.svg",
+          "sha256": "eabcac99cebe6baf29c283898476c5d45ce02e250658505d610cd9abfa11715c",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#111111",
+            "accent": "#FF6A00",
+            "background": "#FFFFFF"
+          }
+        },
+        "whiteboard": {
+          "file": "mascots/cape/whiteboard/hero.svg",
+          "sha256": "18c1ca2972d5d7b049cdbb852883bbc3f03298ce90b77b3a4b9abd1cf9d591a3",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#111111",
+            "accent": "#C44732",
+            "background": "#FFFFFF"
+          }
+        },
+        "modern-cards": {
+          "file": "mascots/cape/modern-cards/hero.svg",
+          "sha256": "ba51659752c91ccbb47e31ea2f69518bd921a1fdd73d442f5c004137a81eb617",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#24334A",
+            "accent": "#4C6EF5",
+            "background": "#F7F9FC"
+          }
+        },
+        "pastel": {
+          "file": "mascots/cape/pastel/hero.svg",
+          "sha256": "d64612748c88f58017d2538b22a5d442ed8ad57e92e9e90d469c6ca30e3b80df",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#263238",
+            "accent": "#486D88",
+            "background": "#FFFFFF"
+          }
+        },
+        "cloud": {
+          "file": "mascots/cape/cloud/hero.svg",
+          "sha256": "a9a5792b378713af0fe3ed86a9731d5b09090cca7dbb9ae8761035cd08d5b199",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#1F2937",
+            "accent": "#1473E6",
+            "background": "#FFFFFF"
+          }
+        }
+      }
+    },
+    "reading": {
+      "label": "阅读",
+      "state": "thinking",
+      "outfit": "book+cape",
+      "sourceOutfit": "book",
+      "category": "life",
+      "origin": "new-original-accessory",
+      "semanticTags": [
+        "lifestyle-scene",
+        "reading",
+        "illustration-only"
+      ],
+      "capeEnabled": true,
+      "styles": {
+        "minimal": {
+          "file": "mascots/cape/minimal/reading.svg",
+          "sha256": "748a78a249b7b34416970c35f91d9e53e08bc8d65ac815c9de2833a7d3ca15e7",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#1F2328",
+            "accent": "#2563EB",
+            "background": "#FFFFFF"
+          }
+        },
+        "claude": {
+          "file": "mascots/cape/claude/reading.svg",
+          "sha256": "02c3b24599b785990b1b848761fa114d0cfd838bbbb2af26cd9a3119a16363a4",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#2B2118",
+            "accent": "#D97757",
+            "background": "#F5F1EA"
+          }
+        },
+        "tech": {
+          "file": "mascots/cape/tech/reading.svg",
+          "sha256": "b32a320f43eb8ce2271133c5524dffcbec389731f8b97e8b23fbdf54cb203a60",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#E6EDF3",
+            "accent": "#22D3EE",
+            "background": "#0D1117"
+          }
+        },
+        "animated": {
+          "file": "mascots/cape/animated/reading.svg",
+          "sha256": "38b1b82243914a3f57cebe9448bf92d45e817d8ef4cd7afae5a0d2dcaf646ca4",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#1F2328",
+            "accent": "#2563EB",
+            "background": "#FFFFFF"
+          }
+        },
+        "sticky": {
+          "file": "mascots/cape/sticky/reading.svg",
+          "sha256": "d4826d5b258bc3e64d5ca7fce3f08d69744c4d23806efc7ac799a79765c58226",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#343A40",
+            "accent": "#B08C00",
+            "background": "#FFFFFF"
+          }
+        },
+        "koala": {
+          "file": "mascots/cape/koala/reading.svg",
+          "sha256": "2fa3af37007e36370fdf48ad69b71a94da9ec67744bd7de7acdb316fc32357f9",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#111111",
+            "accent": "#FF6A00",
+            "background": "#FFFFFF"
+          }
+        },
+        "sketch-orange": {
+          "file": "mascots/cape/sketch-orange/reading.svg",
+          "sha256": "57d39e37de325ad54fc5c0480e9f45567666ba5127eefba74ee06507fa013636",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#111111",
+            "accent": "#F04A2A",
+            "background": "#FFFFFF"
+          }
+        },
+        "koala-orange": {
+          "file": "mascots/cape/koala-orange/reading.svg",
+          "sha256": "36918ffee4840bbe2e623bc38a9cefbba777895a068963a2ed1fb2ea44ba0de4",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#111111",
+            "accent": "#FF6A00",
+            "background": "#FFFFFF"
+          }
+        },
+        "whiteboard": {
+          "file": "mascots/cape/whiteboard/reading.svg",
+          "sha256": "5a10ae2fcaa673ee564a465713788dfd2a03d0a93c6412e5ed0129a903641639",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#111111",
+            "accent": "#C44732",
+            "background": "#FFFFFF"
+          }
+        },
+        "modern-cards": {
+          "file": "mascots/cape/modern-cards/reading.svg",
+          "sha256": "51d911a30f0e26947a630e7ae1b66260b3cc4d8032a5023a85a68963384f9a26",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#24334A",
+            "accent": "#4C6EF5",
+            "background": "#F7F9FC"
+          }
+        },
+        "pastel": {
+          "file": "mascots/cape/pastel/reading.svg",
+          "sha256": "c6e30020d70278fa96748bd5193b9e3bda5042809287cf32e8d2913236cbca8f",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#263238",
+            "accent": "#486D88",
+            "background": "#FFFFFF"
+          }
+        },
+        "cloud": {
+          "file": "mascots/cape/cloud/reading.svg",
+          "sha256": "ed0332588f4e1f82811b43b96d383e40ae2d225e0e0bb520ff4b7544fb087656",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#1F2937",
+            "accent": "#1473E6",
+            "background": "#FFFFFF"
+          }
+        }
+      }
+    },
+    "coffee": {
+      "label": "咖啡",
+      "state": "explaining",
+      "outfit": "coffee+cape",
+      "sourceOutfit": "coffee",
+      "category": "life",
+      "origin": "new-original-accessory",
+      "semanticTags": [
+        "lifestyle-scene",
+        "coffee",
+        "illustration-only"
+      ],
+      "capeEnabled": true,
+      "styles": {
+        "minimal": {
+          "file": "mascots/cape/minimal/coffee.svg",
+          "sha256": "d23af9f89f834874c28feb1a0b768ba1bf1064ea5cc09923974ecccfeb4ca98e",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#1F2328",
+            "accent": "#2563EB",
+            "background": "#FFFFFF"
+          }
+        },
+        "claude": {
+          "file": "mascots/cape/claude/coffee.svg",
+          "sha256": "fd189ef6d8521cf9c1bc651d4083a51ecad4a23ee1d627304a237573b3d4492d",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#2B2118",
+            "accent": "#D97757",
+            "background": "#F5F1EA"
+          }
+        },
+        "tech": {
+          "file": "mascots/cape/tech/coffee.svg",
+          "sha256": "545fc3a2301b48d4d529913cb7ab5254bd164839633656e5073b12acef1ca53c",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#E6EDF3",
+            "accent": "#22D3EE",
+            "background": "#0D1117"
+          }
+        },
+        "animated": {
+          "file": "mascots/cape/animated/coffee.svg",
+          "sha256": "4cfe6d6976a32a2835c10ea2fd801fb55dc50a72a34bbc069b7e2050cd7392e9",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#1F2328",
+            "accent": "#2563EB",
+            "background": "#FFFFFF"
+          }
+        },
+        "sticky": {
+          "file": "mascots/cape/sticky/coffee.svg",
+          "sha256": "86c2a7900298ca72aae6e40ca9c3ec75952231d01c2db55d4ac8c23edcc1f895",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#343A40",
+            "accent": "#B08C00",
+            "background": "#FFFFFF"
+          }
+        },
+        "koala": {
+          "file": "mascots/cape/koala/coffee.svg",
+          "sha256": "45fb1a0fcd0236142c7cd3a5fb9013cc29c0b58a5d1ebac2d5a889d533a179fa",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#111111",
+            "accent": "#FF6A00",
+            "background": "#FFFFFF"
+          }
+        },
+        "sketch-orange": {
+          "file": "mascots/cape/sketch-orange/coffee.svg",
+          "sha256": "5d9457f520fae378df274681987a770988569d9cb141c5b745bd7289518db180",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#111111",
+            "accent": "#F04A2A",
+            "background": "#FFFFFF"
+          }
+        },
+        "koala-orange": {
+          "file": "mascots/cape/koala-orange/coffee.svg",
+          "sha256": "b26cee1e2599d3ac4dcb7bac907ab6c693eb57347933464f85f2f915efe2d518",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#111111",
+            "accent": "#FF6A00",
+            "background": "#FFFFFF"
+          }
+        },
+        "whiteboard": {
+          "file": "mascots/cape/whiteboard/coffee.svg",
+          "sha256": "e422cae85b37d651e2744e10742a09d4e50fb273c2f1c63085c2cc07b18ca4e2",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#111111",
+            "accent": "#C44732",
+            "background": "#FFFFFF"
+          }
+        },
+        "modern-cards": {
+          "file": "mascots/cape/modern-cards/coffee.svg",
+          "sha256": "275e376ee14dae85a8580a210a5ccfcb97894c72d4beca48b585d14546909805",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#24334A",
+            "accent": "#4C6EF5",
+            "background": "#F7F9FC"
+          }
+        },
+        "pastel": {
+          "file": "mascots/cape/pastel/coffee.svg",
+          "sha256": "8fd7a95e573e63cfb9d2a67c465ca2eb6819de8eaa3da1d592b26451d68dd35f",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#263238",
+            "accent": "#486D88",
+            "background": "#FFFFFF"
+          }
+        },
+        "cloud": {
+          "file": "mascots/cape/cloud/coffee.svg",
+          "sha256": "a3c1fdfeac6bb56abc86bf73a9b41662964f0fb24eb2723fe91be1a9215508f6",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#1F2937",
+            "accent": "#1473E6",
+            "background": "#FFFFFF"
+          }
+        }
+      }
+    },
+    "laptop": {
+      "label": "笔记本工作",
+      "state": "checking",
+      "outfit": "laptop+cape",
+      "sourceOutfit": "laptop",
+      "category": "life",
+      "origin": "new-original-accessory",
+      "semanticTags": [
+        "lifestyle-scene",
+        "laptop",
+        "illustration-only"
+      ],
+      "capeEnabled": true,
+      "styles": {
+        "minimal": {
+          "file": "mascots/cape/minimal/laptop.svg",
+          "sha256": "096d350bdfe774a5088663a8cf88bf23aa71be82f4f608bc99368a7f3a704e5c",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#1F2328",
+            "accent": "#2563EB",
+            "background": "#FFFFFF"
+          }
+        },
+        "claude": {
+          "file": "mascots/cape/claude/laptop.svg",
+          "sha256": "3976e9a3275a2711ba8c38d5b7d3ccad021fd9d96a620d0f356816cee9f5c20b",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#2B2118",
+            "accent": "#D97757",
+            "background": "#F5F1EA"
+          }
+        },
+        "tech": {
+          "file": "mascots/cape/tech/laptop.svg",
+          "sha256": "c2f21aa32d05304b48f7fd3b9ce2457af2543a1c4f1c90663ac0b5b63427ffdd",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#E6EDF3",
+            "accent": "#22D3EE",
+            "background": "#0D1117"
+          }
+        },
+        "animated": {
+          "file": "mascots/cape/animated/laptop.svg",
+          "sha256": "5b79d8a61560cd62124fc0b6a2e9e57817932c6ed799c01be93f1046776ea069",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#1F2328",
+            "accent": "#2563EB",
+            "background": "#FFFFFF"
+          }
+        },
+        "sticky": {
+          "file": "mascots/cape/sticky/laptop.svg",
+          "sha256": "d6b151a5f861107b2b420cca540bdb8019e205ea4ceb38962cdd0860ab18ae56",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#343A40",
+            "accent": "#B08C00",
+            "background": "#FFFFFF"
+          }
+        },
+        "koala": {
+          "file": "mascots/cape/koala/laptop.svg",
+          "sha256": "a6bdc42d9d15b6884258443227b6fce451b434ab1167281c35a6dc177b29ff9f",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#111111",
+            "accent": "#FF6A00",
+            "background": "#FFFFFF"
+          }
+        },
+        "sketch-orange": {
+          "file": "mascots/cape/sketch-orange/laptop.svg",
+          "sha256": "f08609af456cf427ed5434c697f760b86ad54863e1584987fece6df69e42c116",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#111111",
+            "accent": "#F04A2A",
+            "background": "#FFFFFF"
+          }
+        },
+        "koala-orange": {
+          "file": "mascots/cape/koala-orange/laptop.svg",
+          "sha256": "d4ad8f2751f3b4f8a4b40134fb6fe2f4c3cf036c732bd1bc67c064e055725656",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#111111",
+            "accent": "#FF6A00",
+            "background": "#FFFFFF"
+          }
+        },
+        "whiteboard": {
+          "file": "mascots/cape/whiteboard/laptop.svg",
+          "sha256": "177e7a9d9b5ab3148cde7e74c1c20413d5dd456ca9f8a08b5700161bcb920180",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#111111",
+            "accent": "#C44732",
+            "background": "#FFFFFF"
+          }
+        },
+        "modern-cards": {
+          "file": "mascots/cape/modern-cards/laptop.svg",
+          "sha256": "6f17fdb1fed429a807fa8dfd3aa089f747abcc7a1b99a25d7a729ade4a1799b5",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#24334A",
+            "accent": "#4C6EF5",
+            "background": "#F7F9FC"
+          }
+        },
+        "pastel": {
+          "file": "mascots/cape/pastel/laptop.svg",
+          "sha256": "fee30dd30655293b252bae808ccf1fe621fc2a15d8045b7067d2d8c352ba4f20",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#263238",
+            "accent": "#486D88",
+            "background": "#FFFFFF"
+          }
+        },
+        "cloud": {
+          "file": "mascots/cape/cloud/laptop.svg",
+          "sha256": "951114e075d7b73f113ab6dd30ed64f729d9e842034579c2923f801af3ac9ffd",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#1F2937",
+            "accent": "#1473E6",
+            "background": "#FFFFFF"
+          }
+        }
+      }
+    },
+    "sport": {
+      "label": "运动",
+      "state": "celebrating",
+      "outfit": "sport+cape",
+      "sourceOutfit": "sport",
+      "category": "life",
+      "origin": "new-original-accessory",
+      "semanticTags": [
+        "lifestyle-scene",
+        "sport",
+        "illustration-only"
+      ],
+      "capeEnabled": true,
+      "styles": {
+        "minimal": {
+          "file": "mascots/cape/minimal/sport.svg",
+          "sha256": "0887ee176df26bb5c2d7a08dcf4a075d6af4407d1e2995adcd8079932ca10c11",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#1F2328",
+            "accent": "#2563EB",
+            "background": "#FFFFFF"
+          }
+        },
+        "claude": {
+          "file": "mascots/cape/claude/sport.svg",
+          "sha256": "06551fa521b0805f79bbc1f40bfda518b89bd8bd1eb96363287b823b000fc4bc",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#2B2118",
+            "accent": "#D97757",
+            "background": "#F5F1EA"
+          }
+        },
+        "tech": {
+          "file": "mascots/cape/tech/sport.svg",
+          "sha256": "a79c18480ef75ec93794cbbef0145cfea7660661dc66ef614b0b37446823e1cc",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#E6EDF3",
+            "accent": "#22D3EE",
+            "background": "#0D1117"
+          }
+        },
+        "animated": {
+          "file": "mascots/cape/animated/sport.svg",
+          "sha256": "222c50d7ef5c22d7df1452a2f5a359d57250359fc44a4b75a6edb1cf6cc83ad7",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#1F2328",
+            "accent": "#2563EB",
+            "background": "#FFFFFF"
+          }
+        },
+        "sticky": {
+          "file": "mascots/cape/sticky/sport.svg",
+          "sha256": "988a9ae38d30928165d02d7788aa746934e0e91f42f99c41282da04de543f386",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#343A40",
+            "accent": "#B08C00",
+            "background": "#FFFFFF"
+          }
+        },
+        "koala": {
+          "file": "mascots/cape/koala/sport.svg",
+          "sha256": "86eb0921b8ea8f9849a986bedada88cc3b6b978149dcdad55c72fc401c5726b2",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#111111",
+            "accent": "#FF6A00",
+            "background": "#FFFFFF"
+          }
+        },
+        "sketch-orange": {
+          "file": "mascots/cape/sketch-orange/sport.svg",
+          "sha256": "f5d1d358e1d8ebde02dbb8c5f8181e36686cb224ea41c01cff80c96215218ecf",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#111111",
+            "accent": "#F04A2A",
+            "background": "#FFFFFF"
+          }
+        },
+        "koala-orange": {
+          "file": "mascots/cape/koala-orange/sport.svg",
+          "sha256": "6632a5acabd575b3e6d475d3f25baa50f5765e78ef94b0b02c45f07c0523a579",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#111111",
+            "accent": "#FF6A00",
+            "background": "#FFFFFF"
+          }
+        },
+        "whiteboard": {
+          "file": "mascots/cape/whiteboard/sport.svg",
+          "sha256": "411c7a55d51124bfb3ef60deb7b401b9efdec4081fb4e81bc5daf14440d5d512",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#111111",
+            "accent": "#C44732",
+            "background": "#FFFFFF"
+          }
+        },
+        "modern-cards": {
+          "file": "mascots/cape/modern-cards/sport.svg",
+          "sha256": "c73d297605fbc1d4279b2c415bb6a2162d8a399a3408b6e9fd8a0b3bbaf4fd91",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#24334A",
+            "accent": "#4C6EF5",
+            "background": "#F7F9FC"
+          }
+        },
+        "pastel": {
+          "file": "mascots/cape/pastel/sport.svg",
+          "sha256": "03e67624c4b83291698ec8485dbc999105233d4b3824a0b955f5ec491be5b086",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#263238",
+            "accent": "#486D88",
+            "background": "#FFFFFF"
+          }
+        },
+        "cloud": {
+          "file": "mascots/cape/cloud/sport.svg",
+          "sha256": "6ba67426a31e304d15490f8513c3ecff3f11766c354314d74d56b6bd49f11565",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#1F2937",
+            "accent": "#1473E6",
+            "background": "#FFFFFF"
+          }
+        }
+      }
+    },
+    "travel": {
+      "label": "旅行",
+      "state": "explaining",
+      "outfit": "travel+cape",
+      "sourceOutfit": "travel",
+      "category": "life",
+      "origin": "new-original-accessory",
+      "semanticTags": [
+        "lifestyle-scene",
+        "travel",
+        "illustration-only"
+      ],
+      "capeEnabled": true,
+      "styles": {
+        "minimal": {
+          "file": "mascots/cape/minimal/travel.svg",
+          "sha256": "3738140fe955c12e050185cf4e7d2d1f8a888eeafa218143d26acb9298f98c3a",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#1F2328",
+            "accent": "#2563EB",
+            "background": "#FFFFFF"
+          }
+        },
+        "claude": {
+          "file": "mascots/cape/claude/travel.svg",
+          "sha256": "edd30975d6ed4a0f954787f429f79d89c48253fcbbc76d45e81aa40fccf80c95",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#2B2118",
+            "accent": "#D97757",
+            "background": "#F5F1EA"
+          }
+        },
+        "tech": {
+          "file": "mascots/cape/tech/travel.svg",
+          "sha256": "b2b31e520b7e3c9a3a9b6f8b3ea8d2568a5e42b8fd287de68baaee78b84e6892",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#E6EDF3",
+            "accent": "#22D3EE",
+            "background": "#0D1117"
+          }
+        },
+        "animated": {
+          "file": "mascots/cape/animated/travel.svg",
+          "sha256": "e55e9cc9e22ab9bf2160c2f23c1836977a5506f88fe1f86bb306148f30c55a3a",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#1F2328",
+            "accent": "#2563EB",
+            "background": "#FFFFFF"
+          }
+        },
+        "sticky": {
+          "file": "mascots/cape/sticky/travel.svg",
+          "sha256": "e4a5ae138f3a4c1fbccc04cd2e727b0d26466f62127a7955278d47d38ca55fc5",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#343A40",
+            "accent": "#B08C00",
+            "background": "#FFFFFF"
+          }
+        },
+        "koala": {
+          "file": "mascots/cape/koala/travel.svg",
+          "sha256": "08e23ea4e783551374c7de062c309c890808867112c711571f0770453ed9214c",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#111111",
+            "accent": "#FF6A00",
+            "background": "#FFFFFF"
+          }
+        },
+        "sketch-orange": {
+          "file": "mascots/cape/sketch-orange/travel.svg",
+          "sha256": "8dc6f24aa90ead7080c48ecdf379ed68a3e0ddcb4289d294fed99183bb7728fd",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#111111",
+            "accent": "#F04A2A",
+            "background": "#FFFFFF"
+          }
+        },
+        "koala-orange": {
+          "file": "mascots/cape/koala-orange/travel.svg",
+          "sha256": "c9e955cde94dd3838ad5663564a65202752b4cc185ec832554466553b8416472",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#111111",
+            "accent": "#FF6A00",
+            "background": "#FFFFFF"
+          }
+        },
+        "whiteboard": {
+          "file": "mascots/cape/whiteboard/travel.svg",
+          "sha256": "936acee243aea7b56f2caaed9a4645d56db04382b4cd24e5f6b6ef87505277d4",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#111111",
+            "accent": "#C44732",
+            "background": "#FFFFFF"
+          }
+        },
+        "modern-cards": {
+          "file": "mascots/cape/modern-cards/travel.svg",
+          "sha256": "9e726b187d84328dd45f1ce825142255972d56420a2590d0a6dd2a5fc0616dd9",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#24334A",
+            "accent": "#4C6EF5",
+            "background": "#F7F9FC"
+          }
+        },
+        "pastel": {
+          "file": "mascots/cape/pastel/travel.svg",
+          "sha256": "1dd4bb5e92eab833e72fd1595b67e890c0efd091eb7892d165e200e53a07b41b",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#263238",
+            "accent": "#486D88",
+            "background": "#FFFFFF"
+          }
+        },
+        "cloud": {
+          "file": "mascots/cape/cloud/travel.svg",
+          "sha256": "d7d38f01d9889b5270ae20d725186336de0058ff4cc5ca0b908f25fe6a57713e",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#1F2937",
+            "accent": "#1473E6",
+            "background": "#FFFFFF"
+          }
+        }
+      }
+    },
+    "rest": {
+      "label": "休息",
+      "state": "waiting",
+      "outfit": "rest+cape",
+      "sourceOutfit": "rest",
+      "category": "life",
+      "origin": "new-original-accessory",
+      "semanticTags": [
+        "lifestyle-scene",
+        "rest",
+        "illustration-only"
+      ],
+      "capeEnabled": true,
+      "styles": {
+        "minimal": {
+          "file": "mascots/cape/minimal/rest.svg",
+          "sha256": "c94652f0aad04d81ba1c64d0f63015b4acdc54956161a683c786e4b77f0c318b",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#1F2328",
+            "accent": "#2563EB",
+            "background": "#FFFFFF"
+          }
+        },
+        "claude": {
+          "file": "mascots/cape/claude/rest.svg",
+          "sha256": "e7147b4ec90b59646c1ab80b8e1bdfe89b15fc76c4004bd82809738b611b8f42",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#2B2118",
+            "accent": "#D97757",
+            "background": "#F5F1EA"
+          }
+        },
+        "tech": {
+          "file": "mascots/cape/tech/rest.svg",
+          "sha256": "88cf3ef958bf4c7872881db8ddc0d4999a14aec1dad015958cd872afcacc1e22",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#E6EDF3",
+            "accent": "#22D3EE",
+            "background": "#0D1117"
+          }
+        },
+        "animated": {
+          "file": "mascots/cape/animated/rest.svg",
+          "sha256": "0285cfb4bd0a86adf9d991963afe4fa2f4e12c75298453884537c510e69238fc",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#1F2328",
+            "accent": "#2563EB",
+            "background": "#FFFFFF"
+          }
+        },
+        "sticky": {
+          "file": "mascots/cape/sticky/rest.svg",
+          "sha256": "3215bef45805480deb6d4d68e1be26a2fa4ab3b81da77c60440d405ae692b0d1",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#343A40",
+            "accent": "#B08C00",
+            "background": "#FFFFFF"
+          }
+        },
+        "koala": {
+          "file": "mascots/cape/koala/rest.svg",
+          "sha256": "6eaee2159ffdbf72f6c1bb38818de31bf81593c559d853b5c1ef4c6c58462ab3",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#111111",
+            "accent": "#FF6A00",
+            "background": "#FFFFFF"
+          }
+        },
+        "sketch-orange": {
+          "file": "mascots/cape/sketch-orange/rest.svg",
+          "sha256": "30fb36b1cb21fbb7faad56fce055518647e855b1f4ec90d4e630fed5e0d9ea23",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#111111",
+            "accent": "#F04A2A",
+            "background": "#FFFFFF"
+          }
+        },
+        "koala-orange": {
+          "file": "mascots/cape/koala-orange/rest.svg",
+          "sha256": "b9ca9f652b223b9d00e4783199d654bbe13bc1af405f8b9d74fdb3e5b161669e",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#111111",
+            "accent": "#FF6A00",
+            "background": "#FFFFFF"
+          }
+        },
+        "whiteboard": {
+          "file": "mascots/cape/whiteboard/rest.svg",
+          "sha256": "855a7d06746ebdd431cf4f0f788952910fe86df4c697ae8f839b7efe6a6561dc",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#111111",
+            "accent": "#C44732",
+            "background": "#FFFFFF"
+          }
+        },
+        "modern-cards": {
+          "file": "mascots/cape/modern-cards/rest.svg",
+          "sha256": "e55a6fd0f26c33401d9eec70a00736126064811831ad03d6506fa25c5717b244",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#24334A",
+            "accent": "#4C6EF5",
+            "background": "#F7F9FC"
+          }
+        },
+        "pastel": {
+          "file": "mascots/cape/pastel/rest.svg",
+          "sha256": "774418e1f58e45c92a3858fb75d11c7de9e06f5abc32276a3ee06fc119079769",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#263238",
+            "accent": "#486D88",
+            "background": "#FFFFFF"
+          }
+        },
+        "cloud": {
+          "file": "mascots/cape/cloud/rest.svg",
+          "sha256": "047e9df1be7d29d496bb3dca4776453b679145af10b515a323b9cff4b5cc903d",
+          "width": 512,
+          "height": 512,
+          "viewBox": "0 0 160 160",
+          "palette": {
+            "ink": "#1F2937",
+            "accent": "#1473E6",
+            "background": "#FFFFFF"
+          }
+        }
+      }
+    }
+  },
+  "totals": {
+    "poses": 18,
+    "styles": 12,
+    "files": 216
+  },
+  "provenance": {
+    "approvedSource": "tech-diagram-workspace/iteration-17/mascot-states/manifest.json",
+    "sourceManifestSha256": "52b9db67ecc8d77fd7f619800212b2809866584b66593861bfe994589f1b3cf5",
+    "method": "Byte-identical copy of approved upright cape assets. No mirror, rotation, gesture replacement, or redraw.",
+    "semanticPolicy": "Illustrations are visual scenes, not evidence of business completion or security guarantees."
+  }
+}

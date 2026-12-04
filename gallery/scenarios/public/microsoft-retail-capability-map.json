@@ -1,0 +1,425 @@
+{
+  "id": "microsoft-commerce-capabilities",
+  "title": "全渠道零售能力与履约｜Dynamics 365 Commerce",
+  "subtitle": "官方产品能力归纳；不是任何零售企业的部署图。分层与矩阵是本案例的编辑分组，不代表官方运行时分层。",
+  "kind": "capability-map",
+  "sources": {
+    "m-channels": {
+      "url": "https://learn.microsoft.com/en-us/dynamics365/commerce/welcome",
+      "location": "Overview L32–36",
+      "summary": "官方产品覆盖门店、数字渠道、呼叫中心与后台。",
+      "text": "官方产品覆盖门店、数字渠道、呼叫中心与后台。",
+      "kind": "official-documentation",
+      "checkedAt": "2026-11-30"
+    },
+    "m-engage": {
+      "url": "https://learn.microsoft.com/en-us/dynamics365/commerce/welcome",
+      "location": "Overview L35–36",
+      "summary": "官方列出客户经营、会员及搜索等购物能力。",
+      "text": "官方列出客户经营、会员及搜索等购物能力。",
+      "kind": "official-documentation",
+      "checkedAt": "2026-11-30"
+    },
+    "m-operations": {
+      "url": "https://learn.microsoft.com/en-us/dynamics365/commerce/welcome",
+      "location": "Overview L33–37",
+      "summary": "官方列出内容、商品、库存、价格促销与DOM能力。",
+      "text": "官方列出内容、商品、库存、价格促销与DOM能力。",
+      "kind": "official-documentation",
+      "checkedAt": "2026-11-30"
+    },
+    "m-dom": {
+      "url": "https://learn.microsoft.com/en-us/dynamics365/commerce/dom",
+      "location": "DOM overview L33–36",
+      "summary": "官方DOM根据库存、距离、成本和业务约束优化履约来源。",
+      "text": "官方DOM根据库存、距离、成本和业务约束优化履约来源。",
+      "kind": "official-documentation",
+      "checkedAt": "2026-11-30"
+    },
+    "m-store": {
+      "url": "https://learn.microsoft.com/en-us/dynamics365/commerce/dev-itpro/commerce-architecture",
+      "location": "POS/Store Commerce L62–66",
+      "summary": "官方门店操作涵盖现金班次、辅助销售、订单履约与库存。",
+      "text": "官方门店操作涵盖现金班次、辅助销售、订单履约与库存。",
+      "kind": "official-documentation",
+      "checkedAt": "2026-11-30"
+    },
+    "m-analytics": {
+      "url": "https://learn.microsoft.com/en-us/dynamics365/commerce/dev-itpro/commerce-architecture",
+      "location": "Unified data and analytics L44–53",
+      "summary": "官方跨渠道数据与POS/总部分析报告。",
+      "text": "官方跨渠道数据与POS/总部分析报告。",
+      "kind": "official-documentation",
+      "checkedAt": "2026-11-30"
+    }
+  },
+  "layers": [
+    {
+      "id": "microsoft-commerce-capabilities-l1",
+      "label": "全渠道接触点",
+      "evidence": [
+        "m-channels",
+        "m-store"
+      ],
+      "groups": [
+        {
+          "id": "microsoft-commerce-capabilities-g1-1",
+          "label": "交易渠道",
+          "evidence": [
+            "m-channels"
+          ],
+          "items": [
+            {
+              "id": "microsoft-commerce-capabilities-n1-1-1",
+              "label": "门店体验",
+              "evidence": [
+                "m-channels"
+              ]
+            },
+            {
+              "id": "microsoft-commerce-capabilities-n1-1-2",
+              "label": "数字商城",
+              "evidence": [
+                "m-channels"
+              ]
+            },
+            {
+              "id": "microsoft-commerce-capabilities-n1-1-3",
+              "label": "呼叫中心",
+              "evidence": [
+                "m-channels"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "microsoft-commerce-capabilities-g1-2",
+          "label": "门店角色操作",
+          "evidence": [
+            "m-store"
+          ],
+          "items": [
+            {
+              "id": "microsoft-commerce-capabilities-n1-2-1",
+              "label": "现金与班次",
+              "evidence": [
+                "m-store"
+              ]
+            },
+            {
+              "id": "microsoft-commerce-capabilities-n1-2-2",
+              "label": "辅助销售",
+              "evidence": [
+                "m-store"
+              ]
+            },
+            {
+              "id": "microsoft-commerce-capabilities-n1-2-3",
+              "label": "延伸货架",
+              "evidence": [
+                "m-store"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "microsoft-commerce-capabilities-l2",
+      "label": "客户体验与业务运营",
+      "evidence": [
+        "m-engage",
+        "m-operations"
+      ],
+      "groups": [
+        {
+          "id": "microsoft-commerce-capabilities-g2-1",
+          "label": "客户经营",
+          "evidence": [
+            "m-engage"
+          ],
+          "items": [
+            {
+              "id": "microsoft-commerce-capabilities-n2-1-1",
+              "label": "客户画像",
+              "evidence": [
+                "m-engage"
+              ]
+            },
+            {
+              "id": "microsoft-commerce-capabilities-n2-1-2",
+              "label": "购买历史",
+              "evidence": [
+                "m-engage"
+              ]
+            },
+            {
+              "id": "microsoft-commerce-capabilities-n2-1-3",
+              "label": "会员忠诚度",
+              "evidence": [
+                "m-engage"
+              ]
+            },
+            {
+              "id": "microsoft-commerce-capabilities-n2-1-4",
+              "label": "个性化推荐",
+              "evidence": [
+                "m-engage"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "microsoft-commerce-capabilities-g2-2",
+          "label": "购物体验",
+          "evidence": [
+            "m-engage"
+          ],
+          "items": [
+            {
+              "id": "microsoft-commerce-capabilities-n2-2-1",
+              "label": "商品搜索",
+              "evidence": [
+                "m-engage"
+              ]
+            },
+            {
+              "id": "microsoft-commerce-capabilities-n2-2-2",
+              "label": "商品评价",
+              "evidence": [
+                "m-engage"
+              ]
+            },
+            {
+              "id": "microsoft-commerce-capabilities-n2-2-3",
+              "label": "愿望清单",
+              "evidence": [
+                "m-engage"
+              ]
+            },
+            {
+              "id": "microsoft-commerce-capabilities-n2-2-4",
+              "label": "礼品卡",
+              "evidence": [
+                "m-engage"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "microsoft-commerce-capabilities-g2-3",
+          "label": "经营配置",
+          "evidence": [
+            "m-operations"
+          ],
+          "items": [
+            {
+              "id": "microsoft-commerce-capabilities-n2-3-1",
+              "label": "内容与素材",
+              "evidence": [
+                "m-operations"
+              ]
+            },
+            {
+              "id": "microsoft-commerce-capabilities-n2-3-2",
+              "label": "商品经营",
+              "evidence": [
+                "m-operations"
+              ]
+            },
+            {
+              "id": "microsoft-commerce-capabilities-n2-3-3",
+              "label": "价格管理",
+              "evidence": [
+                "m-operations"
+              ]
+            },
+            {
+              "id": "microsoft-commerce-capabilities-n2-3-4",
+              "label": "促销管理",
+              "evidence": [
+                "m-operations"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "microsoft-commerce-capabilities-l3",
+      "label": "库存与订单履约",
+      "evidence": [
+        "m-store",
+        "m-dom"
+      ],
+      "groups": [
+        {
+          "id": "microsoft-commerce-capabilities-g3-1",
+          "label": "运营能力",
+          "evidence": [
+            "m-store"
+          ],
+          "items": [
+            {
+              "id": "microsoft-commerce-capabilities-n3-1-1",
+              "label": "库存管理",
+              "evidence": [
+                "m-store"
+              ]
+            },
+            {
+              "id": "microsoft-commerce-capabilities-n3-1-2",
+              "label": "订单处理",
+              "evidence": [
+                "m-store"
+              ]
+            },
+            {
+              "id": "microsoft-commerce-capabilities-n3-1-3",
+              "label": "订单履约",
+              "evidence": [
+                "m-store"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "microsoft-commerce-capabilities-g3-2",
+          "label": "DOM优化输入",
+          "evidence": [
+            "m-dom"
+          ],
+          "items": [
+            {
+              "id": "microsoft-commerce-capabilities-n3-2-1",
+              "label": "履约节点库存",
+              "evidence": [
+                "m-dom"
+              ]
+            },
+            {
+              "id": "microsoft-commerce-capabilities-n3-2-2",
+              "label": "节点与目的地距离",
+              "evidence": [
+                "m-dom"
+              ]
+            },
+            {
+              "id": "microsoft-commerce-capabilities-n3-2-3",
+              "label": "成本目标",
+              "evidence": [
+                "m-dom"
+              ]
+            },
+            {
+              "id": "microsoft-commerce-capabilities-n3-2-4",
+              "label": "业务约束",
+              "evidence": [
+                "m-dom"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "microsoft-commerce-capabilities-g3-3",
+          "label": "DOM优化能力",
+          "evidence": [
+            "m-dom"
+          ],
+          "items": [
+            {
+              "id": "microsoft-commerce-capabilities-n3-3-1",
+              "label": "履约来源选择",
+              "evidence": [
+                "m-dom"
+              ]
+            },
+            {
+              "id": "microsoft-commerce-capabilities-n3-3-2",
+              "label": "批量与单订单优化",
+              "evidence": [
+                "m-dom"
+              ]
+            },
+            {
+              "id": "microsoft-commerce-capabilities-n3-3-3",
+              "label": "多优化配置",
+              "evidence": [
+                "m-dom"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "microsoft-commerce-capabilities-l4",
+      "label": "分析与业务洞察",
+      "evidence": [
+        "m-analytics"
+      ],
+      "groups": [
+        {
+          "id": "microsoft-commerce-capabilities-g4-1",
+          "label": "渠道分析",
+          "evidence": [
+            "m-analytics"
+          ],
+          "items": [
+            {
+              "id": "microsoft-commerce-capabilities-n4-1-1",
+              "label": "POS实时报告",
+              "evidence": [
+                "m-analytics"
+              ]
+            },
+            {
+              "id": "microsoft-commerce-capabilities-n4-1-2",
+              "label": "总部跨渠道报告",
+              "evidence": [
+                "m-analytics"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "microsoft-commerce-capabilities-g4-2",
+          "label": "数据与洞察",
+          "evidence": [
+            "m-analytics"
+          ],
+          "items": [
+            {
+              "id": "microsoft-commerce-capabilities-n4-2-1",
+              "label": "统一交易数据",
+              "evidence": [
+                "m-analytics"
+              ]
+            },
+            {
+              "id": "microsoft-commerce-capabilities-n4-2-2",
+              "label": "业务指标洞察",
+              "evidence": [
+                "m-analytics"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "relations": [],
+  "presentation": {
+    "preferred": "horizontal-business-layers",
+    "withinLayer": "capability-matrix",
+    "sidebar": null,
+    "relationshipMeaning": "分组为能力分类；无运行调用或时序含义",
+    "defaultStyle": "koala-orange"
+  },
+  "sourceClassification": "official-product-capabilities-not-customer-production",
+  "limitations": [
+    "矩阵邻接不是服务调用。",
+    "DOM输入是优化依据，不建立未经官方说明的串行因果边。",
+    "未列部署组件、消息协议、数据库或虚构业务基数。"
+  ]
+}

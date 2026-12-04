@@ -1,0 +1,348 @@
+{
+  "version": 1,
+  "type": "domain-model",
+  "title": "订单·客户·支付专题｜11对象·3聚合（合成投影视图）",
+  "question": "订单、客户与支付聚合如何通过标识协作，聚合内分别有哪些成员？",
+  "scope": "仅投影订单、客户、支付三聚合；商品、库存、发运未显示，非全量模型，不表示删除其对象或关系",
+  "sources": {
+    "orders": {
+      "text": "订单聚合唯一聚合根为Order（订单）。Order以组合关系包含订单行OrderLine（订单行，entity）；每根对应0..*个此成员，每成员属于1个根。Order以组合关系保留地址快照OrderAddress（下单地址快照，value-object）；每根对应1个此成员，每成员属于1个根。Order以组合关系保留总额OrderTotal（订单总额，value-object）；每根对应1个此成员，每成员属于1个根。",
+      "location": "synthetic-gallery-facts:orders"
+    },
+    "customers": {
+      "text": "客户聚合唯一聚合根为Customer（客户）。Customer以组合关系包含联系人CustomerContact（客户联系人，entity）；每根对应0..*个此成员，每成员属于1个根。Customer以组合关系保留姓名CustomerName（客户姓名，value-object）；每根对应1个此成员，每成员属于1个根。Customer以组合关系保留电话CustomerPhone（联系电话，value-object）；每根对应1个此成员，每成员属于1个根。",
+      "location": "synthetic-gallery-facts:customers"
+    },
+    "products": {
+      "text": "商品聚合唯一聚合根为Product（商品）。Product以组合关系包含规格ProductVariant（商品规格，entity）；每根对应1..*个此成员，每成员属于1个根。Product以组合关系保留编码Sku（商品编码，value-object）；每根对应1个此成员，每成员属于1个根。Product以组合关系保留单价UnitPrice（商品单价，value-object）；每根对应1个此成员，每成员属于1个根。",
+      "location": "synthetic-gallery-facts:products"
+    },
+    "inventory": {
+      "text": "库存聚合唯一聚合根为Inventory（库存）。Inventory以组合关系包含批次StockLot（库存批次，entity）；每根对应0..*个此成员，每成员属于1个根。Inventory以组合关系保留数量Quantity（库存数量，value-object）；每根对应1个此成员，每成员属于1个根。",
+      "location": "synthetic-gallery-facts:inventory"
+    },
+    "payments": {
+      "text": "支付聚合唯一聚合根为Payment（支付）。Payment以组合关系包含支付尝试PaymentAttempt（支付尝试，entity）；每根对应0..*个此成员，每成员属于1个根。Payment以组合关系保留支付金额PaidAmount（支付金额，value-object）；每根对应1个此成员，每成员属于1个根。",
+      "location": "synthetic-gallery-facts:payments"
+    },
+    "shipments": {
+      "text": "发运聚合唯一聚合根为Shipment（发运）。Shipment以组合关系包含包裹ShipmentParcel（发运包裹，entity）；每根对应1..*个此成员，每成员属于1个根。Shipment以组合关系保留运单编号TrackingNumber（运单编号，value-object）；每根对应1个此成员，每成员属于1个根。Shipment以组合关系保留配送地址DeliveryAddress（配送地址，value-object）；每根对应1个此成员，每成员属于1个根。",
+      "location": "synthetic-gallery-facts:shipments"
+    },
+    "id_roles": {
+      "text": "四条跨聚合关系：Order用customerId引用恰1个Customer，Customer可被0..*个Order引用；Inventory用productId引用恰1个Product，Product可被0..*个Inventory引用；Payment与Shipment各用自己的orderId引用恰1个Order，Order可分别被0..*个Payment和Shipment引用。引用只保存标识，不组合对方对象。除这些和聚合内组合外，不推断额外对象关联。",
+      "location": "synthetic-gallery-facts:id_roles"
+    },
+    "projection_scope": {
+      "text": "本图是原22对象6聚合订单履约教学模型的专题投影视图，原模型路径gallery/scenarios/semantic/domain-fulfillment-22.json。仅展示orders、customers、payments三个聚合全部11个原对象及其10条范围内原关系。所有原ID、类型、成员、基数、reference及evidence逐字保留。商品、库存、发运及与之相关关系未在本视图显示，应在全量22对象图查看，不声称不存在或已删除。来源原模型全部合成，不代表用户生产事实。",
+      "location": "projection-of:gallery/scenarios/semantic/domain-fulfillment-22.json"
+    }
+  },
+  "nodes": [
+    {
+      "id": "order",
+      "label": "订单",
+      "kind": "root",
+      "evidence": [
+        "orders"
+      ],
+      "english": "Order",
+      "group": "orders"
+    },
+    {
+      "id": "line",
+      "label": "订单行",
+      "kind": "entity",
+      "evidence": [
+        "orders"
+      ],
+      "english": "OrderLine",
+      "group": "orders"
+    },
+    {
+      "id": "order_address",
+      "label": "下单地址快照",
+      "kind": "value-object",
+      "evidence": [
+        "orders"
+      ],
+      "english": "OrderAddress",
+      "group": "orders"
+    },
+    {
+      "id": "total",
+      "label": "订单总额",
+      "kind": "value-object",
+      "evidence": [
+        "orders"
+      ],
+      "english": "OrderTotal",
+      "group": "orders"
+    },
+    {
+      "id": "customer",
+      "label": "客户",
+      "kind": "root",
+      "evidence": [
+        "customers"
+      ],
+      "english": "Customer",
+      "group": "customers"
+    },
+    {
+      "id": "contact",
+      "label": "客户联系人",
+      "kind": "entity",
+      "evidence": [
+        "customers"
+      ],
+      "english": "CustomerContact",
+      "group": "customers"
+    },
+    {
+      "id": "customer_name",
+      "label": "客户姓名",
+      "kind": "value-object",
+      "evidence": [
+        "customers"
+      ],
+      "english": "CustomerName",
+      "group": "customers"
+    },
+    {
+      "id": "phone",
+      "label": "联系电话",
+      "kind": "value-object",
+      "evidence": [
+        "customers"
+      ],
+      "english": "CustomerPhone",
+      "group": "customers"
+    },
+    {
+      "id": "payment",
+      "label": "支付",
+      "kind": "root",
+      "evidence": [
+        "payments"
+      ],
+      "english": "Payment",
+      "group": "payments"
+    },
+    {
+      "id": "attempt",
+      "label": "支付尝试",
+      "kind": "entity",
+      "evidence": [
+        "payments"
+      ],
+      "english": "PaymentAttempt",
+      "group": "payments"
+    },
+    {
+      "id": "paid_amount",
+      "label": "支付金额",
+      "kind": "value-object",
+      "evidence": [
+        "payments"
+      ],
+      "english": "PaidAmount",
+      "group": "payments"
+    }
+  ],
+  "edges": [
+    {
+      "id": "owns_line",
+      "from": "order",
+      "to": "line",
+      "kind": "composition",
+      "label": "包含订单行",
+      "evidence": [
+        "orders"
+      ],
+      "fromCard": "1",
+      "toCard": "0..*"
+    },
+    {
+      "id": "owns_order_address",
+      "from": "order",
+      "to": "order_address",
+      "kind": "composition",
+      "label": "保留地址快照",
+      "evidence": [
+        "orders"
+      ],
+      "fromCard": "1",
+      "toCard": "1"
+    },
+    {
+      "id": "owns_total",
+      "from": "order",
+      "to": "total",
+      "kind": "composition",
+      "label": "保留总额",
+      "evidence": [
+        "orders"
+      ],
+      "fromCard": "1",
+      "toCard": "1"
+    },
+    {
+      "id": "owns_contact",
+      "from": "customer",
+      "to": "contact",
+      "kind": "composition",
+      "label": "包含联系人",
+      "evidence": [
+        "customers"
+      ],
+      "fromCard": "1",
+      "toCard": "0..*"
+    },
+    {
+      "id": "owns_customer_name",
+      "from": "customer",
+      "to": "customer_name",
+      "kind": "composition",
+      "label": "保留姓名",
+      "evidence": [
+        "customers"
+      ],
+      "fromCard": "1",
+      "toCard": "1"
+    },
+    {
+      "id": "owns_phone",
+      "from": "customer",
+      "to": "phone",
+      "kind": "composition",
+      "label": "保留电话",
+      "evidence": [
+        "customers"
+      ],
+      "fromCard": "1",
+      "toCard": "1"
+    },
+    {
+      "id": "owns_attempt",
+      "from": "payment",
+      "to": "attempt",
+      "kind": "composition",
+      "label": "包含支付尝试",
+      "evidence": [
+        "payments"
+      ],
+      "fromCard": "1",
+      "toCard": "0..*"
+    },
+    {
+      "id": "owns_paid_amount",
+      "from": "payment",
+      "to": "paid_amount",
+      "kind": "composition",
+      "label": "保留支付金额",
+      "evidence": [
+        "payments"
+      ],
+      "fromCard": "1",
+      "toCard": "1"
+    },
+    {
+      "id": "ref_0",
+      "from": "order",
+      "to": "customer",
+      "kind": "id-reference",
+      "label": "客户标识",
+      "evidence": [
+        "id_roles"
+      ],
+      "reference": "customerId",
+      "fromCard": "0..*",
+      "toCard": "1"
+    },
+    {
+      "id": "ref_2",
+      "from": "payment",
+      "to": "order",
+      "kind": "id-reference",
+      "label": "支付对应订单",
+      "evidence": [
+        "id_roles"
+      ],
+      "reference": "orderId",
+      "fromCard": "0..*",
+      "toCard": "1"
+    }
+  ],
+  "groups": [
+    {
+      "id": "orders",
+      "label": "订单聚合",
+      "evidence": [
+        "orders"
+      ],
+      "kind": "aggregate"
+    },
+    {
+      "id": "customers",
+      "label": "客户聚合",
+      "evidence": [
+        "customers"
+      ],
+      "kind": "aggregate"
+    },
+    {
+      "id": "payments",
+      "label": "支付聚合",
+      "evidence": [
+        "payments"
+      ],
+      "kind": "aggregate"
+    }
+  ],
+  "composition": {
+    "density": "medium",
+    "focus": [
+      "order"
+    ],
+    "direction": "RIGHT",
+    "readingWidth": 4000,
+    "minFontSize": 12
+  },
+  "context": "订单履约教学上下文",
+  "caption": {
+    "title": "订单·客户·支付专题视图",
+    "text": "商品、库存、发运未在本图展示；完整22对象模型保留原关系。",
+    "focus": [
+      "专题视图"
+    ],
+    "evidence": [
+      "projection_scope"
+    ]
+  },
+  "lockText": [
+    "订单",
+    "订单行",
+    "下单地址快照",
+    "订单总额",
+    "客户",
+    "客户联系人",
+    "客户姓名",
+    "联系电话",
+    "支付",
+    "支付尝试",
+    "支付金额",
+    "包含订单行",
+    "保留地址快照",
+    "保留总额",
+    "包含联系人",
+    "保留姓名",
+    "保留电话",
+    "包含支付尝试",
+    "保留支付金额",
+    "客户标识",
+    "支付对应订单",
+    "订单·客户·支付专题视图",
+    "商品、库存、发运未在本图展示；完整22对象模型保留原关系。"
+  ]
+}

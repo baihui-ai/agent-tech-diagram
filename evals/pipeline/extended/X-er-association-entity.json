@@ -1,0 +1,117 @@
+{
+  "version": 1,
+  "type": "er",
+  "title": "X-er-association-entity",
+  "question": "完整保留明确的合成业务事实与图型符号",
+  "scope": "独立合成测试；不代表真实生产系统",
+  "sources": {
+    "facts": {
+      "text": "学生与课程的多对多通过Enrollment关联表表达。Enrollment的student_id与course_id共同构成主键，并分别为Student.id与Course.id的外键。每报名行恰属一个学生和一门课程；每学生和课程可有零至多报名。",
+      "location": "independent-synthetic-fixture:X-er-association-entity"
+    }
+  },
+  "nodes": [
+    {
+      "id": "student",
+      "label": "Student",
+      "kind": "table",
+      "evidence": [
+        "facts"
+      ],
+      "fields": [
+        {
+          "name": "id",
+          "type": "bigint",
+          "key": "PK"
+        }
+      ]
+    },
+    {
+      "id": "course",
+      "label": "Course",
+      "kind": "table",
+      "evidence": [
+        "facts"
+      ],
+      "fields": [
+        {
+          "name": "id",
+          "type": "bigint",
+          "key": "PK"
+        }
+      ]
+    },
+    {
+      "id": "enroll",
+      "label": "Enrollment",
+      "kind": "table",
+      "evidence": [
+        "facts"
+      ],
+      "fields": [
+        {
+          "name": "student_id",
+          "type": "bigint",
+          "key": "PK+FK",
+          "references": {
+            "table": "student",
+            "field": "id"
+          }
+        },
+        {
+          "name": "course_id",
+          "type": "bigint",
+          "key": "PK+FK",
+          "references": {
+            "table": "course",
+            "field": "id"
+          }
+        },
+        {
+          "name": "enrolled_at",
+          "type": "timestamp",
+          "key": ""
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "fk-student",
+      "to": "student",
+      "kind": "relationship",
+      "label": "学生选课",
+      "evidence": [
+        "facts"
+      ],
+      "fromField": "student_id",
+      "toField": "id",
+      "fromCard": "0..*",
+      "toCard": "1",
+      "from": "enroll"
+    },
+    {
+      "id": "fk-course",
+      "to": "course",
+      "kind": "relationship",
+      "label": "课程报名",
+      "evidence": [
+        "facts"
+      ],
+      "fromField": "course_id",
+      "toField": "id",
+      "fromCard": "0..*",
+      "toCard": "1",
+      "from": "enroll"
+    }
+  ],
+  "groups": [],
+  "composition": {
+    "density": "medium",
+    "focus": [
+      "student"
+    ],
+    "direction": "RIGHT",
+    "readingWidth": 1800
+  }
+}

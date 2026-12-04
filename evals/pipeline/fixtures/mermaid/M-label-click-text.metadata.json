@@ -1,0 +1,20 @@
+{
+  "title": "独立Mermaid测试",
+  "question": "完整表达显式流程",
+  "scope": "测试流程",
+  "sources": {
+    "s": {
+      "text": "flowchart LR\nA([开始])\nB[click按钮提示]\nC([结束])\nA --> B\nB --> C\n",
+      "location": "independent-synthetic-fixture:M-label-click-text"
+    }
+  },
+  "evidence": [
+    "s"
+  ],
+  "composition": {
+    "density": "medium",
+    "focus": [],
+    "direction": "RIGHT",
+    "readingWidth": 1200
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "version": 1,
+  "type": "sequence",
+  "title": "嵌套时序",
+  "question": "边界",
+  "scope": "独立合成回归：子组在数组中先于父组",
+  "sources": {
+    "S": {
+      "text": "A/B in Child in Root, C outside",
+      "location": "independent-synthetic:sequence-nested-child-first"
+    }
+  },
+  "nodes": [
+    {
+      "id": "A",
+      "kind": "participant",
+      "label": "A",
+      "description": "角色A",
+      "evidence": [
+        "S"
+      ],
+      "group": "Child"
+    },
+    {
+      "id": "B",
+      "kind": "participant",
+      "label": "B",
+      "description": "角色B",
+      "evidence": [
+        "S"
+      ],
+      "group": "Child"
+    },
+    {
+      "id": "C",
+      "kind": "participant",
+      "label": "C",
+      "description": "角色C",
+      "evidence": [
+        "S"
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "id": "Child",
+      "label": "内部子组",
+      "evidence": [
+        "S"
+      ],
+      "parent": "Root"
+    },
+    {
+      "id": "Root",
+      "label": "系统边界",
+      "evidence": [
+        "S"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "E",
+      "from": "A",
+      "to": "C",
+      "kind": "async",
+      "order": 1,
+      "label": "消息",
+      "evidence": [
+        "S"
+      ]
+    }
+  ],
+  "composition": {
+    "readingWidth": 4000,
+    "showMascot": false,
+    "density": "medium",
+    "focus": [],
+    "direction": "RIGHT"
+  }
+}

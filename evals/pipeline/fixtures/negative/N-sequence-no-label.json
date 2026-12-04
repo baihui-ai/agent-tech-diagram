@@ -1,0 +1,97 @@
+{
+  "version": 1,
+  "type": "sequence",
+  "title": "sequence：独立显式测试输入",
+  "question": "准确表达测试原文中的对象、关系与约束",
+  "scope": "订单测试范围",
+  "sources": {
+    "s": {
+      "text": "客户调用订单应用提交订单，订单应用异步通知仓库，仓库返回接收结果，订单应用向客户返回提交结果。按该顺序。",
+      "location": "independent-synthetic-fixture:sequence"
+    }
+  },
+  "nodes": [
+    {
+      "id": "customer",
+      "label": "客户",
+      "kind": "actor",
+      "evidence": [
+        "s"
+      ],
+      "description": "提交订单"
+    },
+    {
+      "id": "order",
+      "label": "订单应用",
+      "kind": "participant",
+      "evidence": [
+        "s"
+      ],
+      "description": "受理订单"
+    },
+    {
+      "id": "warehouse",
+      "label": "仓库",
+      "kind": "participant",
+      "evidence": [
+        "s"
+      ],
+      "description": "接收订单通知"
+    }
+  ],
+  "edges": [
+    {
+      "id": "q1",
+      "from": "customer",
+      "to": "order",
+      "kind": "sync",
+      "label": "",
+      "evidence": [
+        "s"
+      ],
+      "order": 1
+    },
+    {
+      "id": "q2",
+      "from": "order",
+      "to": "warehouse",
+      "kind": "async",
+      "label": "订单通知",
+      "evidence": [
+        "s"
+      ],
+      "order": 2
+    },
+    {
+      "id": "q3",
+      "from": "warehouse",
+      "to": "order",
+      "kind": "return",
+      "label": "已接收",
+      "evidence": [
+        "s"
+      ],
+      "order": 3
+    },
+    {
+      "id": "q4",
+      "from": "order",
+      "to": "customer",
+      "kind": "return",
+      "label": "提交结果",
+      "evidence": [
+        "s"
+      ],
+      "order": 4
+    }
+  ],
+  "groups": [],
+  "composition": {
+    "density": "medium",
+    "focus": [
+      "customer"
+    ],
+    "direction": "RIGHT",
+    "readingWidth": 1200
+  }
+}

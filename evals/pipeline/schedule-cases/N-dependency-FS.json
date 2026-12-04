@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "type": "gantt",
+  "title": "N-dependency-FS",
+  "question": "核对独立手算的依赖与总时差",
+  "scope": "无工作日历和资源限制的合成排期",
+  "sources": {
+    "facts": {
+      "text": "合成排期，起点2027-01-01，日历天。任务(id,起点偏移,工期)：[('A', 0, 2), ('B', 1, 1)]。依赖(from,to,type,lag)：[('A', 'B', 'FS', 0)]。闭区间task，milestone零工期。",
+      "location": "independent-synthetic-fixture:N-dependency-FS"
+    }
+  },
+  "nodes": [
+    {
+      "id": "A",
+      "label": "A",
+      "kind": "task",
+      "start": "2027-01-01",
+      "end": "2027-01-02",
+      "group": "lane",
+      "evidence": [
+        "facts"
+      ]
+    },
+    {
+      "id": "B",
+      "label": "B",
+      "kind": "task",
+      "start": "2027-01-02",
+      "end": "2027-01-02",
+      "group": "lane",
+      "evidence": [
+        "facts"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "dep0",
+      "from": "A",
+      "to": "B",
+      "kind": "dependency",
+      "label": "A FS+0d B",
+      "dependencyType": "FS",
+      "lag": 0,
+      "evidence": [
+        "facts"
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "id": "lane",
+      "label": "测试计划",
+      "evidence": [
+        "facts"
+      ]
+    }
+  ],
+  "composition": {
+    "density": "medium",
+    "focus": [
+      "A"
+    ],
+    "direction": "RIGHT",
+    "readingWidth": 2400
+  },
+  "criticalPath": false,
+  "scheduleMode": "asap"
+}

@@ -1,0 +1,89 @@
+{
+  "version": 1,
+  "type": "c4",
+  "title": "c4：独立显式测试输入",
+  "question": "准确表达测试原文中的对象、关系与约束",
+  "scope": "订单测试范围",
+  "sources": {
+    "s": {
+      "text": "C4 Container：客户为外部人员，通过HTTPS提交订单给订单系统内的订单应用；应用用Java Spring Boot负责订单处理，用SQL读写PostgreSQL订单库；订单库负责持久化。",
+      "location": "independent-synthetic-fixture:c4"
+    }
+  },
+  "nodes": [
+    {
+      "id": "customer",
+      "label": "客户",
+      "kind": "person",
+      "evidence": [
+        "s"
+      ],
+      "description": "提交订单的外部客户"
+    },
+    {
+      "id": "app",
+      "label": "订单应用",
+      "kind": "container",
+      "evidence": [
+        "s"
+      ],
+      "description": "负责订单处理",
+      "technology": "Java Spring Boot",
+      "group": "system"
+    },
+    {
+      "id": "db",
+      "label": "订单库",
+      "kind": "container",
+      "evidence": [
+        "s"
+      ],
+      "description": "负责订单持久化",
+      "technology": "PostgreSQL",
+      "group": "system"
+    }
+  ],
+  "edges": [
+    {
+      "id": "c1",
+      "from": "customer",
+      "to": "app",
+      "kind": "uses",
+      "label": "提交订单",
+      "evidence": [
+        "s"
+      ],
+      "protocol": "HTTPS"
+    },
+    {
+      "id": "c2",
+      "from": "app",
+      "to": "db",
+      "kind": "uses",
+      "label": "读写订单",
+      "evidence": [
+        "s"
+      ],
+      "protocol": "SQL"
+    }
+  ],
+  "groups": [
+    {
+      "id": "system",
+      "label": "订单系统",
+      "evidence": [
+        "s"
+      ]
+    }
+  ],
+  "composition": {
+    "density": "medium",
+    "focus": [
+      "customer"
+    ],
+    "direction": "RIGHT",
+    "readingWidth": 1200
+  },
+  "level": "context",
+  "boundary": "system"
+}

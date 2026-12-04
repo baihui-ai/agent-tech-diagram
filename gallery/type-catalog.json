@@ -1,0 +1,398 @@
+{
+  "version": 1,
+  "scope": "18独立注册图型；当前基础矩阵按注册图型×12风格×2边框动态生成432格。历史17入口408格证据独立保留；architecture-panorama为PPT1920独立能力全景，显式不参与旧screen600/648。原15core输入及语义不变。",
+  "outlines": [
+    "hand-drawn",
+    "normal"
+  ],
+  "types": [
+    {
+      "id": "domain-model",
+      "label": "领域模型",
+      "renderer": "core",
+      "model": "evals/pipeline/cases/domain-model.json",
+      "motion": {
+        "applicable": false,
+        "reason": "此入口中的关系不表示执行流，不把静态结构/盘点/计划关系加成运行流。"
+      }
+    },
+    {
+      "id": "event-storming",
+      "label": "命令/事件盘点",
+      "renderer": "core",
+      "model": "evals/pipeline/cases/event-storming.json",
+      "motion": {
+        "applicable": false,
+        "reason": "此入口中的关系不表示执行流，不把静态结构/盘点/计划关系加成运行流。"
+      }
+    },
+    {
+      "id": "context-map",
+      "label": "限界上下文地图",
+      "renderer": "core",
+      "model": "evals/pipeline/cases/context-map.json",
+      "motion": {
+        "applicable": false,
+        "reason": "此入口中的关系不表示执行流，不把静态结构/盘点/计划关系加成运行流。"
+      }
+    },
+    {
+      "id": "c4",
+      "label": "C4架构",
+      "renderer": "core",
+      "model": "evals/pipeline/cases/c4.json",
+      "motion": {
+        "applicable": true,
+        "reason": "仅对明确有向通信/控制流增加阅读提示，不代表耗时、并发或完成。"
+      }
+    },
+    {
+      "id": "sequence",
+      "label": "时序",
+      "renderer": "core",
+      "model": "evals/pipeline/cases/sequence.json",
+      "motion": {
+        "applicable": true,
+        "reason": "仅对明确有向通信/控制流增加阅读提示，不代表耗时、并发或完成。"
+      }
+    },
+    {
+      "id": "class",
+      "label": "UML类",
+      "renderer": "core",
+      "model": "evals/pipeline/cases/class.json",
+      "motion": {
+        "applicable": false,
+        "reason": "此入口中的关系不表示执行流，不把静态结构/盘点/计划关系加成运行流。"
+      }
+    },
+    {
+      "id": "activity",
+      "label": "活动",
+      "renderer": "core",
+      "model": "evals/pipeline/cases/activity.json",
+      "motion": {
+        "applicable": true,
+        "reason": "仅对明确有向通信/控制流增加阅读提示，不代表耗时、并发或完成。"
+      }
+    },
+    {
+      "id": "state",
+      "label": "状态",
+      "renderer": "core",
+      "model": "evals/pipeline/cases/state.json",
+      "motion": {
+        "applicable": true,
+        "reason": "仅对明确有向通信/控制流增加阅读提示，不代表耗时、并发或完成。"
+      }
+    },
+    {
+      "id": "usecase",
+      "label": "用例",
+      "renderer": "core",
+      "model": "evals/pipeline/cases/usecase.json",
+      "motion": {
+        "applicable": false,
+        "reason": "此入口中的关系不表示执行流，不把静态结构/盘点/计划关系加成运行流。"
+      }
+    },
+    {
+      "id": "gantt",
+      "label": "甘特",
+      "renderer": "core",
+      "model": "evals/pipeline/cases/gantt.json",
+      "motion": {
+        "applicable": false,
+        "reason": "此入口中的关系不表示执行流，不把静态结构/盘点/计划关系加成运行流。"
+      }
+    },
+    {
+      "id": "roadmap",
+      "label": "路线图",
+      "renderer": "core",
+      "model": "evals/pipeline/cases/roadmap.json",
+      "motion": {
+        "applicable": false,
+        "reason": "此入口中的关系不表示执行流，不把静态结构/盘点/计划关系加成运行流。"
+      }
+    },
+    {
+      "id": "er",
+      "label": "ER关系",
+      "renderer": "core",
+      "model": "evals/pipeline/cases/er.json",
+      "motion": {
+        "applicable": false,
+        "reason": "此入口中的关系不表示执行流，不把静态结构/盘点/计划关系加成运行流。"
+      }
+    },
+    {
+      "id": "flowchart",
+      "label": "流程",
+      "renderer": "core",
+      "model": "evals/pipeline/cases/flowchart.json",
+      "motion": {
+        "applicable": true,
+        "reason": "仅对明确有向通信/控制流增加阅读提示，不代表耗时、并发或完成。"
+      }
+    },
+    {
+      "id": "dfd",
+      "label": "数据流",
+      "renderer": "core",
+      "model": "evals/pipeline/cases/dfd.json",
+      "motion": {
+        "applicable": true,
+        "reason": "仅对明确有向通信/控制流增加阅读提示，不代表耗时、并发或完成。"
+      }
+    },
+    {
+      "id": "network-topology",
+      "label": "网络拓扑",
+      "renderer": "core",
+      "model": "evals/pipeline/cases/network-topology.json",
+      "motion": {
+        "applicable": true,
+        "reason": "仅对明确有向通信/控制流增加阅读提示，不代表耗时、并发或完成。"
+      }
+    },
+    {
+      "id": "enterprise-overview",
+      "label": "企业数字化全景组合",
+      "renderer": "overview",
+      "model": "gallery/scenarios/overview/enterprise-overview.json",
+      "motion": {
+        "applicable": false,
+        "reason": "信息接口/治理约束/改进目标不是运行时序，使用静态全景。"
+      }
+    },
+    {
+      "id": "domain-landscape",
+      "label": "多限界上下文领域全景",
+      "renderer": "landscape",
+      "model": "gallery/scenarios/landscape/commerce-56.json",
+      "motion": {
+        "applicable": false,
+        "reason": "组合、ID引用与事件契约不是一条执行链，保留结构与契约索引。"
+      }
+    },
+    {
+      "id": "architecture-panorama",
+      "label": "架构全景图",
+      "renderer": "panorama",
+      "model": "gallery/scenarios/public/ecommerce-capability-detailed.json",
+      "profile": "ppt-readable",
+      "width": 1920,
+      "legacyScreen": false,
+      "legacyScreenReason": "独立架构全景只支持PPT 1920源图；不加入旧屏幕80%预算600/648合同。",
+      "motion": {
+        "applicable": false,
+        "reason": "业务层、中心和能力项的分类邻接不表示运行调用或执行流，保持静态全景。"
+      }
+    }
+  ],
+  "featureCases": [
+    {
+      "id": "domain-bilingual",
+      "type": "domain-model",
+      "model": "evals/pipeline/cases/domain-model.json",
+      "expectation": "domainLabels:names-only；英文16/中文14两带，无[root]等第三行，根身份仍在聚合头可核对"
+    },
+    {
+      "id": "event-57-domains-columns",
+      "type": "event-storming",
+      "model": "gallery/scenarios/business/ecommerce-command-events.json",
+      "expectation": "eventColumns:2+eventColorMode:domain-role；57命令/事件完整配对、领域角色配色与两列布局，无顺序因果箭头"
+    },
+    {
+      "id": "curved-ring-c4",
+      "type": "c4",
+      "model": "gallery/scenarios/process/c4-commerce-containers.json",
+      "expectation": "仅普通容器卡片重点圆圈；路线保留原关系与端点，曲线不穿字"
+    },
+    {
+      "id": "curved-ring-flowchart",
+      "type": "flowchart",
+      "model": "gallery/scenarios/process/flowchart-fulfillment-24-nodes.json",
+      "expectation": "普通process卡片重点圆圈，起止/判断标准符号不变"
+    },
+    {
+      "id": "curved-ring-activity",
+      "type": "activity",
+      "model": "evals/pipeline/extended/X-activity-multiple-decisions.json",
+      "expectation": "普通process卡片重点圆圈，泳道/开始结束/并行符号不变"
+    },
+    {
+      "id": "adaptive-es57",
+      "type": "event-storming",
+      "model": "gallery/scenarios/business/ecommerce-command-events.json",
+      "expectation": "A13：原事实完整；普通卡片等宽、重要标题单行、居中；同源码comfortable仅作源字号/高度对照，不固定画布或按比例缩放",
+      "comparison": "comfortable",
+      "group": "adaptive-complex"
+    },
+    {
+      "id": "adaptive-domain22",
+      "type": "domain-model",
+      "model": "gallery/scenarios/semantic/domain-fulfillment-22.json",
+      "expectation": "A13：原事实完整；普通卡片等宽、重要标题单行、居中；同源码comfortable仅作源字号/高度对照，不固定画布或按比例缩放",
+      "comparison": "comfortable",
+      "group": "adaptive-complex"
+    },
+    {
+      "id": "adaptive-flow24",
+      "type": "flowchart",
+      "model": "gallery/scenarios/process/flowchart-fulfillment-24-nodes.json",
+      "expectation": "A13：原事实完整；普通卡片等宽、重要标题单行、居中；同源码comfortable仅作源字号/高度对照，不固定画布或按比例缩放",
+      "comparison": "comfortable",
+      "group": "adaptive-complex"
+    },
+    {
+      "id": "adaptive-c4-complex",
+      "type": "c4",
+      "model": "gallery/scenarios/process/c4-commerce-containers.json",
+      "expectation": "A13：原事实完整；普通卡片等宽、重要标题单行、居中；同源码comfortable仅作源字号/高度对照，不固定画布或按比例缩放",
+      "comparison": "comfortable",
+      "group": "adaptive-complex"
+    },
+    {
+      "id": "adaptive-base-domain-model",
+      "type": "domain-model",
+      "model": "evals/pipeline/cases/domain-model.json",
+      "expectation": "nodeSizing adaptive核心支持性；保持特殊glyph/时间比例；普通卡片共享宽和标题单行，保留全部原文",
+      "comparison": "comfortable",
+      "group": "adaptive-core-support"
+    },
+    {
+      "id": "adaptive-base-event-storming",
+      "type": "event-storming",
+      "model": "evals/pipeline/cases/event-storming.json",
+      "expectation": "nodeSizing adaptive核心支持性；保持特殊glyph/时间比例；普通卡片共享宽和标题单行，保留全部原文",
+      "comparison": "comfortable",
+      "group": "adaptive-core-support"
+    },
+    {
+      "id": "adaptive-base-context-map",
+      "type": "context-map",
+      "model": "evals/pipeline/cases/context-map.json",
+      "expectation": "nodeSizing adaptive核心支持性；保持特殊glyph/时间比例；普通卡片共享宽和标题单行，保留全部原文",
+      "comparison": "comfortable",
+      "group": "adaptive-core-support"
+    },
+    {
+      "id": "adaptive-base-c4",
+      "type": "c4",
+      "model": "evals/pipeline/cases/c4.json",
+      "expectation": "nodeSizing adaptive核心支持性；保持特殊glyph/时间比例；普通卡片共享宽和标题单行，保留全部原文",
+      "comparison": "comfortable",
+      "group": "adaptive-core-support"
+    },
+    {
+      "id": "adaptive-base-sequence",
+      "type": "sequence",
+      "model": "evals/pipeline/cases/sequence.json",
+      "expectation": "nodeSizing adaptive核心支持性；保持特殊glyph/时间比例；普通卡片共享宽和标题单行，保留全部原文",
+      "comparison": "comfortable",
+      "group": "adaptive-core-support"
+    },
+    {
+      "id": "adaptive-base-class",
+      "type": "class",
+      "model": "evals/pipeline/cases/class.json",
+      "expectation": "nodeSizing adaptive核心支持性；保持特殊glyph/时间比例；普通卡片共享宽和标题单行，保留全部原文",
+      "comparison": "comfortable",
+      "group": "adaptive-core-support"
+    },
+    {
+      "id": "adaptive-base-activity",
+      "type": "activity",
+      "model": "evals/pipeline/cases/activity.json",
+      "expectation": "nodeSizing adaptive核心支持性；保持特殊glyph/时间比例；普通卡片共享宽和标题单行，保留全部原文",
+      "comparison": "comfortable",
+      "group": "adaptive-core-support"
+    },
+    {
+      "id": "adaptive-base-state",
+      "type": "state",
+      "model": "evals/pipeline/cases/state.json",
+      "expectation": "nodeSizing adaptive核心支持性；保持特殊glyph/时间比例；普通卡片共享宽和标题单行，保留全部原文",
+      "comparison": "comfortable",
+      "group": "adaptive-core-support"
+    },
+    {
+      "id": "adaptive-base-usecase",
+      "type": "usecase",
+      "model": "evals/pipeline/cases/usecase.json",
+      "expectation": "nodeSizing adaptive核心支持性；保持特殊glyph/时间比例；普通卡片共享宽和标题单行，保留全部原文",
+      "comparison": "comfortable",
+      "group": "adaptive-core-support"
+    },
+    {
+      "id": "adaptive-base-gantt",
+      "type": "gantt",
+      "model": "evals/pipeline/cases/gantt.json",
+      "expectation": "nodeSizing adaptive核心支持性；保持特殊glyph/时间比例；普通卡片共享宽和标题单行，保留全部原文",
+      "comparison": "comfortable",
+      "group": "adaptive-core-support"
+    },
+    {
+      "id": "adaptive-base-roadmap",
+      "type": "roadmap",
+      "model": "evals/pipeline/cases/roadmap.json",
+      "expectation": "nodeSizing adaptive核心支持性；保持特殊glyph/时间比例；普通卡片共享宽和标题单行，保留全部原文",
+      "comparison": "comfortable",
+      "group": "adaptive-core-support"
+    },
+    {
+      "id": "adaptive-base-er",
+      "type": "er",
+      "model": "evals/pipeline/cases/er.json",
+      "expectation": "nodeSizing adaptive核心支持性；保持特殊glyph/时间比例；普通卡片共享宽和标题单行，保留全部原文",
+      "comparison": "comfortable",
+      "group": "adaptive-core-support"
+    },
+    {
+      "id": "adaptive-base-flowchart",
+      "type": "flowchart",
+      "model": "evals/pipeline/cases/flowchart.json",
+      "expectation": "nodeSizing adaptive核心支持性；保持特殊glyph/时间比例；普通卡片共享宽和标题单行，保留全部原文",
+      "comparison": "comfortable",
+      "group": "adaptive-core-support"
+    },
+    {
+      "id": "adaptive-base-dfd",
+      "type": "dfd",
+      "model": "evals/pipeline/cases/dfd.json",
+      "expectation": "nodeSizing adaptive核心支持性；保持特殊glyph/时间比例；普通卡片共享宽和标题单行，保留全部原文",
+      "comparison": "comfortable",
+      "group": "adaptive-core-support"
+    },
+    {
+      "id": "adaptive-base-network-topology",
+      "type": "network-topology",
+      "model": "evals/pipeline/cases/network-topology.json",
+      "expectation": "nodeSizing adaptive核心支持性；保持特殊glyph/时间比例；普通卡片共享宽和标题单行，保留全部原文",
+      "comparison": "comfortable",
+      "group": "adaptive-core-support"
+    }
+  ],
+  "gaps": [
+    {
+      "id": "bpmn",
+      "label": "完整BPMN事件/网关/泳道语义",
+      "status": "gap",
+      "reason": "现有activity/flowchart不是BPMN解释器。"
+    },
+    {
+      "id": "rule-decision-model",
+      "label": "规则决策模型/决策表",
+      "status": "gap",
+      "reason": "普通decision节点不等于规则决策语言或完整决策表。"
+    },
+    {
+      "id": "event-storming-policy",
+      "label": "完整事件风暴Policy/Actor/外部系统建模",
+      "status": "gap",
+      "reason": "当前命令事件配对盘点不包含完整Policy/Actor编排，不以N/A计通过。"
+    }
+  ]
+}

@@ -1,0 +1,809 @@
+{
+  "version": 1,
+  "type": "event-storming",
+  "title": "电商多领域命令与已发生事件｜用户原配对＋合成扩展",
+  "question": "商品、库存、下单、支付、履约、售后与营销交汇时，各域受理什么命令、能记录哪些已发生事实？",
+  "scope": "按选定电商动作盘点，不是全量业务也不是用户真实流程；用户3对原配对逐字保留，其他动作与条件明确合成；无因果箭头或时间轴",
+  "sources": {
+    "user_pairs": {
+      "text": "用户原话的命令→事件配对：商品创建→商品已创建；添加库存→库存已添加；用户下单→用户已下单。",
+      "location": "user-request:997-ecommerce-command-event-pairs"
+    },
+    "selection_scope": {
+      "text": "其余为本测试编写的合成扩展，选取商品、库存、订单、支付、履约、售后、营销七域的实质状态变更动作与只读查询，不以凑节点数量为目标。共同业务标识和跨域准入条件仅由来源与说明表达；本图按域盘点命令/已发生事件，不表达调用顺序、时间轴或因果线。多事件pair表示互斥候选结果，不能理解为一次同时产生成功和失败；只有收到真实明确结果才形成该事实，未知只查询。查询单贴不配状态事件。政策/规则保存在来源、description和说明中，不新增核心不支持的policy节点类型。",
+      "location": "synthetic-business-selection:ecommerce-command-events"
+    },
+    "synthetic_product": {
+      "text": "商品领域的合成选取规则：商品资料与售卖条件通过才可上架；上架不等于库存可用。跨域共享商品ID及规格ID，不推断支付或出库。 动作/结果清单：商品创建→商品已创建；修改商品资料→商品资料已修改（记录商品资料版本）；上架商品→商品已上架（资料与售卖条件通过；不代表有库存）。只读单贴：查询商品，不生成状态事件。",
+      "location": "synthetic-business-selection:ecommerce-command-events:product"
+    },
+    "synthetic_stock": {
+      "text": "库存领域的合成选取规则：添加是实际库存新增；预留只占用可用量，出库确认后才扣减对应已预留库存；只能释放尚未实际出库的有效预留。售后退回可售品是按验收入库，不是释放已消耗的发货预留。共享商品规格ID、订单ID与库存预留ID。 动作/结果清单：添加库存→库存已添加；预留库存→库存已预留（订单ID与规格ID；预留不代表出库）；扣减已预留库存→预留库存已扣减（原预留有效且履约已确认出库）；释放库存预留→库存预留已释放（仅未出库的有效预留；不是退货入库）。只读单贴：查询可用库存，不生成状态事件。",
+      "location": "synthetic-business-selection:ecommerce-command-events:stock"
+    },
+    "synthetic_ordering": {
+      "text": "订单领域的合成选取规则：用户已下单只表示下单动作被受理，不等于已支付或发货。确认订单需校验商品可售、有效库存预留及所选促销锁；取消未履约订单只适用于未出库，已发货走售后。跨域用订单ID引用商品/库存预留/促销锁，不将别域对象画作本域成员。 动作/结果清单：用户下单→用户已下单（下单受理，不代表支付成功或发货）；确认订单→订单已确认（商品可售、库存预留与促销锁已校验）；取消未履约订单→未履约订单已取消（只处理未出库取消；已发货走售后）。只读单贴：查询订单，不生成状态事件。",
+      "location": "synthetic-business-selection:ecommerce-command-events:ordering"
+    },
+    "synthetic_payment": {
+      "text": "支付领域的合成选取规则：支付申请受理不等于支付成功。三条多结果配对均为互斥可能事实，不是同一次命令同时产生成功与失败。只有渠道明确受理/拒绝，才登记相应申请结果；只有渠道明确确认成功/失败，才登记相应支付或渠道退款结果。未知/超时保持待查询，不伪造成功/失败事件，不新建另一渠道请求。退款需原售后授权及可退额度，记录关联售后单ID、退款请求号与订单ID；回执按原请求幂等。 动作/结果清单：提交支付申请→支付申请已受理 或 支付申请已拒绝（订单ID/支付单ID；渠道受理不等于成功）；登记支付结果→支付已成功 或 支付已失败（仅按渠道明确结果择一；未知先查询）；登记渠道退款结果→渠道退款已成功 或 渠道退款已失败（售后单与原退款请求号；确认后择一）。只读单贴：查询支付与退款状态，不生成状态事件。",
+      "location": "synthetic-business-selection:ecommerce-command-events:payment"
+    },
+    "synthetic_fulfillment": {
+      "text": "履约领域的合成选取规则：按有效订单及明确履约授权创建履约单；实际出库需原库存预留有效。支付成功不能独自证明已出库，出库也不能证明签收；签收按承运证明。跨域共享订单ID、履约单ID与库存预留ID。 动作/结果清单：创建履约单→履约单已创建（订单ID/履约单ID；按已授权条件创建）；确认出库→货物已出库（关联原库存预留；不由支付成功推断）；登记签收→货物已签收（仅按承运签收证明登记）。只读单贴：查询履约，不生成状态事件。",
+      "location": "synthetic-business-selection:ecommerce-command-events:fulfillment"
+    },
+    "synthetic_aftersales": {
+      "text": "售后领域的合成选取规则：范围为已支付且已发货订单行的售后，不混未出库业务取消。受理部分退款申请不代表批准或退款完成；审核资格及剩余可退数量/金额后，批准与拒绝是互斥可能结果。验收按实收记录：可售品入可用库存、残损品隔离，不再释放已消耗发货预留。只有支付域确认的退款成功才可认为渠道退款已完成，本域不凭申请/批准制造支付成功。共享订单行ID、售后单ID与退款请求号。 动作/结果清单：提交部分退款申请→部分退款申请已受理（已支付已发货订单行；受理不等于完成）；审核售后方案→售后方案已批准 或 售后方案已拒绝（校验资格与可退额度后择一）；登记退货验收→退货验收已登记（按实收可售/残损分类；不释放出库预留）。只读单贴：查询售后进度，不生成状态事件。",
+      "location": "synthetic-business-selection:ecommerce-command-events:aftersales"
+    },
+    "synthetic_marketing": {
+      "text": "营销领域的合成选取规则：发布只声明方案版本和有效期，不表示每个用户有资格。优惠资格查询是只读，不产生状态事件。通过资格校验后可为订单锁定优惠额度；有效优惠锁按订单唯一核销；仅尚未核销且符合明确取消/超时规则的锁可以释放，不推断售后自动恢复额度。跨域共享订单ID、促销方案ID与优惠额度锁ID。 动作/结果清单：发布促销方案→促销方案已发布（声明方案版本及有效期）；锁定优惠额度→优惠额度已锁定（资格通过后，为订单持久化优惠锁）；核销优惠凭证→优惠凭证已核销（有效优惠锁按订单唯一核销）；释放优惠额度→优惠额度已释放（仅符合规则的未核销锁；不推断售后恢复）。只读单贴：查询优惠资格，不生成状态事件。",
+      "location": "synthetic-business-selection:ecommerce-command-events:marketing"
+    }
+  },
+  "nodes": [
+    {
+      "id": "product_cmd0",
+      "label": "商品创建",
+      "kind": "command",
+      "group": "product",
+      "pair": [
+        "product_evt0_0"
+      ],
+      "evidence": [
+        "user_pairs",
+        "synthetic_product"
+      ]
+    },
+    {
+      "id": "product_evt0_0",
+      "label": "商品已创建",
+      "kind": "event",
+      "group": "product",
+      "evidence": [
+        "user_pairs",
+        "synthetic_product"
+      ]
+    },
+    {
+      "id": "product_cmd1",
+      "label": "修改商品资料",
+      "kind": "command",
+      "group": "product",
+      "pair": [
+        "product_evt1_0"
+      ],
+      "evidence": [
+        "synthetic_product"
+      ],
+      "description": "记录商品资料版本"
+    },
+    {
+      "id": "product_evt1_0",
+      "label": "商品资料已修改",
+      "kind": "event",
+      "group": "product",
+      "evidence": [
+        "synthetic_product"
+      ]
+    },
+    {
+      "id": "product_cmd2",
+      "label": "上架商品",
+      "kind": "command",
+      "group": "product",
+      "pair": [
+        "product_evt2_0"
+      ],
+      "evidence": [
+        "synthetic_product"
+      ],
+      "description": "资料与售卖条件通过；不代表有库存"
+    },
+    {
+      "id": "product_evt2_0",
+      "label": "商品已上架",
+      "kind": "event",
+      "group": "product",
+      "evidence": [
+        "synthetic_product"
+      ]
+    },
+    {
+      "id": "product_query",
+      "label": "查询商品",
+      "kind": "query",
+      "group": "product",
+      "evidence": [
+        "synthetic_product"
+      ]
+    },
+    {
+      "id": "stock_cmd0",
+      "label": "添加库存",
+      "kind": "command",
+      "group": "stock",
+      "pair": [
+        "stock_evt0_0"
+      ],
+      "evidence": [
+        "user_pairs",
+        "synthetic_stock"
+      ]
+    },
+    {
+      "id": "stock_evt0_0",
+      "label": "库存已添加",
+      "kind": "event",
+      "group": "stock",
+      "evidence": [
+        "user_pairs",
+        "synthetic_stock"
+      ]
+    },
+    {
+      "id": "stock_cmd1",
+      "label": "预留库存",
+      "kind": "command",
+      "group": "stock",
+      "pair": [
+        "stock_evt1_0"
+      ],
+      "evidence": [
+        "synthetic_stock"
+      ],
+      "description": "订单ID与规格ID；预留不代表出库"
+    },
+    {
+      "id": "stock_evt1_0",
+      "label": "库存已预留",
+      "kind": "event",
+      "group": "stock",
+      "evidence": [
+        "synthetic_stock"
+      ]
+    },
+    {
+      "id": "stock_cmd2",
+      "label": "扣减已预留库存",
+      "kind": "command",
+      "group": "stock",
+      "pair": [
+        "stock_evt2_0"
+      ],
+      "evidence": [
+        "synthetic_stock"
+      ],
+      "description": "原预留有效且履约已确认出库"
+    },
+    {
+      "id": "stock_evt2_0",
+      "label": "预留库存已扣减",
+      "kind": "event",
+      "group": "stock",
+      "evidence": [
+        "synthetic_stock"
+      ]
+    },
+    {
+      "id": "stock_cmd3",
+      "label": "释放库存预留",
+      "kind": "command",
+      "group": "stock",
+      "pair": [
+        "stock_evt3_0"
+      ],
+      "evidence": [
+        "synthetic_stock"
+      ],
+      "description": "仅未出库的有效预留；不是退货入库"
+    },
+    {
+      "id": "stock_evt3_0",
+      "label": "库存预留已释放",
+      "kind": "event",
+      "group": "stock",
+      "evidence": [
+        "synthetic_stock"
+      ]
+    },
+    {
+      "id": "stock_query",
+      "label": "查询可用库存",
+      "kind": "query",
+      "group": "stock",
+      "evidence": [
+        "synthetic_stock"
+      ]
+    },
+    {
+      "id": "ordering_cmd0",
+      "label": "用户下单",
+      "kind": "command",
+      "group": "ordering",
+      "pair": [
+        "ordering_evt0_0"
+      ],
+      "evidence": [
+        "user_pairs",
+        "synthetic_ordering"
+      ],
+      "description": "下单受理，不代表支付成功或发货"
+    },
+    {
+      "id": "ordering_evt0_0",
+      "label": "用户已下单",
+      "kind": "event",
+      "group": "ordering",
+      "evidence": [
+        "user_pairs",
+        "synthetic_ordering"
+      ]
+    },
+    {
+      "id": "ordering_cmd1",
+      "label": "确认订单",
+      "kind": "command",
+      "group": "ordering",
+      "pair": [
+        "ordering_evt1_0"
+      ],
+      "evidence": [
+        "synthetic_ordering"
+      ],
+      "description": "商品可售、库存预留与促销锁已校验"
+    },
+    {
+      "id": "ordering_evt1_0",
+      "label": "订单已确认",
+      "kind": "event",
+      "group": "ordering",
+      "evidence": [
+        "synthetic_ordering"
+      ]
+    },
+    {
+      "id": "ordering_cmd2",
+      "label": "取消未履约订单",
+      "kind": "command",
+      "group": "ordering",
+      "pair": [
+        "ordering_evt2_0"
+      ],
+      "evidence": [
+        "synthetic_ordering"
+      ],
+      "description": "只处理未出库取消；已发货走售后"
+    },
+    {
+      "id": "ordering_evt2_0",
+      "label": "未履约订单已取消",
+      "kind": "event",
+      "group": "ordering",
+      "evidence": [
+        "synthetic_ordering"
+      ]
+    },
+    {
+      "id": "ordering_query",
+      "label": "查询订单",
+      "kind": "query",
+      "group": "ordering",
+      "evidence": [
+        "synthetic_ordering"
+      ]
+    },
+    {
+      "id": "payment_cmd0",
+      "label": "提交支付申请",
+      "kind": "command",
+      "group": "payment",
+      "pair": [
+        "payment_evt0_0",
+        "payment_evt0_1"
+      ],
+      "evidence": [
+        "synthetic_payment"
+      ],
+      "description": "订单ID/支付单ID；渠道受理不等于成功"
+    },
+    {
+      "id": "payment_evt0_0",
+      "label": "支付申请已受理",
+      "kind": "event",
+      "group": "payment",
+      "evidence": [
+        "synthetic_payment"
+      ],
+      "description": "互斥候选事实；仅明确结果成立时登记"
+    },
+    {
+      "id": "payment_evt0_1",
+      "label": "支付申请已拒绝",
+      "kind": "event",
+      "group": "payment",
+      "evidence": [
+        "synthetic_payment"
+      ],
+      "description": "互斥候选事实；仅明确结果成立时登记"
+    },
+    {
+      "id": "payment_cmd1",
+      "label": "登记支付结果",
+      "kind": "command",
+      "group": "payment",
+      "pair": [
+        "payment_evt1_0",
+        "payment_evt1_1"
+      ],
+      "evidence": [
+        "synthetic_payment"
+      ],
+      "description": "仅按渠道明确结果择一；未知先查询"
+    },
+    {
+      "id": "payment_evt1_0",
+      "label": "支付已成功",
+      "kind": "event",
+      "group": "payment",
+      "evidence": [
+        "synthetic_payment"
+      ],
+      "description": "互斥候选事实；仅明确结果成立时登记"
+    },
+    {
+      "id": "payment_evt1_1",
+      "label": "支付已失败",
+      "kind": "event",
+      "group": "payment",
+      "evidence": [
+        "synthetic_payment"
+      ],
+      "description": "互斥候选事实；仅明确结果成立时登记"
+    },
+    {
+      "id": "payment_cmd2",
+      "label": "登记渠道退款结果",
+      "kind": "command",
+      "group": "payment",
+      "pair": [
+        "payment_evt2_0",
+        "payment_evt2_1"
+      ],
+      "evidence": [
+        "synthetic_payment"
+      ],
+      "description": "售后单与原退款请求号；确认后择一"
+    },
+    {
+      "id": "payment_evt2_0",
+      "label": "渠道退款已成功",
+      "kind": "event",
+      "group": "payment",
+      "evidence": [
+        "synthetic_payment"
+      ],
+      "description": "互斥候选事实；仅明确结果成立时登记"
+    },
+    {
+      "id": "payment_evt2_1",
+      "label": "渠道退款已失败",
+      "kind": "event",
+      "group": "payment",
+      "evidence": [
+        "synthetic_payment"
+      ],
+      "description": "互斥候选事实；仅明确结果成立时登记"
+    },
+    {
+      "id": "payment_query",
+      "label": "查询支付与退款状态",
+      "kind": "query",
+      "group": "payment",
+      "evidence": [
+        "synthetic_payment"
+      ]
+    },
+    {
+      "id": "fulfillment_cmd0",
+      "label": "创建履约单",
+      "kind": "command",
+      "group": "fulfillment",
+      "pair": [
+        "fulfillment_evt0_0"
+      ],
+      "evidence": [
+        "synthetic_fulfillment"
+      ],
+      "description": "订单ID/履约单ID；按已授权条件创建"
+    },
+    {
+      "id": "fulfillment_evt0_0",
+      "label": "履约单已创建",
+      "kind": "event",
+      "group": "fulfillment",
+      "evidence": [
+        "synthetic_fulfillment"
+      ]
+    },
+    {
+      "id": "fulfillment_cmd1",
+      "label": "确认出库",
+      "kind": "command",
+      "group": "fulfillment",
+      "pair": [
+        "fulfillment_evt1_0"
+      ],
+      "evidence": [
+        "synthetic_fulfillment"
+      ],
+      "description": "关联原库存预留；不由支付成功推断"
+    },
+    {
+      "id": "fulfillment_evt1_0",
+      "label": "货物已出库",
+      "kind": "event",
+      "group": "fulfillment",
+      "evidence": [
+        "synthetic_fulfillment"
+      ]
+    },
+    {
+      "id": "fulfillment_cmd2",
+      "label": "登记签收",
+      "kind": "command",
+      "group": "fulfillment",
+      "pair": [
+        "fulfillment_evt2_0"
+      ],
+      "evidence": [
+        "synthetic_fulfillment"
+      ],
+      "description": "仅按承运签收证明登记"
+    },
+    {
+      "id": "fulfillment_evt2_0",
+      "label": "货物已签收",
+      "kind": "event",
+      "group": "fulfillment",
+      "evidence": [
+        "synthetic_fulfillment"
+      ]
+    },
+    {
+      "id": "fulfillment_query",
+      "label": "查询履约",
+      "kind": "query",
+      "group": "fulfillment",
+      "evidence": [
+        "synthetic_fulfillment"
+      ]
+    },
+    {
+      "id": "aftersales_cmd0",
+      "label": "提交部分退款申请",
+      "kind": "command",
+      "group": "aftersales",
+      "pair": [
+        "aftersales_evt0_0"
+      ],
+      "evidence": [
+        "synthetic_aftersales"
+      ],
+      "description": "已支付已发货订单行；受理不等于完成"
+    },
+    {
+      "id": "aftersales_evt0_0",
+      "label": "部分退款申请已受理",
+      "kind": "event",
+      "group": "aftersales",
+      "evidence": [
+        "synthetic_aftersales"
+      ]
+    },
+    {
+      "id": "aftersales_cmd1",
+      "label": "审核售后方案",
+      "kind": "command",
+      "group": "aftersales",
+      "pair": [
+        "aftersales_evt1_0",
+        "aftersales_evt1_1"
+      ],
+      "evidence": [
+        "synthetic_aftersales"
+      ],
+      "description": "校验资格与可退额度后择一"
+    },
+    {
+      "id": "aftersales_evt1_0",
+      "label": "售后方案已批准",
+      "kind": "event",
+      "group": "aftersales",
+      "evidence": [
+        "synthetic_aftersales"
+      ],
+      "description": "互斥候选事实；仅明确结果成立时登记"
+    },
+    {
+      "id": "aftersales_evt1_1",
+      "label": "售后方案已拒绝",
+      "kind": "event",
+      "group": "aftersales",
+      "evidence": [
+        "synthetic_aftersales"
+      ],
+      "description": "互斥候选事实；仅明确结果成立时登记"
+    },
+    {
+      "id": "aftersales_cmd2",
+      "label": "登记退货验收",
+      "kind": "command",
+      "group": "aftersales",
+      "pair": [
+        "aftersales_evt2_0"
+      ],
+      "evidence": [
+        "synthetic_aftersales"
+      ],
+      "description": "按实收可售/残损分类；不释放出库预留"
+    },
+    {
+      "id": "aftersales_evt2_0",
+      "label": "退货验收已登记",
+      "kind": "event",
+      "group": "aftersales",
+      "evidence": [
+        "synthetic_aftersales"
+      ]
+    },
+    {
+      "id": "aftersales_query",
+      "label": "查询售后进度",
+      "kind": "query",
+      "group": "aftersales",
+      "evidence": [
+        "synthetic_aftersales"
+      ]
+    },
+    {
+      "id": "marketing_cmd0",
+      "label": "发布促销方案",
+      "kind": "command",
+      "group": "marketing",
+      "pair": [
+        "marketing_evt0_0"
+      ],
+      "evidence": [
+        "synthetic_marketing"
+      ],
+      "description": "声明方案版本及有效期"
+    },
+    {
+      "id": "marketing_evt0_0",
+      "label": "促销方案已发布",
+      "kind": "event",
+      "group": "marketing",
+      "evidence": [
+        "synthetic_marketing"
+      ]
+    },
+    {
+      "id": "marketing_cmd1",
+      "label": "锁定优惠额度",
+      "kind": "command",
+      "group": "marketing",
+      "pair": [
+        "marketing_evt1_0"
+      ],
+      "evidence": [
+        "synthetic_marketing"
+      ],
+      "description": "资格通过后，为订单持久化优惠锁"
+    },
+    {
+      "id": "marketing_evt1_0",
+      "label": "优惠额度已锁定",
+      "kind": "event",
+      "group": "marketing",
+      "evidence": [
+        "synthetic_marketing"
+      ]
+    },
+    {
+      "id": "marketing_cmd2",
+      "label": "核销优惠凭证",
+      "kind": "command",
+      "group": "marketing",
+      "pair": [
+        "marketing_evt2_0"
+      ],
+      "evidence": [
+        "synthetic_marketing"
+      ],
+      "description": "有效优惠锁按订单唯一核销"
+    },
+    {
+      "id": "marketing_evt2_0",
+      "label": "优惠凭证已核销",
+      "kind": "event",
+      "group": "marketing",
+      "evidence": [
+        "synthetic_marketing"
+      ]
+    },
+    {
+      "id": "marketing_cmd3",
+      "label": "释放优惠额度",
+      "kind": "command",
+      "group": "marketing",
+      "pair": [
+        "marketing_evt3_0"
+      ],
+      "evidence": [
+        "synthetic_marketing"
+      ],
+      "description": "仅符合规则的未核销锁；不推断售后恢复"
+    },
+    {
+      "id": "marketing_evt3_0",
+      "label": "优惠额度已释放",
+      "kind": "event",
+      "group": "marketing",
+      "evidence": [
+        "synthetic_marketing"
+      ]
+    },
+    {
+      "id": "marketing_query",
+      "label": "查询优惠资格",
+      "kind": "query",
+      "group": "marketing",
+      "evidence": [
+        "synthetic_marketing"
+      ]
+    }
+  ],
+  "edges": [],
+  "groups": [
+    {
+      "id": "product",
+      "label": "商品领域",
+      "evidence": [
+        "synthetic_product",
+        "selection_scope"
+      ]
+    },
+    {
+      "id": "stock",
+      "label": "库存领域",
+      "evidence": [
+        "synthetic_stock",
+        "selection_scope"
+      ]
+    },
+    {
+      "id": "ordering",
+      "label": "订单领域",
+      "evidence": [
+        "synthetic_ordering",
+        "selection_scope"
+      ]
+    },
+    {
+      "id": "payment",
+      "label": "支付领域",
+      "evidence": [
+        "synthetic_payment",
+        "selection_scope"
+      ]
+    },
+    {
+      "id": "fulfillment",
+      "label": "履约领域",
+      "evidence": [
+        "synthetic_fulfillment",
+        "selection_scope"
+      ]
+    },
+    {
+      "id": "aftersales",
+      "label": "售后领域",
+      "evidence": [
+        "synthetic_aftersales",
+        "selection_scope"
+      ]
+    },
+    {
+      "id": "marketing",
+      "label": "营销领域",
+      "evidence": [
+        "synthetic_marketing",
+        "selection_scope"
+      ]
+    }
+  ],
+  "composition": {
+    "density": "high",
+    "focus": [
+      "product_cmd0",
+      "stock_cmd0",
+      "ordering_cmd0"
+    ],
+    "direction": "RIGHT",
+    "readingWidth": 6000,
+    "minFontSize": 12
+  },
+  "caption": {
+    "title": "跨域协作的命令/事件盘点",
+    "text": "成功/失败是互斥候选结果，未知先查询；查询不造事件，跨域条件见完整来源。",
+    "focus": [
+      "命令/事件"
+    ],
+    "evidence": [
+      "selection_scope"
+    ]
+  },
+  "lockText": [
+    "商品创建",
+    "商品已创建",
+    "修改商品资料",
+    "商品资料已修改",
+    "上架商品",
+    "商品已上架",
+    "查询商品",
+    "添加库存",
+    "库存已添加",
+    "预留库存",
+    "库存已预留",
+    "扣减已预留库存",
+    "预留库存已扣减",
+    "释放库存预留",
+    "库存预留已释放",
+    "查询可用库存",
+    "用户下单",
+    "用户已下单",
+    "确认订单",
+    "订单已确认",
+    "取消未履约订单",
+    "未履约订单已取消",
+    "查询订单",
+    "提交支付申请",
+    "支付申请已受理",
+    "支付申请已拒绝",
+    "登记支付结果",
+    "支付已成功",
+    "支付已失败",
+    "登记渠道退款结果",
+    "渠道退款已成功",
+    "渠道退款已失败",
+    "查询支付与退款状态",
+    "创建履约单",
+    "履约单已创建",
+    "确认出库",
+    "货物已出库",
+    "登记签收",
+    "货物已签收",
+    "查询履约",
+    "提交部分退款申请",
+    "部分退款申请已受理",
+    "审核售后方案",
+    "售后方案已批准",
+    "售后方案已拒绝",
+    "登记退货验收",
+    "退货验收已登记",
+    "查询售后进度",
+    "发布促销方案",
+    "促销方案已发布",
+    "锁定优惠额度",
+    "优惠额度已锁定",
+    "核销优惠凭证",
+    "优惠凭证已核销",
+    "释放优惠额度",
+    "优惠额度已释放",
+    "查询优惠资格",
+    "跨域协作的命令/事件盘点",
+    "成功/失败是互斥候选结果，未知先查询；查询不造事件，跨域条件见完整来源。"
+  ]
+}
