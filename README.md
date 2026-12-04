@@ -4,15 +4,16 @@
 
 **AI 提炼结构化事实，确定性代码完成布局、走线、排版、渲染与浏览器 DOM 质检。**
 
-一个面向 **AI Agent** 与工程团队的确定性技术绘图 Skill & CLI 引擎——支持 **18 种软件工程图型 × 12 套视觉主题 × 手绘/规整双轮廓**，内置原生中文按词断行、正交避障路由、真实浏览器零碰撞硬门禁与可选 SVG 原生流向动效，**较让大模型直出 SVG 节省 50%–94% 输出 Token，二次换肤与修改 0 Token**。
+一个面向 **AI Agent** 与工程团队的确定性技术绘图 Skill & CLI 引擎——内置 **全 18 图型需求/源码双源内容提取方法论 + DDD 三步推导链 + 41 条本地语义内容质检**，支持 **18 种软件工程图型 × 12 套视觉主题 × 手绘/规整双轮廓**、原生中文按词断行、正交避障路由、真实浏览器零碰撞硬门禁与可选 SVG 原生流向动效，**较让大模型直出 SVG 节省 50%–94% 输出 Token，二次换肤与修改 0 Token**。
 
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 [![Node.js](https://img.shields.io/badge/Node.js-%3E%3D22-339933.svg)](https://nodejs.org/)
 [![Diagram Types](https://img.shields.io/badge/Diagram_Types-18-FF6A00.svg)](#完整能力矩阵)
+[![Content Lint](https://img.shields.io/badge/Content_Lint-41_Rules-8B5CF6.svg)](#内容提取方法论与语义质检)
 [![Themes](https://img.shields.io/badge/Themes-12_%C3%97_2_Outlines-4C6EF5.svg)](#12-套主题风格--双轮廓)
 [![Tests](https://img.shields.io/badge/Quick_Regression-209%2F209_PASS-22C55E.svg)](#测试与质量门禁)
 
-[设计思想](#核心设计思想) · [为什么省 Token](#为什么极度省-token) · [真实 SVG 画廊](#真实-svg-效果画廊) · [完整能力](#完整能力矩阵) · [快速上手](#快速上手) · [CLI 速查](#全量-cli-速查) · [架构与文档](#架构分层与文档导航)
+[设计思想](#核心设计思想) · [内容提取与质检](#内容提取方法论与语义质检) · [为什么省 Token](#为什么极度省-token) · [真实 SVG 画廊](#真实-svg-效果画廊) · [完整能力](#完整能力矩阵) · [快速上手](#快速上手) · [CLI 速查](#全量-cli-速查) · [架构与文档](#架构分层与文档导航)
 
 </div>
 
@@ -58,6 +59,65 @@
    遇到不支持的字段立即报错而非静默忽略；遇到超出 1920×1080 一屏预算时拒绝偷偷缩字，而是在 `report.json` 中返回结构化 **`actionableAdvice`**（精确指出超宽/超高像素、最拥挤分组、最长文本 Top-3 节点/边及拆图建议），让 Agent 一轮完成定点修复。
 6. **原子交付与按需上下文（Atomic Release & Progressive Context）**  
    发布目录使用 `generation-<uuid>` 原子落盘同代 SVG / PNG / 模型 JSON / 质检报告，失败时绝不污染既有成品；Agent 侧通过 `scripts/context.mjs <type> --style <style>` 按需拉取当前图型的最小契约，避免把 18 种图型规范一次性塞进提示词。
+
+---
+
+## 内容提取方法论与语义质检
+
+只解决“画得好看”还不够——技术图真正的价值在于**内容准、无遗漏、不冗余、不编造**。引擎在画前与画中建立了两道内容质量防线（完整手册见 [`references/content-extraction-guide.md`](references/content-extraction-guide.md)）：
+
+### 两条最高优先级红线
+
+1. **内容绝不能编造（Zero Fabrication）**：PRD、技术方案、源码或对话中未给出的事件、状态、异常分支、字段、协议、表、角色、依赖或里程碑，**一律不得杜撰**。检索清单与 `contentWarnings` 仅用于回查来源或向用户追问，绝不允许为了“消除告警”而编造内容。
+2. **有代码从代码核，无代码从 PRD/方案提**：写技术方案时代码往往尚未编写，此时完全基于 PRD、业务规则与设计构想正向提取；已有代码库或线上配置时，再结合源码/DDL/配置交叉核验，消除文档漂移。
+
+### DDD 三步递进推导链（同一份 PRD 实战示例）
+
+避免跳过业务事实直接拍脑袋画类图、表结构或微服务边界。引擎在 `scripts/context.mjs` 与方法论中固化了**三步递进提取顺序**，并针对**流程图**明确「详略得当：可省略 DTO/打日志等琐碎微步，但核心状态变更、关键判断、跨角色交接与重要异常/驳回/超时出口绝不省」：
+
+```text
+Step 1: 全量事件风暴 (event-storming)
+   └─ 先穷举【全部】领域事件（主路径/失败拒绝/取消补偿/定时超时/外部回调），绝不只抽 3-7 个重要事件；
+      全量盘点完后再用 composition.focus 标记枢轴事件作为边界锚点
+        │
+        ▼  按强一致性业务不变量 + 事务边界 + 身份/可互换性反推
+Step 2: 领域模型 (domain-model)
+   └─ 拆出 聚合根(root) / 实体(entity) / 值对象(value-object)，跨聚合强制 id-reference
+        │
+        ▼  在事件与领域模型完成后，按 6 维硬信号（一词多义/枢轴交接/变化速率/数据主权/团队归属/战略分类）切割
+Step 3: 限界上下文与上下文映射 (context-map)
+   └─ 标注 Core / Supporting / Generic 与上下游 ACL / OHS / Published-Language / Customer-Supplier 模式
+```
+
+<details>
+<summary><b>🔎 展开查看：同一份无代码 B2B 采购 PRD 经三步推导生成的真实 0 告警 SVG 链路</b></summary>
+<br />
+
+**Step 1 · 全量事件风暴**（12 个完整事件全量穷举 + 查询单贴，枢轴事件标亮）：
+![DDD Step 1 - 全量事件风暴](docs/examples/ddd-step1-event-storming.svg)
+
+**Step 2 · 领域模型**（由 Step 1 反推 3 个小聚合 + `root`/`entity`/`value-object` + 跨聚合 `orderId` 引用）：
+![DDD Step 2 - 领域模型](docs/examples/ddd-step2-domain-model.svg)
+
+**Step 3 · 限界上下文映射**（在 Step 1 & 2 之后收敛出 1 核心域 + 3 支撑域 + 1 通用域与集成模式）：
+![DDD Step 3 - 上下文映射](docs/examples/ddd-step3-context-map.svg)
+
+</details>
+
+### 41 条本地确定性语义质检（`scripts/content-lint.mjs`）
+
+引擎内置零外部依赖、零抛错、毫秒级（`< 2 ms`）的语义内容质检器，覆盖 **15 种核心图型 + `architecture-panorama`** 共 **41 条高置信度规则**，并已自动透传至 `diagram.mjs validate`（`<400B` 短摘要）、`diagram.mjs render`、`ppt-render.mjs`、`screen-render.mjs` 与 `gallery/architecture-panorama.mjs` 的成败双分支 `report.json`：
+
+- **典型检出能力**：事件风暴 UI/数据库技术噪音、查询冒充事件、中英文祈使事件与缺异常事件提醒；领域模型上帝聚合（`> 8` 成员）与零值对象提醒；上下文映射缺 `core` 核心域、孤立上下文与 `Shared-Kernel` 滥用；流程图全同目标假判断、相邻重复步、$O(V+E)$ 去回边前向跨泳道乒乓（自动过滤正常审批驳回回流环）；用例 CRUD 碎片化（中英文含驼峰与 kebab-case）与 UI 点击步骤；状态机无守卫二义转换；时序高频同步碎调用；C4 空泛边标签与纯网络基建容器；ER `col1/col2/col3` 违反 1NF 重复组列；能力全景流程化步骤句等。
+- **真实语料误报率评测**：在 50 个真实存量与复杂评测模型上实测 **`warn` 级误报率为 0.0%（0 / 50）**，精准命中 ER 空壳表、18+ 容器 C4 过载、20 任务甘特缺里程碑、32 消息时序缺 `alt` 分支等真实语义提醒。
+
+```bash
+# 画前/画后毫秒级语义自检（支持 .json 与受限 .mmd，默认非阻塞输出 contentWarnings）
+node scripts/content-lint.mjs order-flow.json
+
+# CI 或严格模式：存在 warn 级语义反模式时返回退出码 1（仅 info 时退出 0）
+node scripts/content-lint.mjs order-flow.json --strict
+```
 
 ---
 
@@ -286,10 +346,11 @@ ln -s /path/to/agent-tech-diagram ~/.agents/skills/agent-tech-diagram
 ```
 
 Agent 会自动加载精简的 [`SKILL.md`](SKILL.md)（7.9 KB），并在需要画图时按 **最小上下文闭环** 自动执行：
-1. 调用 `node scripts/context.mjs <type> --style <style>` 只读取当前图型契约；
-2. 将业务事实整理为结构化 JSON（带 `sources` / `evidence`）；
-3. 调用 `node scripts/ppt-render.mjs` 生成并完成浏览器 DOM 验收；
-4. 若触发容量预算，读取 `report.json` 中的 `actionableAdvice` 定点精简后重跑。
+1. 调用 `node scripts/context.mjs <type> --style <style>` 只读取当前图型的最小契约与提取步骤（`contract.extraction`）；
+2. 按双源与零编造红线将需求/源码事实整理为结构化 JSON（带 `sources` / `evidence`）；
+3. 可选运行 `node scripts/content-lint.mjs` 复核语义遗漏/冗余告警（仅回查或向用户追问，绝不编造）；
+4. 调用 `node scripts/ppt-render.mjs` 生成并完成浏览器 DOM 验收；
+5. 若触发容量预算，读取 `report.json` 中的 `actionableAdvice` 定点精简后重跑。
 
 > **运行时打包瘦身**：仓库根目录的 [`.skillignore`](.skillignore) 在打包 Skill 分发包时会自动排除开发期参考大图、`showcase/` 与 `docs/`，将运行时包体积缩减 50%+，同时完整保留核心引擎、主题素材、技术图标与第三方开源合规文件。
 
