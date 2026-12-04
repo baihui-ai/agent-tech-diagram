@@ -18,16 +18,18 @@ const panoramaSchema={
  reference:'references/architecture-panorama.md'
 };
 const args=process.argv.slice(2);
-if(args.includes('--help')){console.log('node scripts/context.mjs TYPE [--style STYLE]；TYPE列表：'+Object.keys(contracts).join(', '));process.exit(0)}
+if(args.includes('--help')){console.log('node scripts/context.mjs TYPE [--style STYLE]；TYPE列表：'+Object.keys(contracts).join(', ')+'（多域全景/企业总览请使用 gallery/domain-landscape.mjs 或 gallery/overview.mjs，提取方法见 references/content-extraction-guide.md）');process.exit(0)}
 try{
  const type=args.shift();let style=themes.default;
  if(args.length){if(args.length!==2||args[0]!=='--style')throw Error('仅支持 TYPE [--style STYLE]');style=args[1]}
+ if(type==='domain-landscape'||type==='enterprise-overview'){throw Error(`视图 ${type} 属于独立全景模板，不使用核心 context 契约；请直接调用 ${type==='domain-landscape'?'gallery/domain-landscape.mjs（参考 references/ddd-diagrams.md 与 references/content-extraction-guide.md）':'gallery/overview.mjs（参考 references/content-extraction-guide.md）'}`);}
  if(!Object.hasOwn(contracts,type))throw Error('未知图型：'+type);
  const t=getTheme(style),panorama=type==='architecture-panorama',schema=panorama?panoramaSchema:describeContract(type);
  if(!panorama)schema.composition={...schema.composition,fontProfile:'新PPT默认ppt-readable：节点16px、说明/成员/边条件12px；无profile仅旧API兼容',nodeSizing:'新PPT显式compact，按每项内容与标准形状测量；comfortable/adaptive及历史统一宽规则只作显式兼容；class/ER可局部共享列宽',minFontSize:'新PPT显式12px，用户要求更高值继续尊重；底层旧API数值范围与历史compact7.2不作为当前默认'};
  console.log(JSON.stringify({
   type,contract:contracts[type],schema,
   common:[
+   '先按本图型 contract.extraction 与 references/content-extraction-guide.md 从需求/源码提取业务内容；DDD 严格按「全量事件风暴(不遗漏)→领域模型(拆根/实体/值对象)→上下文映射」递进；流程图详略得当（可省琐碎细节，但重要节点与异常出口不省）',
    '先明确读者问题/范围；对象、能力、类型、归属与关系来自可核对来源，区分确认事实/推断/假设/未知',
    '关键字段缺失或矛盾先定位；未授权假设不当事实；来源引用存在不证明内容真实',
    '先内容模型，再密度/主视觉/阅读路径/画布/锁定文字与容量判断，最后绘图',
@@ -48,6 +50,8 @@ try{
    '需要时读取style-catalog所选条目和相关长规范，不预读所有SVG/资产'
   ]},
   tools:{
+   extractionGuide:'references/content-extraction-guide.md（全18图型从需求与源码提取内容的方法论）',
+   contentLint:'node scripts/content-lint.mjs INPUT.json|mmd [--strict]（画前/画后语义反模式与遗漏自检）',
    icons:'assets/icons/manifest.json；由style-kit读取，不把全部SVG路径代码送入模型',
    export:'scripts/export-image.mjs INPUT.svg --out OUTPUT.png；architecture-panorama正式交付仅SVG/PNG',
    semanticRenderer:panorama?'node gallery/architecture-panorama.mjs INPUT --out BASE [--style ID] [--outline hand-drawn|normal]；或scripts/ppt-render.mjs INPUT --out DIRECTORY --png自动识别kind architecture-panorama/capability-map':'默认node scripts/ppt-render.mjs INPUT --out DIRECTORY [--style ID] [--outline hand-drawn|normal] [--png]；DIRECTORY/report.json指向实际新一代输出；核心JSON可先diagram.mjs validate INPUT',

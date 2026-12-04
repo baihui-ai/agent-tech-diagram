@@ -15,7 +15,27 @@
         "聚合边界虚线可见；类型文字独立于颜色",
         "双语名来自输入，不编造英文类名；长英文不从单词中间截断"
       ],
-      "reference": "ddd-diagrams.md"
+      "reference": "ddd-diagrams.md",
+      "extraction": {
+        "derivesFrom": [
+          "event-storming"
+        ],
+        "derivesTo": [
+          "context-map",
+          "er",
+          "class"
+        ],
+        "steps": [
+          "1. 承接全量命令+事件，按强一致性业务不变量（无代码按业务规则判断同时成立范围；有代码结合@Transactional/级联删除边界核对）划小聚合",
+          "2. 精准拆分：对外事务入口与跨聚合ID引用目标->root；聚合内带局部ID且追踪状态演变->entity；无ID不可变可互换/共行属性组/历史快照->value-object",
+          "3. 跨聚合强制id-reference，非强一致联动走领域事件；领域服务与不变量说明放notes，names-only节点不塞字段"
+        ],
+        "antiPatterns": [
+          "跳过事件直接把物理数据库表机械画成单节点聚合",
+          "上帝聚合（单聚合>8成员）或全实体零值对象（原始类型偏执）",
+          "跨聚合直接对象组合而非ID引用"
+        ]
+      }
     },
     "event-storming": {
       "purpose": "按真实领域/模块盘点命令与已发生事件",
@@ -29,7 +49,25 @@
         "命令动宾、事件已发生；不把查询响应冒充业务事件",
         "命令左事件右配对；查询可单贴；类型文字与图例保留"
       ],
-      "reference": "ddd-diagrams.md"
+      "reference": "ddd-diagrams.md",
+      "extraction": {
+        "derivesFrom": [],
+        "derivesTo": [
+          "domain-model",
+          "context-map",
+          "state"
+        ],
+        "steps": [
+          "1. 全量穷举全部领域事件（绝不只挑3-7个重要事件）：正向叙事 + 从每个终态逆向倒推前置事实",
+          "2. 需求按5维检索（主路径/失败拒绝/取消补偿/定时超时/外部回调）；若有已有源码则补扫状态写入点、事务写入口、MQ发布、定时任务与回调补偿对账",
+          "3. 剔除UI点击/写表等技术噪音与纯查询（归query）；全量盘点完后再用composition.focus标记枢轴锚点（定时/外部回调配显式触发命令）"
+        ],
+        "antiPatterns": [
+          "只画3-7个重要事件导致遗漏异常/补偿/超时事件",
+          "混入点击按钮/插入数据库等技术实现噪音",
+          "把查询列表响应冒充领域事件或事件写成祈使动词"
+        ]
+      }
     },
     "context-map": {
       "purpose": "限界上下文之间的集成与影响",
@@ -43,7 +81,27 @@
         "核心/支撑/通用横带，ID和完整模式文字不丢",
         "ACL在下游标识，不将上下文机械等同微服务"
       ],
-      "reference": "ddd-diagrams.md"
+      "reference": "ddd-diagrams.md",
+      "extraction": {
+        "derivesFrom": [
+          "event-storming",
+          "domain-model"
+        ],
+        "derivesTo": [
+          "c4",
+          "domain-landscape"
+        ],
+        "steps": [
+          "1. 在事件风暴与领域模型完成后划上下文，用6维硬信号交叉校验：一词多义、枢轴事件交接点、变化速率、数据主权（有代码看外键表簇）、团队所有权、战略差异化",
+          "2. 明确标出core/supporting/generic战略分类，避免全支撑无核心重心",
+          "3. 按真实变更驱动方向定上游->下游，依据易变度选ACL/OHS/Published-Language/Customer-Supplier，严控Shared-Kernel"
+        ],
+        "antiPatterns": [
+          "脱离事件与模型直接按部门或微表机械拆分",
+          "3+上下文缺失core核心域或存在无集成孤立上下文",
+          "滥用Shared-Kernel或上游/下游与ACL侧画反"
+        ]
+      }
     },
     "c4": {
       "purpose": "明确一个C4层级的系统结构与交互",
@@ -61,7 +119,27 @@
         "关系方向与意图一致；未知技术/协议回问，不按惯例补造",
         "Deployment补环境/节点层级/实例数量"
       ],
-      "reference": "c4-architecture.md"
+      "reference": "c4-architecture.md",
+      "extraction": {
+        "derivesFrom": [
+          "context-map"
+        ],
+        "derivesTo": [
+          "sequence",
+          "network-topology",
+          "class"
+        ],
+        "steps": [
+          "1. 严守单一抽象层级（代码未写时按PRD/架构正向规划；已有代码时从Dockerfile/K8s/配置/包结构反推）：Context画人与系统；Container画可独立运行/部署进程与存储；Component仅放大单容器内部模块；Deployment画节点与实例数",
+          "2. 保留应用进程与数据存储，省略纯网络基建（防火墙/DNS/CDN/纯LB，API网关除外）",
+          "3. 每条边提取明确业务动作与跨进程真实协议，单图超15-18容器按上下文拆分"
+        ],
+        "antiPatterns": [
+          "单图混用系统/容器/类多层级或塞满20+容器成大泥球",
+          "边标签只写调用/访问/uses无业务意图",
+          "把防火墙/DNS/CDN等纯网络基建当应用Container"
+        ]
+      }
     },
     "sequence": {
       "purpose": "一个真实场景的消息次序",
@@ -75,7 +153,27 @@
         "生命线/消息按顺序布局，不为紧凑重排消息",
         "自调用/返回/异步符号有图例；不增加未提供的成功条件"
       ],
-      "reference": "uml-diagrams.md"
+      "reference": "uml-diagrams.md",
+      "extraction": {
+        "derivesFrom": [
+          "c4",
+          "usecase",
+          "flowchart"
+        ],
+        "derivesTo": [
+          "state"
+        ],
+        "steps": [
+          "1. 锁定唯一业务场景与协作边界：写方案(代码未写)时从PRD与服务职责正向规划核心参与者及同步/异步主干交互；已有代码时从单Endpoint调用栈只提跨进程/跨存储/跨核心模块调用",
+          "2. 省略内部细碎方法、DTO转换、工具类与日志噪音，保留清晰sync/async/return(replyTo)语义",
+          "3. 重点把写代码前须定清的失败回滚、超时重试、幂等防重与条件路径提取至alt/opt/loop片段"
+        ],
+        "antiPatterns": [
+          "把内部helper和DTO拼装全画出来淹没主干",
+          "同对参与者高频连续往返碎调用（N+1/chatty）",
+          "超10条消息只画成功主干遗漏alt/opt异常分支"
+        ]
+      }
     },
     "class": {
       "purpose": "类/接口结构与明确关系",
@@ -88,7 +186,24 @@
         "继承空心三角指向父类；实现/组合/聚合/依赖/关联分别表达",
         "不把普通关联画成组合；锁定成员不删改"
       ],
-      "reference": "uml-diagrams.md"
+      "reference": "uml-diagrams.md",
+      "extraction": {
+        "derivesFrom": [
+          "domain-model",
+          "c4"
+        ],
+        "derivesTo": [],
+        "steps": [
+          "1. 围绕单一核心用例或扩展点定范围（代码未写时从领域模型与扩展点正向设计；已有代码时从目标包反推），保留核心域类、接口/抽象类与关键策略协作者",
+          "2. 省略纯DTO/Request/Response、Util与样板配置类，仅保留决定职责的核心属性与方法",
+          "3. 依继承、接口实现、生命周期强绑定(组合)、独立存活(聚合)与入参临时调用(依赖)准确落关系"
+        ],
+        "antiPatterns": [
+          "把整仓几百个DTO/Util全塞进单图",
+          "单类超15成员上帝类或属性方法全空的空壳具体类",
+          "把普通关联或弱依赖随手画成强组合"
+        ]
+      }
     },
     "activity": {
       "purpose": "跨角色活动与控制流",
@@ -102,7 +217,26 @@
         "分支条件标注；并行分叉/汇聚不混为排他判断",
         "回流走外侧，不为排版交换业务顺序"
       ],
-      "reference": "uml-diagrams.md"
+      "reference": "uml-diagrams.md",
+      "extraction": {
+        "derivesFrom": [
+          "usecase",
+          "flowchart"
+        ],
+        "derivesTo": [
+          "sequence"
+        ],
+        "steps": [
+          "1. 先从需求角色表提取明确泳道，再沿主链路提取跨泳道责任交接与核心活动",
+          "2. 专门识别真正可并行执行的独立支路，提取为成对的fork与join",
+          "3. 详略得当：折叠同泳道琐碎微步，绝不省略关键判断、并发汇聚与重要异常出口"
+        ],
+        "antiPatterns": [
+          "将排他条件判断混画为并行fork或fork/join不成对",
+          "跨泳道前向乒乓交接>=3次暴露职责碎裂",
+          "同目标无效假判断或省略关键跨角色交接"
+        ]
+      }
     },
     "state": {
       "purpose": "对象生命周期与合法转换",
@@ -115,7 +249,26 @@
         "守卫与动作来自事实，未知转换不补造",
         "初终态与普通状态形状区分；自环语义保留"
       ],
-      "reference": "uml-diagrams.md"
+      "reference": "uml-diagrams.md",
+      "extraction": {
+        "derivesFrom": [
+          "event-storming",
+          "sequence"
+        ],
+        "derivesTo": [
+          "domain-model"
+        ],
+        "steps": [
+          "1. 写方案(代码未写)时从PRD业务规则与领域事件提取对象全部稳定态势及(原状态, 触发动作, 守卫, 目标状态, 副作用)；已有代码时定位状态枚举/status列并全量grep写入点核对",
+          "2. 区分唯一初态与全部终态（正常完成+取消/关闭/作废/过期）",
+          "3. 用状态×事件二维矩阵反查PRD易漏的取消、拒绝、超时与幂等流转，同状态同触发必须补互斥[guard]"
+        ],
+        "antiPatterns": [
+          "只画正常流转遗漏取消/超时/失败终态",
+          "同源状态同触发无互斥守卫导致状态机二义性",
+          "把动作步骤当状态名而非稳定态势名词"
+        ]
+      }
     },
     "usecase": {
       "purpose": "参与者与系统能力",
@@ -129,7 +282,24 @@
         "参与者在系统边界外；用例不表达时序",
         "include指向被包含用例，extend指向被扩展用例"
       ],
-      "reference": "uml-diagrams.md"
+      "reference": "uml-diagrams.md",
+      "extraction": {
+        "derivesFrom": [],
+        "derivesTo": [
+          "flowchart",
+          "sequence"
+        ],
+        "steps": [
+          "1. 从PRD用户故事、权限矩阵与顶层功能入口提取系统外参与者与端到端业务目标",
+          "2. 用海平面/老板测试过滤粒度：保留2-20分钟交付独立业务价值的目标，合并零散CRUD接口",
+          "3. 剔除界面点击/弹窗微动作，仅在确有共享必经子目标或条件扩展时使用include/extend"
+        ],
+        "antiPatterns": [
+          "把同一对象拆成新增/修改/删除/查询4个CRUD碎气泡",
+          "把点击按钮/打开弹窗等UI微步画成用例",
+          "用用例图表达先后执行时序"
+        ]
+      }
     },
     "gantt": {
       "purpose": "精确任务排期、依赖与里程碑",
@@ -143,7 +313,23 @@
         "关键路径只能机械计算，不凭重点猜测",
         "日期/依赖有冲突先定位，不静默改期"
       ],
-      "reference": "pm-and-other-diagrams.md"
+      "reference": "pm-and-other-diagrams.md",
+      "extraction": {
+        "derivesFrom": [
+          "roadmap"
+        ],
+        "derivesTo": [],
+        "steps": [
+          "1. 从技术方案拆出100%覆盖的WBS任务（含开发、联调、测试、迁移与灰度）并按模块/阶段分组",
+          "2. 提取真实阻塞依赖（FS/SS/FF与lag），去除伪串行依赖",
+          "3. 为关键阶段门禁（评审冻结/提测/上线）提取零工期里程碑，关键路径仅在显式asap下机械计算"
+        ],
+        "antiPatterns": [
+          "只列开发任务遗漏联调/测试/迁移工作量",
+          "多任务无依赖退化为平行清单或缺失阶段里程碑",
+          "凭主观猜测高亮关键路径或静默改期"
+        ]
+      }
     },
     "roadmap": {
       "purpose": "方向、时段与里程碑",
@@ -157,7 +343,23 @@
         "粗粒度规划不伪造精确日期或任务依赖",
         "时间位置和状态用文字/符号说明，不只依赖颜色"
       ],
-      "reference": "pm-and-other-diagrams.md"
+      "reference": "pm-and-other-diagrams.md",
+      "extraction": {
+        "derivesFrom": [],
+        "derivesTo": [
+          "gantt"
+        ],
+        "steps": [
+          "1. 从OKR、战略规划与Backlog把零散需求聚拢为业务结果导向（Outcome）主题事项",
+          "2. 按业务条线/技术域分泳道，依战略优先级与前置依赖均衡排入各时段（季度或Now/Next/Later）",
+          "3. 提炼阶段关键里程碑，保持粗粒度不伪造精确到日工期"
+        ],
+        "antiPatterns": [
+          "堆砌零散开发工单而非可衡量业务结果主题",
+          "超过60%事项挤在单一时段导致容量失真",
+          "在粗粒度路线图里硬塞精确日历依赖"
+        ]
+      }
     },
     "er": {
       "purpose": "数据实体/字段与基数",
@@ -171,7 +373,23 @@
         "使用乌鸦脚端点，不表达流程方向",
         "字段/PK/FK来自schema或明确需求；不把领域聚合直接当数据库表"
       ],
-      "reference": "pm-and-other-diagrams.md"
+      "reference": "pm-and-other-diagrams.md",
+      "extraction": {
+        "derivesFrom": [
+          "domain-model"
+        ],
+        "derivesTo": [],
+        "steps": [
+          "1. 写方案(代码未写)时承接领域模型与查询路径正向设计核心业务表；已有代码时从DDL/Migration/ORM实体提取并剥离日志/临时/锁表等杂表",
+          "2. 提取每表主键PK、外键FK、业务唯一键与真实两端基数，将多对多显式拆为中间关联表",
+          "3. 核查规范化（消灭col1/col2/col3重复组列）与上下文数据隔离，不把领域聚合机械等同物理表"
+        ],
+        "antiPatterns": [
+          "同表出现item1/item2/item3重复组列违背1NF",
+          "多对多未拆关联实体表或表仅剩1个PK空壳列",
+          "混入大量无关系统日志表淹没核心数据关系"
+        ]
+      }
     },
     "flowchart": {
       "purpose": "下一步做什么、条件与回流",
@@ -185,7 +403,27 @@
         "每条路径可达结束；无悬空边/无意孤立节点",
         "条件不丢，回流避开主轴；发现交叉/穿节点不报告合规"
       ],
-      "reference": "pm-and-other-diagrams.md"
+      "reference": "pm-and-other-diagrams.md",
+      "extraction": {
+        "derivesFrom": [
+          "usecase",
+          "event-storming"
+        ],
+        "derivesTo": [
+          "sequence",
+          "activity"
+        ],
+        "steps": [
+          "1. 先定抽象层级（默认L2业务操作层），统一用「动词+宾语」提炼步骤",
+          "2. 详略得当：折叠连续同角色微动作与DTO/日志/格式校验等技术细节；绝不省略核心状态变更、关键判断、跨角色交接与重要异常/驳回/超时/补偿出口",
+          "3. 去冗余四查：合并重复录入/重复校验、删除全同目标假判断、消除相邻重复步、排查跨泳道往返乒乓"
+        ],
+        "antiPatterns": [
+          "细节过多（把打日志/DTO/微点击全画出来）或反而漏掉重要异常/驳回出口",
+          "同目标无效假判断、相邻重复步骤或重复录入校验",
+          "同一张图混用L1宏观阶段与L3微操作"
+        ]
+      }
     },
     "dfd": {
       "purpose": "数据来源、加工与存储去向",
@@ -200,7 +438,25 @@
         "无控制流先后/判断菱形；标签为数据名",
         "分层编号与父子范围一致"
       ],
-      "reference": "pm-and-other-diagrams.md"
+      "reference": "pm-and-other-diagrams.md",
+      "extraction": {
+        "derivesFrom": [
+          "c4"
+        ],
+        "derivesTo": [
+          "er"
+        ],
+        "steps": [
+          "1. 抛开执行先后顺序，只追随数据本身：数据从哪入->经哪些加工变形->读写哪些存储->流向哪方",
+          "2. 无代码时从PRD表单/报表/接口规约提取外部实体、加工（编号+动宾）与数据存储；有代码时结合转换函数与库表读写核对",
+          "3. 用黑洞（无输出）、奇迹（无输入）、灰洞（输入不足推导输出）与父子守恒反查遗漏数据流"
+        ],
+        "antiPatterns": [
+          "在数据流边上写如果/判断/下一步等控制流语句",
+          "加工只有进没有出（黑洞）或无中生有（奇迹）",
+          "外部实体与数据存储绕过加工直连"
+        ]
+      }
     },
     "network-topology": {
       "purpose": "网络分区与真实链路",
@@ -213,7 +469,23 @@
         "逻辑与物理拓扑分开，不能由图标推断网络配置",
         "明确主链路/备用线型；未提供带宽不补造"
       ],
-      "reference": "pm-and-other-diagrams.md"
+      "reference": "pm-and-other-diagrams.md",
+      "extraction": {
+        "derivesFrom": [
+          "c4"
+        ],
+        "derivesTo": [],
+        "steps": [
+          "1. 无环境时按安全/部署方案规划清晰信任安全域（公网/DMZ/应用区/数据区）；已有环境时从VPC/安全组/Ingress/防火墙配置提取",
+          "2. 区分logical与physical拓扑，提取核心节点、网关/防火墙及脱敏网段或主机标识",
+          "3. 从真实路由与端口策略提取链路方向、协议、端口，并核查主备/容灾冗余链路防单点故障"
+        ],
+        "antiPatterns": [
+          "5+节点全堆在单一安全域缺失信任边界隔离",
+          "混用逻辑拓扑与物理连线或靠图标臆断端口协议",
+          "核心链路缺少主备冗余核查"
+        ]
+      }
     },
     "architecture-panorama": {
       "purpose": "按业务层、能力中心和局部矩阵表达能力全景；可含BI等跨层支撑侧栏",
@@ -230,7 +502,26 @@
         "1920源宽、主16/辅12、真实字形紧框居中；默认手绘正立cape；仅SVG/PNG",
         "所有新增规范须按新源评测；A18历史通过不等于A19新全景已通过"
       ],
-      "reference": "architecture-panorama.md"
+      "reference": "architecture-panorama.md",
+      "extraction": {
+        "derivesFrom": [
+          "context-map"
+        ],
+        "derivesTo": [
+          "c4",
+          "domain-landscape"
+        ],
+        "steps": [
+          "1. 无代码时从PRD功能矩阵、菜单树与业务域规划提取稳定能力名词短语（What）；有代码时可结合顶层业务目录交叉校验",
+          "2. 剔除部门组织架构名、具体技术中间件名与流程步骤动词句，合并重复能力项",
+          "3. 按渠道/核心业务/底座清晰分层与能力中心归组，跨层公共支撑（BI/风控/安全）放sidebar，不硬塞调用连线"
+        ],
+        "antiPatterns": [
+          "把第一步/然后/判断等执行流程步骤写成能力项",
+          "直接照抄部门组织架构或把Kafka/MySQL当业务能力",
+          "单能力组堆砌超过20项未拆子组"
+        ]
+      }
     }
   }
 }

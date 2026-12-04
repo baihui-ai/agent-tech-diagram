@@ -11,9 +11,9 @@ metadata:
 
 ## 最小工作流
 
-1. **先核事实**：明确读者问题、范围与来源；区分确认事实、推断、假设与未知。引用存在不证明陈述真实，来源矛盾先标清，不编造条件、关系、基数、技术或状态。
-2. **选对视图**：15 核心图型先运行 `node scripts/context.mjs TYPE [--style STYLE]`，只读本次契约、公共规则与所选主题；领域模型默认英文名+中文名（`names-only`）；事件风暴按领域分组，不擅加时间轴或因果线。专项规范按需查下表。
-3. **先核模型，再代码出图**：完整保留全部节点、关系、条件、边界与锁定文字，不删改业务事实求美观；由正式代码排版/测字/渲染，不手工输出大段 SVG 坐标。核心输入以 JSON 事实模型为主；Mermaid 仅支持受限 `flowchart` 语法并须配 `.metadata.json`（见 `references/mermaid-support.md`）。
+1. **先核事实与提取内容**：明确读者问题、范围与来源；按 `context.mjs` 的 `extraction` 与 `references/content-extraction-guide.md` 从需求/源码提取业务内容。**DDD 严守三步递进**：先全量穷举领域事件（绝不只挑 3–7 个重要事件）→ 再按不变量与身份/可互换性拆领域模型（聚合根/实体/值对象）→ 最后划限界上下文与映射；**流程图详略得当**（可省略琐碎低层细节，但重要节点、判断与异常出口绝不省）。区分确认事实、推断、假设与未知，不编造业务事实。
+2. **选对视图**：15 核心图型与能力全景先运行 `node scripts/context.mjs TYPE [--style STYLE]`，只读本次契约、提取步骤与所选主题；领域模型默认英文名+中文名（`names-only`）；事件风暴按领域分组，不擅加时间轴或因果线。专项规范按需查下表。
+3. **先核模型，再代码出图**：完整保留全部节点、关系、条件、边界与锁定文字；出图前可运行 `node scripts/content-lint.mjs INPUT.json` 复核语义遗漏或冗余告警（`contentWarnings` 仅作核查/追问提示，**绝不允许为了消除告警而编造未证实内容**）；由正式代码排版/测字/渲染，不手工输出大段 SVG 坐标。核心输入以 JSON 事实模型为主；Mermaid 仅支持受限 `flowchart` 语法并须配 `.metadata.json`（见 `references/mermaid-support.md`）。
 4. **交付真实产物与诊断**：以当次 `report.json` 交付同代 SVG/PNG 与模型；失败时不返回旧图或 `candidate`，优先阅读 `report.json` 的 `actionableAdvice` 定位超宽节点/标签或分组拆分建议。
 5. **真图自检**：用真实浏览器检查文字、轮廓、端点、裁切与碰撞，再人工看 PNG 检查留白、比例、阅读顺序与追线负担；明确问题直接修复，只把确有两个合理取舍的少量图交用户判断。
 
@@ -56,8 +56,9 @@ PPT 入口原子发布同代 SVG/PNG/模型/报告；`scripts/export-image.mjs I
 
 | 视图 / 主题 | 入口或按需参考 |
 | --- | --- |
+| 内容提取方法论与语义自检 | `references/content-extraction-guide.md`（全 18 图型需求/源码提取指南 + DDD 三步推导）、`scripts/content-lint.mjs` |
 | 架构全景（能力分层/局部矩阵/侧栏） | `context.mjs architecture-panorama`；`gallery/architecture-panorama.mjs` 或 `ppt-render.mjs` 自动分流；`references/architecture-panorama.md` |
-| 企业数字化总览 / 多领域对象全景 | `gallery/overview.mjs`（`references/overview.md`）；`gallery/domain-landscape.mjs`（`references/ddd-diagrams.md`） |
+| 企业数字化总览 / 多领域对象全景 | `gallery/overview.mjs`（`references/content-extraction-guide.md`）；`gallery/domain-landscape.mjs`（`references/ddd-diagrams.md`） |
 | C4 / DDD / UML / 流程日程网络 | `references/c4-architecture.md`、`ddd-diagrams.md`、`uml-diagrams.md`、`pm-and-other-diagrams.md` |
 | Schema / 组合 / 主题 / 图标 | `references/model-contract.md`、`composition.md`、`style-catalog.md`、`visual-components.md`、`technology-icons.md` |
 | Mermaid 输入矩阵 | `references/mermaid-support.md` |

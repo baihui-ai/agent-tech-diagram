@@ -10,7 +10,7 @@
 [![Node.js](https://img.shields.io/badge/Node.js-%3E%3D22-339933.svg)](https://nodejs.org/)
 [![Diagram Types](https://img.shields.io/badge/Diagram_Types-18-FF6A00.svg)](#完整能力矩阵)
 [![Themes](https://img.shields.io/badge/Themes-12_%C3%97_2_Outlines-4C6EF5.svg)](#12-套主题风格--双轮廓)
-[![Tests](https://img.shields.io/badge/Quick_Regression-201%2F201_PASS-22C55E.svg)](#测试与质量门禁)
+[![Tests](https://img.shields.io/badge/Quick_Regression-209%2F209_PASS-22C55E.svg)](#测试与质量门禁)
 
 [设计思想](#核心设计思想) · [为什么省 Token](#为什么极度省-token) · [真实 SVG 画廊](#真实-svg-效果画廊) · [完整能力](#完整能力矩阵) · [快速上手](#快速上手) · [CLI 速查](#全量-cli-速查) · [架构与文档](#架构分层与文档导航)
 
@@ -98,7 +98,7 @@ agent-tech-diagram:
 > 1. `C4` 等含预制技术图标与手绘双轮廓的图型，其独立可分享 SVG 内嵌了自包含 Base64 矢量图标（`data:image/svg+xml;base64,...`），单图 SVG 可达 37k–119k tokens——不仅昂贵，而且已超出多数大模型的单次输出上限；而本引擎的 JSON 模型仅需 2.1k–7.8k tokens，让复杂架构图得以稳定一次生成。
 > 2. 即便是完全不含内嵌图标的纯几何图型（如 24 域上下文图、UML 类图、甘特图、时序图、用例图），单次输出依然稳定节省 **52%–88%** Token。
 > 3. **多轮迭代收益更显著**：一个典型的「初版出图 → 换暗色主题 → 改 2 处节点文案 → 叠加流向动效 → 导高清 PNG」工作流，手写 SVG 需要多轮整图重写，而 `agent-tech-diagram` 仅首轮消耗 JSON Token，后续 4 步全部 **0 Token**。
-> 4. **输入侧同样瘦身**：主入口 [`SKILL.md`](SKILL.md) 精简至 **7.2 KB**，画图时仅通过 `node scripts/context.mjs <type>` 注入单个图型契约，大幅降低每轮对话的系统提示词占用。
+> 4. **输入侧同样瘦身**：主入口 [`SKILL.md`](SKILL.md) 精简至 **7.9 KB**，画图时仅通过 `node scripts/context.mjs <type>` 注入单个图型契约与提取方法，大幅降低每轮对话的系统提示词占用。
 
 ---
 
@@ -273,7 +273,7 @@ npm ci
 # 如果本机未安装 Google Chrome，安装 Playwright Chromium：
 npx playwright install chromium
 
-# 运行快速回归验证环境就绪（201 项检查，约 20-30 秒）：
+# 运行快速回归验证环境就绪（209 项检查，约 20-30 秒）：
 npm run test:quick
 ```
 
@@ -285,7 +285,7 @@ npm run test:quick
 ln -s /path/to/agent-tech-diagram ~/.agents/skills/agent-tech-diagram
 ```
 
-Agent 会自动加载精简的 [`SKILL.md`](SKILL.md)（7.2 KB），并在需要画图时按 **最小上下文闭环** 自动执行：
+Agent 会自动加载精简的 [`SKILL.md`](SKILL.md)（7.9 KB），并在需要画图时按 **最小上下文闭环** 自动执行：
 1. 调用 `node scripts/context.mjs <type> --style <style>` 只读取当前图型契约；
 2. 将业务事实整理为结构化 JSON（带 `sources` / `evidence`）；
 3. 调用 `node scripts/ppt-render.mjs` 生成并完成浏览器 DOM 验收；
@@ -356,7 +356,8 @@ node scripts/ppt-render.mjs flow.mmd --out ./out/flow --style modern-cards --out
 | 命令 | 用途 | 常用参数 |
 | :--- | :--- | :--- |
 | `node scripts/context.mjs <type> [--style <id>]` | 输出单图型最小契约与主题摘要（省 Input Token） | `--style koala-orange` |
-| `node scripts/diagram.mjs validate <input>` | 静态校验 JSON / Mermaid 事实模型 | 支持 `.json` / `.mmd` |
+| `node scripts/diagram.mjs validate <input>` | 静态校验 JSON / Mermaid 事实模型（附简洁语义告警摘要） | 支持 `.json` / `.mmd` |
+| `node scripts/content-lint.mjs <input>` | 纯本地零依赖语义内容质检（15 核心图型 + 能力全景，41 条反模式规则） | `--strict`（存在 `warn` 时退出 1） |
 | `node scripts/diagram.mjs render <input> --out <path>` | 基础图型渲染（自定义画布/阅读宽度） | `--style` `--outline hand-drawn\|normal` `--png` `--verify browser\|static` |
 | `node scripts/ppt-render.mjs <input> --out <dir> --png` | **推荐正式交付入口**：1920×1080 一屏预算 + 原子发布 + DOM 验收 | `--style` `--outline` `--png` `--crossings bridge\|reject` |
 | `node scripts/screen-render.mjs <input> --out <dir>` | 自定义屏幕/文档视口预算渲染 | `--page-width` `--page-height` `--style` `--png` |
@@ -367,7 +368,7 @@ node scripts/ppt-render.mjs flow.mmd --out ./out/flow --style modern-cards --out
 | `node scripts/export-image.mjs <in.svg> --out <out.png>` | 离线安全 SVG → PNG / JPEG 栅格导出 | `--scale` `--format png\|jpeg` |
 | `node scripts/check-visual-gates.mjs <svg-or-dir>` | 纯静态视觉严门禁审计（字号/对比度/线宽/色条净距/断词） | 支持单文件或目录批量扫描 |
 | `node scripts/build-compare-gallery.mjs --eval <summary.json> --out <dir>` | 生成离线前后对比 & 实时 SVG 动效切换 HTML 画廊 | 支持快捷键 `M` 切换动效 |
-| `npm run test:quick` / `npm test` | 统一测试入口（快速 201 项回归 / 全量 15×12×2 矩阵） | `--out <dir>` |
+| `npm run test:quick` / `npm test` | 统一测试入口（快速 209 项回归 / 全量 15×12×2 矩阵） | `--out <dir>` |
 
 ---
 
@@ -410,7 +411,7 @@ AI Agent 读取该字段即可定向精简最长节点或拆图，无需盲猜�
 | 层级 | 核心文件 | 职责 |
 | :--- | :--- | :--- |
 | **1. CLI 与原子发布** | `scripts/ppt-render.mjs`、`screen-render.mjs`、`diagram.mjs`、`context.mjs`、`export-image.mjs`、`gallery/*.mjs` | 原子目录发布（`generation-<uuid>`）、按需上下文输出、PNG 栅格导出与全景模板分流 |
-| **2. 模型契约与诊断** | `scripts/model.mjs`、`mermaid-input.mjs`、`screen-budget.mjs`、`failure-advice.mjs` | 15 核心图型 Schema 校验、Mermaid 受限解析、一屏预算判定与 `actionableAdvice` 构建 |
+| **2. 模型契约与诊断** | `scripts/model.mjs`、`content-lint.mjs`、`mermaid-input.mjs`、`screen-budget.mjs`、`failure-advice.mjs` | 15 核心图型 Schema 校验、41 条语义内容质检、Mermaid 受限解析、一屏预算与 `actionableAdvice` |
 | **3. 排版、断词与路由** | `scripts/typography.mjs`、`cjk-wrap.mjs`、`layout.mjs`、`compact-layout.mjs`、`one-screen-*.mjs`、`panel-*.mjs` | 真实 Chrome 测字、中文原生按词与避头尾断行、ELK / libavoid 正交避障、端口网格与日历排布 |
 | **4. 渲染与视觉策略** | `scripts/svg.mjs`、`style-kit.mjs`、`dependency-ink.mjs`、`visual-parts.mjs`、`semantic-icons.mjs`、`gallery/motion.mjs` | 12 主题 × 双轮廓、WCAG 对比度、稠密图多色追踪、预制图标校验、考拉/装饰与原生流向动效 |
 | **5. 审计、评测与画廊** | `scripts/quality.mjs`、`check-visual-gates.mjs`、`check-contracts.mjs`、`check-assets.mjs`、`test-all.mjs`、`build-compare-gallery.mjs` | 真实浏览器 DOM/轮廓/碰撞审计、纯静态门禁扫描、统一测试入口与离线对比动效画廊 |
@@ -418,7 +419,7 @@ AI Agent 读取该字段即可定向精简最长节点或拆图，无需盲猜�
 ### 测试与质量门禁
 
 ```bash
-# 1. 日常快速回归（单元测试 + 素材完整性 + 契约 + 画廊，201 项断言，约 20-30s）
+# 1. 日常快速回归（单元测试 + 素材完整性 + 契约 + 画廊，209 项断言，约 20-30s）
 npm run test:quick
 
 # 2. 全量正式回归（含 15 图型 × 12 主题 × 双轮廓完整矩阵）
@@ -436,6 +437,7 @@ node scripts/check-visual-gates.mjs ./docs/examples
 | 文档 | 内容说明 |
 | :--- | :--- |
 | [`SKILL.md`](SKILL.md) | AI Agent Skill 主入口规范、最小工作流与默认排版原则 |
+| [`references/content-extraction-guide.md`](references/content-extraction-guide.md) | **全 18 图型从需求与源码提取内容的方法论**、DDD 三步推导链与流程图详略/去冗余法则 |
 | [`references/architecture-map.md`](references/architecture-map.md) | 五层模块架构地图与 `.skillignore` 运行时打包说明 |
 | [`references/model-contract.md`](references/model-contract.md) | 核心 JSON 事实模型完整字段契约与证据链规范 |
 | [`references/mermaid-support.md`](references/mermaid-support.md) | Mermaid 受限流程图输入语法矩阵与错误码对照 |
