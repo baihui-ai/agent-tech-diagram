@@ -37,7 +37,7 @@ function makeFlowModel(edgeCount = 2) {
   };
 }
 
-test('screenCandidates defaults curved for <=24 edges with orthogonal fallback and skips auto-curved for >24 edges', () => {
+test('screenCandidates defaults curved for <=18 non-bridge edges with orthogonal fallback and skips auto-curved for >18 edges or bridge', () => {
   const normal = makeFlowModel(4);
   const cands = screenCandidates(normal, 1920, {
     targetWidth: 1920,
@@ -47,6 +47,15 @@ test('screenCandidates defaults curved for <=24 edges with orthogonal fallback a
   });
   assert.equal(cands[0].composition.lineStyle, 'curved');
   assert.ok(cands.some((c) => c.composition.lineStyle === 'orthogonal'), 'must include orthogonal fallback');
+
+  const bridged = screenCandidates(normal, 1920, {
+    targetWidth: 1920,
+    readingWidth: 1920,
+    defaultNodeSizing: 'compact',
+    fontProfile: 'ppt-readable',
+    crossings: 'bridge',
+  });
+  assert.equal(bridged[0].composition.lineStyle, undefined);
 
   const explicit = makeFlowModel(4);
   explicit.composition.lineStyle = 'orthogonal';
@@ -58,7 +67,7 @@ test('screenCandidates defaults curved for <=24 edges with orthogonal fallback a
   });
   assert.ok(explicitCands.every((c) => c.composition.lineStyle === 'orthogonal'));
 
-  const dense = makeFlowModel(26);
+  const dense = makeFlowModel(20);
   const denseCands = screenCandidates(dense, 1920, {
     targetWidth: 1920,
     readingWidth: 1920,

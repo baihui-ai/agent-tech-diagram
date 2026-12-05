@@ -1,9 +1,10 @@
-# Bundled Fonts (Optional, Auto-Loaded)
+# Bundled Open-Source Fonts (SIL OFL 1.1)
 
-Place any `.ttf`, `.otf`, or `.ttc` font file in this directory (for example, an open-source CJK sans-serif font such as **Noto Sans SC**, **HarmonyOS Sans**, **MiSans**, or **LXGW WenKai**) to make `agent-tech-diagram` produce **100% pixel-identical SVG metrics and PNG exports** across macOS, Linux, Windows, Docker, and CI — with zero browser or OS font dependencies.
+This directory ships a ready-to-use, cross-platform **Latin + Simplified Chinese** font pair so `agent-tech-diagram` produces **100% consistent SVG layout metrics and PNG rasterization** across macOS, Linux, Windows, Docker, and CI — with zero browser or OS font dependencies:
 
-Resolution priority:
-1. `AGENT_TECH_DIAGRAM_FONT` environment variable (comma-separated file paths)
-2. Any `.ttf` / `.otf` / `.ttc` files in `assets/fonts/` (sorted alphabetically)
-3. Automatic OS system font detection (PingFang / Hiragino / Microsoft YaHei / Noto Sans CJK / WenQuanYi)
-4. Built-in conservative proportional fallback metrics
+- **`JetBrainsMono-Regular.ttf` / `JetBrainsMono-Bold.ttf`** (`JetBrains Mono`, SIL OFL 1.1 — see [`OFL-JetBrainsMono.txt`](OFL-JetBrainsMono.txt)): crisp monospace Latin, digits, types, protocols, and diagram symbols.
+- **`NotoSansSC-Regular.otf` / `NotoSansSC-Bold.otf`** (`Noto Sans CJK SC` subset covering all 6,763 GB2312 Chinese characters + CJK punctuation & technical symbols, 8,326 codepoints total, SIL OFL 1.1 with no Reserved Font Name — see [`OFL-NotoSansCJK.txt`](OFL-NotoSansCJK.txt)).
+
+## Overriding with Custom Fonts
+
+Set `AGENT_TECH_DIAGRAM_FONT=/path/to/font1.ttf,/path/to/font2.ttf` (comma-separated) or place your own `.ttf` / `.otf` / `.ttc` files here to override font loading order.

@@ -3,8 +3,8 @@ import {resolveFontFiles} from './font-metrics.mjs';
 
 /** Browser-free SVG -> PNG rasterization via @resvg/resvg-js (Rust) using bundled or system fonts. */
 export function renderSvgToPngBuffer(svg, {width, scale = 1, background = 'transparent'} = {}) {
-  const {files, latinFamily, primaryFamily, bundled} = resolveFontFiles();
-  const baseFamily = bundled.length ? primaryFamily : latinFamily;
+  const {files, latinFamily, bundledFamilies} = resolveFontFiles();
+  const baseFamily = bundledFamilies.length ? bundledFamilies[0] : latinFamily;
   const fitTo = width !== undefined
     ? {mode: 'width', value: Math.round(width * scale)}
     : scale !== 1

@@ -2,7 +2,7 @@ import {wrapCjkSync} from './cjk-wrap.mjs';
 import {measureFontWidth,resolveFontFiles} from './font-metrics.mjs';
 export const PPT_FONT_PROFILE='ppt-readable';
 const _resolvedFonts=resolveFontFiles();
-export const FONT_FAMILY=_resolvedFonts.bundled.length?`'${_resolvedFonts.primaryFamily}', system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif`:"system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif";
+export const FONT_FAMILY=_resolvedFonts.bundledFamilies.length?`${_resolvedFonts.bundledFamilies.map(f=>`'${f}'`).join(', ')}, system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif`:"system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif";
 export const legacyTextWidth=(text,size=14)=>[...String(text)].reduce((n,c)=>n+size*(/[MWmw@%]/.test(c)?1.05:/[ilI1 .,:;!|()\[\]]/.test(c)?.4:/[A-Z]/.test(c)?.85:/[\x00-\x7f]/.test(c)?.7:1),0);
 function wrap(text,width,size,measure,opts){return wrapCjkSync(text,width,s=>measure(s,size),opts);}
 export const legacyLinesFor=(text,width,size=14)=>wrap(text,width,size,legacyTextWidth);

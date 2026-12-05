@@ -324,7 +324,7 @@ agent-tech-diagram:
 
 - **Node.js `>= 22`**（依赖原生 `Intl.Segmenter` 与 ESM 特性）
 - **无需安装 Chrome / Playwright Chromium**：默认采用纯 Node/Rust 浏览器无关引擎（`fontkit` 精确字宽测量 + `@resvg/resvg-js` 毫秒级 SVG→PNG 渲染 + 纯 JS 几何防碰撞门禁），在 Docker / Linux / CI / 无头 Agent 沙箱内开箱即跑。
-- **自带字体支持（跨平台像素一致）**：可将任意开源中文字体（`.ttf`/`.otf`/`.ttc`，如 Noto Sans SC / HarmonyOS Sans）放入 [`assets/fonts/`](assets/fonts/README.md) 或设置环境变量 `AGENT_TECH_DIAGRAM_FONT`，引擎会自动优先加载；未放自定义字体时自动复用系统字体。
+- **内置双开源字体（跨平台像素一致）**：[`assets/fonts/`](assets/fonts/README.md) 已开箱内置 **JetBrains Mono（英文/代码/端口）+ 思源黑体 Noto Sans CJK SC 精简全量常用汉字子集（中文，覆盖全部 6,763 个 GB2312 汉字与符号，共 8,326 码点）**，均为 **SIL OFL 1.1** 开源协议；也支持通过环境变量 `AGENT_TECH_DIAGRAM_FONT` 替换为自定义字体。
 - **可选浏览器像素复检**：仅在运行全量 DOM 回归测试或显式传入 `--verify browser` 时按需使用本机 Chrome/Edge 或可选依赖 `playwright`。
 
 ```bash
@@ -532,7 +532,9 @@ node scripts/check-visual-gates.mjs ./docs/examples
 | `libavoid-js` | LGPL-2.1-or-later | 未修改的独立 npm 依赖，正交避障路由；详见 [`references/third-party/libavoid-js/`](references/third-party/libavoid-js/) |
 | WASI Runtime | Apache-2.0 / MIT | 合规声明与清单详见 [`references/third-party/wasi-runtime/`](references/third-party/wasi-runtime/) |
 | `@resvg/resvg-js` | MPL-2.0 | 浏览器无关 Rust SVG→PNG 高性能栅格渲染引擎 |
-| `fontkit` | MIT | 纯 Node 字体解析与精确字形宽度测量（支持自带字体与系统字体） |
+| `fontkit` | MIT | 纯 Node 字体解析与精确字形宽度测量（支持内置字体与系统字体） |
+| `JetBrains Mono` | SIL OFL 1.1 | 内置英文/数字/协议符号字体，许可证见 [`assets/fonts/OFL-JetBrainsMono.txt`](assets/fonts/OFL-JetBrainsMono.txt) |
+| `Noto Sans CJK SC` | SIL OFL 1.1 | 内置中文无衬线黑体（8,326 码点 GB2312 精简子集），许可证见 [`assets/fonts/OFL-NotoSansCJK.txt`](assets/fonts/OFL-NotoSansCJK.txt) |
 | `elkjs` | EPL-2.0 | 分层有向图确定性布局引擎 |
 | `playwright`（可选） | Apache-2.0 | 可选的无头浏览器 DOM 像素复检与全量 CI 回归测试 |
 | `z3-solver` | MIT | 约束求解辅助模块 |
