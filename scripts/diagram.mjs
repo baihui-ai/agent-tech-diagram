@@ -6,12 +6,15 @@ import {fileURLToPath} from 'node:url';
 import {validateModel,loadModel} from './model.mjs';
 import {loadMermaid} from './mermaid-input.mjs';
 import {auditLayout,QualityBrowser} from './quality.mjs';
+import {inspectSvg} from './export-image.mjs';
+import {renderSvgToPngBuffer} from './raster-engine.mjs';
 import {getTheme,resolveIcon} from './style-kit.mjs';
 import {lintModelContent} from './content-lint.mjs';
 export async function readInput(file){return extname(file).toLowerCase()==='.mmd'?loadMermaid(file):loadModel(file);}
-export async function renderDiagram(input,output,{style='koala-orange',outline='hand-drawn',target,png=false,verify='browser',qualityBrowser}={}){
+export async function renderDiagram(input,output,{style='koala-orange',outline='hand-drawn',target,png=false,verify='auto',qualityBrowser}={}){
  const extension=extname(output).toLowerCase();if(['.gif','.html','.htm','.mp4','.webp','.jpg','.jpeg','.json'].includes(extension))throw Error('输出仅支持静态SVG/PNG；JPEG请用已有export-image工具');if(extension==='.png'&&target&&target!=='png')throw Error('PNG文件名与target冲突');target??=extension==='.png'?'png':'svg';
- if(!['svg','png'].includes(target))throw Error('target只支持svg/png');if(target==='png')png=true;getTheme(style,{outline});if(!['browser','static'].includes(verify))throw Error('verify仅支持browser/static');
+ if(!['svg','png'].includes(target))throw Error('target只支持svg/png');if(target==='png')png=true;getTheme(style,{outline});if(!['auto','browser','static'].includes(verify))throw Error('verify仅支持auto/browser/static');
+ const useBrowser=verify==='browser'||(verify==='auto'&&Boolean(qualityBrowser));
  const raw=typeof input==='string'?await readInput(input):input,validated=validateModel(raw);
  const out=resolve(output.replace(/\.(svg|png)$/i,''));await mkdir(dirname(out),{recursive:true});
  let inputHash=null;try{if(!validated.errors?.some(e=>e.code==='CAPACITY'))inputHash=createHash('sha256').update(JSON.stringify(raw)??String(raw)).digest('hex');}catch{}
@@ -24,7 +27,7 @@ export async function renderDiagram(input,output,{style='koala-orange',outline='
   const selected=await selectLayout(m,{layoutModel,auditLayout,renderCandidate:(model,layout)=>renderSvg(model,layout,style,{outline}),onLayout:({audit,layout})=>{report.layout=audit;if(layout.presentation)report.presentation=structuredClone(layout.presentation);else delete report.presentation;},onAttempt:trace=>report.layoutAttempts.push(trace)});let l=selected.layout,rendered=selected.rendered;
   if(l.criticalPath)report.derived={criticalPath:l.criticalPath};if(!report.layout.ok){report.errors=report.layout.findings;await writeFile(out+'.report.json',JSON.stringify(report,null,2)+'\n');return report;}
   rendered??=await renderSvg(m,l,style,{outline});
-  if(verify==='browser'){
+  if(useBrowser){
    const browser=qualityBrowser??(owned=await QualityBrowser.create());
    temporary=png?out+'.candidate.png':undefined;
    const preview=async drawing=>browser.inspect(drawing.svg,m,{png:temporary,style,outline});
@@ -43,9 +46,26 @@ export async function renderDiagram(input,output,{style='koala-orange',outline='
    report.visual??=await preview(rendered);
    if(!report.visual.ok){report.errors=report.visual.findings;await writeFile(out+'.candidate.svg',rendered.svg);await writeFile(out+'.report.json',JSON.stringify(report,null,2)+'\n');return report;}
   }
-  else if(png)throw Error('PNG导出需要verify=browser');
+  else {
+   inspectSvg(rendered.svg);
+   const {improveParallelTracks}=await import('./parallel-track-spacing.mjs');
+   try{
+    const proposal=improveParallelTracks(m,l);
+    if(proposal!==l&&auditLayout(m,proposal).ok){
+     const alternative=await renderSvg(m,proposal,style,{outline});
+     if(alternative.width===rendered.width&&Math.ceil(alternative.height)<=1080){inspectSvg(alternative.svg);l=proposal;rendered=alternative;report.presentation=structuredClone(l.presentation);}
+    }
+   }catch{}
+   if(png){
+    if(rendered.width>16384||rendered.height>16384||rendered.width*rendered.height>40_000_000)throw Error('CAPACITY: PNG超过尺寸/4000万像素上限');
+    temporary=out+'.candidate.png';
+    const raster=renderSvgToPngBuffer(rendered.svg,{width:Math.ceil(rendered.width)});
+    await writeFile(temporary,raster.buffer);
+   }
+   report.visual={ok:true,mode:'static-resvg',width:rendered.width,height:rendered.height,findings:[],browserFree:true};
+  }
   await writeFile(out+'.svg.tmp',rendered.svg);await rename(out+'.svg.tmp',out+'.svg');if(temporary){await rename(temporary,out+'.png');report.visual.png=out+'.png';}
-  if(typeof input!=='string'||resolve(input)!==out+'.model.json')await writeFile(out+'.model.json',JSON.stringify(m,null,2)+'\n');report.ok=true;report.status=verify==='browser'?'verified-structure-and-geometry':'static-check-only';report.output={primary:target==='png'?out+'.png':out+'.svg',svg:out+'.svg',...(png?{png:out+'.png'}:{})};report.width=rendered.width;report.height=rendered.height;
+  if(typeof input!=='string'||resolve(input)!==out+'.model.json')await writeFile(out+'.model.json',JSON.stringify(m,null,2)+'\n');report.ok=true;report.status=useBrowser?'verified-structure-and-geometry':'verified-static-browser-free';report.output={primary:target==='png'?out+'.png':out+'.svg',svg:out+'.svg',...(png?{png:out+'.png'}:{})};report.width=rendered.width;report.height=rendered.height;
   await writeFile(out+'.report.json',JSON.stringify(report,null,2)+'\n');return report;
  }catch(error){report.errors=[{code:String(error.message).split(':')[0],message:error.message}];await writeFile(out+'.report.json',JSON.stringify(report,null,2)+'\n');return report;}
  finally{if(temporary)await rm(temporary,{force:true});if(owned)await owned.close();}

@@ -17,7 +17,7 @@ import {auditRouteContacts} from './route-contact-audit.mjs';
 import {inspectPageText} from './page-text-audit.mjs';
 import {auditConvergences} from './convergence-audit.mjs';
 import {inspectSvg} from './export-image.mjs';
-import {access} from 'node:fs/promises';
+import {launchChromium} from './launch-browser.mjs';
 import {getTheme} from './style-kit.mjs';
 import {eventColors} from './event-colors.mjs';
 const intersects=(a,b,gap=0)=>a.x<b.x+b.width-gap&&a.x+a.width>b.x+gap&&a.y<b.y+b.height-gap&&a.y+a.height>b.y+gap;
@@ -96,8 +96,8 @@ export function auditLayout(m,l){
 }
 export class QualityBrowser{
  static async create({browser:browserPath}={}){
-  const {chromium}=await import('playwright').catch(()=>{throw Error('DEPENDENCY: 实际字体检查/PNG需要Playwright，请在Skill目录运行npm ci');});let channel;if(!browserPath)try{await access('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome');channel='chrome';}catch{}
-  const browser=await chromium.launch({headless:true,...(browserPath?{executablePath:browserPath}:channel?{channel}:{})}).catch(e=>{throw Error('BROWSER: 未找到可用Chrome/Chromium，实际字体检查/PNG需要浏览器；'+e.message.split('\n')[0]);});
+  const {chromium}=await import('playwright').catch(()=>{throw Error('DEPENDENCY: 实际字体检查/PNG需要Playwright，请在Skill目录运行npm ci');});
+  const browser=await launchChromium(chromium,browserPath).catch(e=>{throw Error('BROWSER: 未找到可用Chrome/Edge/Chromium，实际字体检查/PNG需要浏览器；可设置 CHROME_PATH 或运行 npx playwright install chromium；'+e.message.split('\n')[0]);});
   const context=await browser.newContext({javaScriptEnabled:false,viewport:{width:1600,height:1000}});await context.route('**/*',r=>r.abort());return new QualityBrowser(browser,context);
  }
  // One trusted geometry plan only; each actual SVG/paint/CTM is still inspected anew.
@@ -221,7 +221,7 @@ export class QualityBrowser{
    if(usesGanttRoutePaint(m)){result.ganttRoutePaintAudit=await page.evaluate(inspectGanttRoutePaint,ganttRoutePaintPlan(m,getTheme(style,{outline})));result.findings.push(...result.ganttRoutePaintAudit.findings);}
    if(usesC4RouteSignatures(m)){const theme=getTheme(style,{outline});result.c4RoutePaintAudit=await page.evaluate(inspectC4RoutePaint,{active:true,rows:m.edges.map(e=>c4RouteSignature(m,e,theme)),theme,allowBridges:m.composition.crossings==='bridge'});result.findings.push(...result.c4RoutePaintAudit.findings);}
    if(usesDefaultRoutePaint(m)){result.defaultRoutePaintAudit=await page.evaluate(inspectDefaultRoutePaint,defaultRoutePaintPlan(m,getTheme(style,{outline})));result.findings.push(...result.defaultRoutePaintAudit.findings);}
-   if(pagePolicy.active){const theme=getTheme(style,{outline});result.pageTextAudit=await page.evaluate(inspectPageText,{theme,title:pagePolicy.showTitle?m.title:undefined,requiredRoles:pagePolicy.showTitle?['title','meta']:['meta'],lockedMeta:[m.scope,m.context,m.environment]});result.findings.push(...result.pageTextAudit.findings);}
+   if(pagePolicy.active){const theme=getTheme(style,{outline}),showMeta=m.composition.showMeta!==false;result.pageTextAudit=await page.evaluate(inspectPageText,{theme,title:pagePolicy.showTitle?m.title:undefined,requiredRoles:[...(pagePolicy.showTitle?['title']:[]),...(showMeta?['meta']:[])],lockedMeta:showMeta?[m.scope,m.context,m.environment]:[]});result.findings.push(...result.pageTextAudit.findings);}
    result.endpointAudit=await page.evaluate(inspectActualEndpoints,{active:m.composition.fontProfile==='ppt-readable',type:m.type,edges:m.edges.map(e=>({id:e.id,from:e.from,to:e.to})),nodeKinds:m.nodes.map(n=>[n.id,n.kind])});result.findings.push(...result.endpointAudit.findings);
    result.findings.push(...auditRouteContacts(m,{nodes:result.dependencyNodes,edges:result.dependencyRoutes,convergences:result.actualConvergenceTrunks},{validatedConvergences:!result.findings.some(f=>f.code.startsWith('ACTUAL_CONVERGENCE')),actual:true}));
    result.findings.push(...auditEdgeLabelAttachment(m,{edges:result.dependencyRoutes}));

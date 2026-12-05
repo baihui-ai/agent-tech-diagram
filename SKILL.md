@@ -65,4 +65,6 @@ PPT 入口原子发布同代 SVG/PNG/模型/报告；`scripts/export-image.mjs I
 | 底层审计不变量与评测规程 | `references/audit-invariants.md` |
 | 模块分层与运行时打包说明 | `references/architecture-map.md`、`.skillignore` |
 
+> **零浏览器与汇报视图开关**：引擎默认使用纯 Node/Rust 浏览器无关模式（`fontkit` 精确测宽 + `@resvg/resvg-js` 导 PNG，无需 Chromium；若在 `assets/fonts/` 放入自定义字体则自动优先加载；如需浏览器 DOM 像素复检可传 `--verify browser`）。做汇报/文档配图时可设 `composition.showMeta: false` 隐藏顶部冗长图例说明；`domain-landscape` 可设 `composition.showReferenceIndex: false` 隐藏底部索引卡片墙。
+>
 > `architecture-panorama` 使用独立 schema，第一版不支持运行关系，非空 `relations` 须明确拒绝，不能删边继续生成。底层几何/桥接/改色审计细节详见 `references/audit-invariants.md`。

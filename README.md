@@ -194,12 +194,12 @@ agent-tech-diagram:
 
 ---
 
-### 3. 领域驱动设计（DDD）与极限复杂度承载
+### 3. 领域驱动设计（DDD）与清爽视图
 
-#### 24 限界上下文地图（`context-map` 极限密度 · 自动去重 `ACL · ACL` · 多色追线）
-![24 限界上下文地图 - koala-orange 手绘风](docs/examples/context-map-extreme.svg)
+#### 多仓零售十个限界上下文（`context-map` · 自动去重 `ACL` · 彩色追线 + 芯片描边）
+![十限界上下文地图 - koala-orange 手绘风](docs/examples/context-map-extreme.svg)
 
-#### 多域领域对象全景（`domain-landscape` · `modern-cards` 主题）
+#### 多域领域对象全景（`domain-landscape` · `modern-cards` · 支持 `showReferenceIndex: false` 隐藏底部索引墙）
 ![多域领域对象全景图 - modern-cards 主题](docs/examples/domain-landscape-high.svg)
 
 #### 事件风暴工作坊全景（`event-storming` · `minimal` 主题 · 按领域分组）
@@ -226,23 +226,23 @@ agent-tech-diagram:
 </details>
 
 <details>
-<summary><b>🎯 UML 用例图（5 角色 × 25 用例极限布局 · 面向系统侧出线不穿头部 · <code>koala-orange</code>）</b></summary>
+<summary><b>🎯 UML 用例图（3 角色 × 9 用例 · 完整 <code>«include»</code>/<code>«extend»</code> 不截断 · <code>koala-orange</code>）</b></summary>
 <br />
 
-![UML 用例图 - koala-orange 极限密度](docs/examples/usecase-extreme.svg)
+![UML 用例图 - koala-orange](docs/examples/usecase-extreme.svg)
 
 </details>
 
 <details>
-<summary><b>📅 项目甘特图（20 任务含依赖 · 共享日期轴 + 全覆盖末刻度 + 斑马导引带 + 中文语义换行）</b></summary>
+<summary><b>📅 项目甘特图（三泳道关键路径 · 无冗余底部脚注墙 · 斑马导引带 · <code>koala-orange</code>）</b></summary>
 <br />
 
-![项目甘特图 - koala-orange 手绘风](docs/examples/gantt-complex.svg)
+![项目甘特图 - koala-orange](docs/examples/gantt-complex.svg)
 
 </details>
 
 <details>
-<summary><b>🌐 网络拓扑图（DMZ / 防火墙 / 内网隔离区 · <code>whiteboard</code> 白板手绘主题）</b></summary>
+<summary><b>🌐 网络拓扑图（分层安全域 / 防火墙 / 主备逻辑链路 · <code>whiteboard</code> 白板手绘主题）</b></summary>
 <br />
 
 ![网络拓扑图 - whiteboard 白板手绘风](docs/examples/network-topology-whiteboard.svg)
@@ -320,22 +320,28 @@ agent-tech-diagram:
 
 ## 快速上手
 
-### 1. 环境要求与安装
+### 1. 环境要求与安装（浏览器无关 · 开箱即用）
 
 - **Node.js `>= 22`**（依赖原生 `Intl.Segmenter` 与 ESM 特性）
-- 本机 **Google Chrome** 或 Playwright Chromium（用于真实浏览器字宽测量、DOM 碰撞验收与 PNG 导出）
+- **无需安装 Chrome / Playwright Chromium**：默认采用纯 Node/Rust 浏览器无关引擎（`fontkit` 精确字宽测量 + `@resvg/resvg-js` 毫秒级 SVG→PNG 渲染 + 纯 JS 几何防碰撞门禁），在 Docker / Linux / CI / 无头 Agent 沙箱内开箱即跑。
+- **自带字体支持（跨平台像素一致）**：可将任意开源中文字体（`.ttf`/`.otf`/`.ttc`，如 Noto Sans SC / HarmonyOS Sans）放入 [`assets/fonts/`](assets/fonts/README.md) 或设置环境变量 `AGENT_TECH_DIAGRAM_FONT`，引擎会自动优先加载；未放自定义字体时自动复用系统字体。
+- **可选浏览器像素复检**：仅在运行全量 DOM 回归测试或显式传入 `--verify browser` 时按需使用本机 Chrome/Edge 或可选依赖 `playwright`。
 
 ```bash
 git clone https://github.com/baihui-ai/agent-tech-diagram.git
 cd agent-tech-diagram
 npm ci
 
-# 如果本机未安装 Google Chrome，安装 Playwright Chromium：
-npx playwright install chromium
+# 直接零浏览器渲染 SVG + PNG（单图约 100ms）：
+node scripts/ppt-render.mjs evals/pipeline/cases/flowchart.json --out ./out/demo --png
 
-# 运行快速回归验证环境就绪（209 项检查，约 20-30 秒）：
+# 如需运行含浏览器 DOM 像素门禁的完整回归（213 项检查）：
 npm run test:quick
 ```
+
+> **精简汇报视图开关**：
+> - `composition.showMeta: false`：隐藏标题下方的长图例与范围说明行，直接输出极简汇报级大图；
+> - `composition.showReferenceIndex: false`（`domain-landscape`）：隐藏底部跨上下文引用索引卡片墙，只保留清爽的上下文与聚合结构。
 
 ### 2. 作为 AI Agent Skill 使用
 
@@ -525,7 +531,9 @@ node scripts/check-visual-gates.mjs ./docs/examples
 | :--- | :--- | :--- |
 | `libavoid-js` | LGPL-2.1-or-later | 未修改的独立 npm 依赖，正交避障路由；详见 [`references/third-party/libavoid-js/`](references/third-party/libavoid-js/) |
 | WASI Runtime | Apache-2.0 / MIT | 合规声明与清单详见 [`references/third-party/wasi-runtime/`](references/third-party/wasi-runtime/) |
+| `@resvg/resvg-js` | MPL-2.0 | 浏览器无关 Rust SVG→PNG 高性能栅格渲染引擎 |
+| `fontkit` | MIT | 纯 Node 字体解析与精确字形宽度测量（支持自带字体与系统字体） |
 | `elkjs` | EPL-2.0 | 分层有向图确定性布局引擎 |
-| `playwright` | Apache-2.0 | 真实无头浏览器 DOM 字体测量、视觉验收与 PNG 导出 |
+| `playwright`（可选） | Apache-2.0 | 可选的无头浏览器 DOM 像素复检与全量 CI 回归测试 |
 | `z3-solver` | MIT | 约束求解辅助模块 |
 | 预制技术图标库 | MIT / Apache-2.0 / CC0 | Devicon / RemixIcon / Simple Icons，各库许可证见 [`assets/icons/`](assets/icons/) |

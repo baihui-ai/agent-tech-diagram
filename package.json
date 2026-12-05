@@ -10,7 +10,7 @@
   "bugs": {
     "url": "https://github.com/baihui-ai/agent-tech-diagram/issues"
   },
-  "description": "Deterministic SVG/PNG technical diagram engine and AI Agent Skill: AI extracts structured facts, deterministic code handles CJK word wrapping, orthogonal routing, browser DOM collision checks, and 18 diagram types across 12 themes.",
+  "description": "Browser-free deterministic SVG/PNG technical diagram engine and AI Agent Skill: AI extracts structured facts, pure Node/Rust (ELK + fontkit + resvg) handles CJK word wrapping, orthogonal routing, collision checks, and 18 diagram types across 12 themes.",
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -36,10 +36,14 @@
     "test:quick": "node scripts/test-all.mjs --quick"
   },
   "dependencies": {
+    "@resvg/resvg-js": "^2.6.2",
     "elkjs": "0.12.2",
+    "fontkit": "^3.0.0",
     "libavoid-js": "0.5.0-beta.8",
-    "playwright": "1.65.1",
     "z3-solver": "5.4.1"
+  },
+  "optionalDependencies": {
+    "playwright": "1.65.1"
   },
   "devDependencies": {
     "js-tiktoken": "1.0.21"

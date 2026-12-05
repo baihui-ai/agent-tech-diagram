@@ -1,7 +1,9 @@
 #!/usr/bin/env node
-import {readFile,mkdir,access} from 'node:fs/promises';
+import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import {resolve,dirname,extname} from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {launchChromium} from './launch-browser.mjs';
+import {renderSvgToPngBuffer} from './raster-engine.mjs';
 
 // Inspect every embedded SVG, not just the outer file: successful decode alone
 // does not prove an SVG's nested images were available.
@@ -31,15 +33,25 @@ export function inspectSvg(text,state={bytes:0,documents:[]},depth=0){
 
 /** Self-contained SVG to PNG/JPEG; content/architecture validity is checked elsewhere. */
 export async function exportImage(input,output,{width,scale=1,background='transparent',browser:browserPath}={}){
- const {chromium}=await import('playwright').catch(()=>{throw Error('图片导出依赖未安装：请在此Skill目录运行 npm ci。')});
  if(width!==undefined&&(!Number.isInteger(width)||width<1||width>16384))throw Error('width须为1–16384整数');
  if(!Number.isFinite(scale)||scale<.25||scale>4)throw Error('scale须在0.25–4之间');
  if(!['transparent','white'].includes(background))throw Error('background只支持transparent或white');
  const format=extname(output).toLowerCase();if(!['.png','.jpg','.jpeg'].includes(format))throw Error('只支持PNG/JPEG输出');
  const {svg,documents}=inspectSvg(await readFile(input,'utf8'));
- let channel;
- if(!browserPath){try{await access('/Applications/Google Chrome.app/Contents/MacOS/Google Chrome');channel='chrome'}catch{}}
- const browser=await chromium.launch({headless:true,...(browserPath?{executablePath:browserPath}:channel?{channel}: {})}).catch(e=>{throw Error('未找到可用Chrome/Chromium；可指定 --browser PATH 或在Skill目录运行 npx playwright install chromium。'+e.message.split('\n')[0])});
+ if(format==='.png'&&!browserPath){
+  const vbMatch=svg.match(/\bviewBox\s*=\s*["']\s*([+-]?[\d.eE+-]+)[\s,]+([+-]?[\d.eE+-]+)[\s,]+([+-]?[\d.eE+-]+)[\s,]+([+-]?[\d.eE+-]+)\s*["']/i);
+  if(!vbMatch)throw Error('根SVG须有有效viewBox数值');
+  const vb=vbMatch.slice(1).map(Number);
+  if(vb.some(v=>!Number.isFinite(v))||vb[2]<=0||vb[3]<=0)throw Error('根SVG须有有效viewBox');
+  const targetWidth=width??Math.ceil(vb[2]),targetHeight=Math.ceil(targetWidth*vb[3]/vb[2]);
+  if(targetWidth>16384||targetHeight>16384||targetWidth*targetHeight*scale*scale>40_000_000)throw Error('导出尺寸过大；请调整宽度或比例');
+  await mkdir(dirname(resolve(output)),{recursive:true});
+  const rendered=renderSvgToPngBuffer(svg,{width:targetWidth,scale,background});
+  await writeFile(resolve(output),rendered.buffer);
+  return {output:resolve(output),format:'png',width:rendered.width,height:rendered.height,scale,engine:'resvg'};
+ }
+ const {chromium}=await import('playwright').catch(()=>{throw Error('JPEG或指定浏览器导出需要Playwright：请运行 npm install playwright。')});
+ const browser=await launchChromium(chromium,browserPath).catch(e=>{throw Error('未找到可用Chrome/Edge/Chromium；可指定 --browser PATH、设置 CHROME_PATH 或在Skill目录运行 npx playwright install chromium。'+e.message.split('\n')[0])});
  try{
   const context=await browser.newContext({javaScriptEnabled:false,viewport:{width:1200,height:800},deviceScaleFactor:scale});
   await context.route('**/*',route=>route.abort());const page=await context.newPage();
