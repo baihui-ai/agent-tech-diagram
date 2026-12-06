@@ -31,6 +31,25 @@ A deterministic technical diagram Skill & CLI engine built for **AI Agents** and
   </sub>
 </p>
 
+## Quick Install
+
+Install as an **AI Agent Skill** in one command (works with **Claude Code, Cursor, Codex, Antigravity, OpenCode**, etc. — requires **Node.js >= 22**, zero Chrome/Playwright needed):
+
+```bash
+# 1. Install the skill globally via Agent Skills CLI
+npx skills add baihui-ai/agent-tech-diagram -g
+
+# 2. Install lightweight browser-free dependencies once (skips optional Playwright)
+(cd ~/.agents/skills/agent-tech-diagram && npm ci --omit=optional)
+```
+
+Or use directly as a standalone **CLI**:
+
+```bash
+git clone https://github.com/baihui-ai/agent-tech-diagram.git && cd agent-tech-diagram && npm ci --omit=optional
+node scripts/ppt-render.mjs evals/pipeline/cases/flowchart.json --out ./out/demo --png
+```
+
 ---
 
 ## Core Design Philosophy
@@ -331,11 +350,17 @@ node scripts/ppt-render.mjs evals/pipeline/cases/flowchart.json --out ./out/demo
 npm run test:quick
 ```
 
-### 2. Install as an AI Agent Skill
+### 2. Install as an AI Agent Skill (1-Command Setup)
 
-Symlink or copy this repository into your agent's skills directory (e.g. `~/.agents/skills/agent-tech-diagram` or `.agents/skills/agent-tech-diagram`):
+Works out-of-the-box with **Claude Code, Cursor, Codex, Antigravity, OpenCode**, and other Agent Skills-compatible tools:
 
 ```bash
+# Option A (Recommended): Install via Agent Skills CLI
+npx skills add baihui-ai/agent-tech-diagram -g
+# Install lightweight browser-free dependencies once (skips optional Playwright):
+(cd ~/.agents/skills/agent-tech-diagram && npm ci --omit=optional)
+
+# Option B: Manual symlink from a local clone
 ln -s /path/to/agent-tech-diagram ~/.agents/skills/agent-tech-diagram
 ```
 

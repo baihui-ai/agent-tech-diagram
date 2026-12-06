@@ -11,6 +11,7 @@ metadata:
 
 ## 最小工作流
 
+0. **首次依赖检查**：若 Skill 目录尚无 `node_modules/`（如通过 `npx skills add` 安装），先在 Skill 目录执行一次 `npm ci --omit=optional`（零浏览器依赖，几秒完成）。
 1. **先核事实与提取内容**：明确读者问题、范围与来源；按 `context.mjs` 的 `extraction` 与 `references/content-extraction-guide.md` 从需求/源码提取业务内容。**DDD 严守三步递进**：先全量穷举领域事件（绝不只挑 3–7 个重要事件）→ 再按不变量与身份/可互换性拆领域模型（聚合根/实体/值对象）→ 最后划限界上下文与映射；**流程图详略得当**（可省略琐碎低层细节，但重要节点、判断与异常出口绝不省）。区分确认事实、推断、假设与未知，不编造业务事实。
 2. **选对视图**：15 核心图型与能力全景先运行 `node scripts/context.mjs TYPE [--style STYLE]`，只读本次契约、提取步骤与所选主题；领域模型默认英文名+中文名（`names-only`）；事件风暴按领域分组，不擅加时间轴或因果线。专项规范按需查下表。
 3. **先核模型，再代码出图**：完整保留全部节点、关系、条件、边界与锁定文字；出图前可运行 `node scripts/content-lint.mjs INPUT.json` 复核语义遗漏或冗余告警（`contentWarnings` 仅作核查/追问提示，**绝不允许为了消除告警而编造未证实内容**）；由正式代码排版/测字/渲染，不手工输出大段 SVG 坐标。核心输入以 JSON 事实模型为主；Mermaid 仅支持受限 `flowchart` 语法并须配 `.metadata.json`（见 `references/mermaid-support.md`）。

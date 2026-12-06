@@ -31,6 +31,25 @@
   </sub>
 </p>
 
+## 快速安装
+
+一行命令安装为 **AI Agent Skill**（支持 **Claude Code、Cursor、Codex、Antigravity、OpenCode** 等，仅需 **Node.js >= 22**，无需安装 Chrome / Playwright）：
+
+```bash
+# 1. 通过 Agent Skills CLI 一键全局安装
+npx skills add baihui-ai/agent-tech-diagram -g
+
+# 2. 首次安装轻量零浏览器依赖（跳过可选 Playwright，几秒完成）
+(cd ~/.agents/skills/agent-tech-diagram && npm ci --omit=optional)
+```
+
+也可以直接克隆作为独立 **CLI** 使用：
+
+```bash
+git clone https://github.com/baihui-ai/agent-tech-diagram.git && cd agent-tech-diagram && npm ci --omit=optional
+node scripts/ppt-render.mjs evals/pipeline/cases/flowchart.json --out ./out/demo --png
+```
+
 ---
 
 ## 核心设计思想
@@ -357,11 +376,17 @@ npm run test:quick
 > - `composition.showMeta: false`：隐藏标题下方的长图例与范围说明行，直接输出极简汇报级大图；
 > - `composition.showReferenceIndex: false`（`domain-landscape`）：隐藏底部跨上下文引用索引卡片墙，只保留清爽的上下文与聚合结构。
 
-### 2. 作为 AI Agent Skill 使用
+### 2. 一键作为 AI Agent Skill 安装
 
-将本目录软链或复制到你的 Agent Skills 目录（例如 `~/.agents/skills/agent-tech-diagram` 或项目 `.agents/skills/agent-tech-diagram`）：
+支持 **Claude Code、Cursor、Codex、Antigravity、OpenCode** 等兼容 Agent Skills 规范的工具：
 
 ```bash
+# 方式 A（推荐）：通过 Agent Skills CLI 一键安装
+npx skills add baihui-ai/agent-tech-diagram -g
+# 首次安装轻量零浏览器依赖（跳过可选 Playwright）：
+(cd ~/.agents/skills/agent-tech-diagram && npm ci --omit=optional)
+
+# 方式 B：从本地 git clone 目录手动软链
 ln -s /path/to/agent-tech-diagram ~/.agents/skills/agent-tech-diagram
 ```
 
