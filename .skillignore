@@ -7,3 +7,5 @@ showcase/
 docs/
 .diagram-check/
 diagrams/
+.github/
+CONTRIBUTING.md

@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Quick Regression & Visual Gates (Node 22)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run quick regression suite (213 checks)
+        run: npm run test:quick
+
+      - name: Verify docs/examples visual gates
+        run: node scripts/check-visual-gates.mjs ./docs/examples
+
+      - name: Browser-free CLI smoke test (SVG + PNG)
+        run: |
+          node scripts/ppt-render.mjs evals/pipeline/cases/flowchart.json --out /tmp/ci-smoke --png --verify static
+          test -s /tmp/ci-smoke/generation-*/diagram.svg
+          test -s /tmp/ci-smoke/generation-*/diagram.png
