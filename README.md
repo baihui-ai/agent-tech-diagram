@@ -11,7 +11,7 @@
 [![Diagram Types](https://img.shields.io/badge/Diagram_Types-18-FF6A00.svg)](#完整能力矩阵)
 [![Content Lint](https://img.shields.io/badge/Content_Lint-41_Rules-8B5CF6.svg)](#内容提取方法论与语义质检)
 [![Themes](https://img.shields.io/badge/Themes-12_%C3%97_2_Outlines-4C6EF5.svg)](#12-套主题风格--双轮廓)
-[![Tests](https://img.shields.io/badge/Quick_Regression-209%2F209_PASS-22C55E.svg)](#测试与质量门禁)
+[![Tests](https://img.shields.io/badge/Quick_Regression-213%2F213_PASS-22C55E.svg)](#测试与质量门禁)
 
 [设计思想](#核心设计思想) · [内容提取与质检](#内容提取方法论与语义质检) · [为什么省 Token](#为什么极度省-token) · [真实 SVG 画廊](#真实-svg-效果画廊) · [完整能力](#完整能力矩阵) · [快速上手](#快速上手) · [CLI 速查](#全量-cli-速查) · [架构与文档](#架构分层与文档导航)
 
@@ -164,87 +164,98 @@ agent-tech-diagram:
 
 ## 真实 SVG 效果画廊
 
-以下全部为引擎直接渲染并通过浏览器视觉门禁的**真实矢量 SVG**（非手工精修图），可在页面中无损放大查看文字细节、手绘轮廓、正交布线与跨线拱桥。
+以下全部为引擎直接渲染并通过视觉与语义门禁（0 `content-lint` 告警）的**真实生产业务场景矢量 SVG**（覆盖 AI Harness、Java 微服务大促秒杀、微信支付与库存扣减、复杂审批状态机、OIDC+RBAC 登录鉴权、集团 ERP/人事财务与联合排期，内置 `JetBrains Mono + 思源黑体`，零浏览器毫秒级出图），可在页面中无损放大查看文字细节、手绘轮廓、正交布线与跨线拱桥。
 
-### 1. 系统架构与 C4（明/暗主题 × 手绘/规整 × 能力全景）
+### 1. AI Agent Harness 与 Java 微服务高并发架构（C4 · 全景 · 人事财务总览）
 
-#### C4 容器架构图（默认 `koala-orange` · 手绘双轮廓 · 考拉吉祥物）
-![C4 容器架构图 - koala-orange 手绘风](docs/examples/c4-koala-orange.svg)
+#### AI Agent Harness 核心运行架构（`c4` · `tech` 暗色主题 · 编排 / 上下文 / MCP / 沙箱 / 门禁）
+![AI Agent Harness 核心运行架构 - tech 暗色](docs/examples/ai-harness-c4-tech.svg)
 
-#### C4 高复杂架构图（暗色 `tech` 主题 · 规整轮廓 · ≥5.0:1 暗色高对比）
-![C4 高复杂暗色架构图 - tech 主题](docs/examples/c4-tech-dark.svg)
+#### 亿级大促秒杀与全链路交易 Java 微服务架构（`c4` · 16 容器 / 3 嵌套分层 · Spring Cloud / Dubbo / Flink / Redis 7 / MySQL Sharding / RocketMQ 5 / ES 8）
+![亿级大促秒杀 Java 微服务容器架构 - tech 暗色](docs/examples/java-flash-sale-c4-tech.svg)
 
-#### 业务架构能力全景（`architecture-panorama` · `cloud` 主题）
-![业务架构能力全景图 - cloud 主题](docs/examples/architecture-panorama-cloud.svg)
+#### 电商高并发交易 Java 微服务容器架构（`c4` · `cloud` 浅色主题 · Spring Cloud Gateway / Dubbo / MySQL / Redis / RocketMQ / 微信支付）
+![电商交易 Java 微服务架构 - cloud 主题](docs/examples/java-ecommerce-c4-cloud.svg)
+
+#### 集团人事（HR）与业财一体化（FICO）业务协同总览（`enterprise-overview` · `koala-orange` 手绘）
+![集团人事与业财一体化业务总览 - koala-orange 手绘](docs/examples/hr-finance-enterprise-overview.svg)
+
+#### AI 驱动的现代电商、人事财务与 ERP 数字化能力全景（`architecture-panorama` · `cloud` 主题）
+![AI + 电商 + 人事财务 + ERP 能力全景图 - cloud 主题](docs/examples/ai-ecommerce-erp-panorama.svg)
 
 ---
 
-### 2. 执行流与原生 SVG 实时流向动效
+### 2. 微信支付与库存扣减、售后仲裁流程与复杂审批状态机（含原生流向动效 ✨）
 
 > 支持 **7 类执行流图型**（`c4`、`sequence`、`flowchart`、`activity`、`state`、`dfd`、`network-topology`）通过 `gallery/motion.mjs` 叠加原生 CSS 流向提示（`.flow-cue`），自动尊重 `prefers-reduced-motion: reduce`，不影响原图标签、箭头与虚线语义；PNG/PPT 默认保持静态清晰。
 
-#### 状态机流转图（含原生 SVG 实时流向动效 ✨ · `animated` 主题）
-![状态机流转图 - 原生 SVG 实时流向动效](docs/examples/state-animated.motion.svg)
+#### 企业复杂审批流状态机（含原生 SVG 流向动效 ✨ · 草稿 / 审批中 / 前加签 / 后加签 / 转交 / 撤回 / 退回挂起 / 终态）
+![企业复杂审批流状态机 - 原生 SVG 流向动效](docs/examples/approval-workflow-state.motion.svg)
 
-#### 复杂业务流程图（`flowchart` · 暗色 `tech` 主题 · 手绘轮廓 · 跨线拱桥）
-![复杂业务流程图 - 暗色 tech 手绘风](docs/examples/flowchart-tech-dark.svg)
+#### 电商微信支付下单与库存扣减核心流程（`flowchart` · `koala-orange` 手绘 · Redis Lua 预扣 / 15m 延迟关单 / 回调验签实扣 / 原路退款）
+![微信支付下单与库存扣减流程图 - koala-orange 手绘](docs/examples/wechat-pay-inventory-flowchart.svg)
 
-#### 32 条消息复杂时序图（`sequence` · `koala-orange` · 规整轮廓 · 标签置顶与连续返回虚线）
-![复杂时序图 - koala-orange 规整轮廓](docs/examples/sequence-complex.svg)
+#### 大促秒杀 + 锁券 + 预占库存 + 微信支付 + RocketMQ 事务补偿全链路时序（`sequence` · 8 角色 20 消息 + `opt`/`alt` · `cloud` 主题）
+![大促秒杀与微信支付事务补偿时序图 - cloud 主题](docs/examples/distributed-seckill-sequence-high.svg)
+
+<details>
+<summary><b>🔎 展开查看更多交易与鉴权高复杂执行流（17 节点售后退货质检仲裁流程 · 微信支付时序 · OAuth2/OIDC + RBAC 鉴权时序）</b></summary>
+<br />
+
+**全渠道售后退款、WMS 拦截、退货质检与客服仲裁流程（17 节点 / 20 边 / 5 级决策 · `koala-orange` 手绘）**：
+![全渠道售后拦截质检仲裁流程](docs/examples/omnichannel-refund-flowchart-high.svg)
+
+**微信支付下单、库存预占实扣与超时补偿时序（`koala-orange` 规整）**：
+![微信支付与库存扣减时序图](docs/examples/wechat-pay-inventory-sequence.svg)
+
+**OAuth2 / OIDC 登录签发与网关 RBAC 鉴权时序（含 `alt` Allow / 403 Deny · `cloud` 主题）**：
+![OIDC 登录与 RBAC 鉴权时序图](docs/examples/auth-oidc-rbac-sequence.svg)
+
+</details>
 
 ---
 
-### 3. 领域驱动设计（DDD）与清爽视图
+### 3. 领域驱动设计（DDD）与高复杂集团 ERP 全域建模
 
-#### 多仓零售十个限界上下文（`context-map` · 自动去重 `ACL` · 彩色追线 + 芯片描边）
-![十限界上下文地图 - koala-orange 手绘风](docs/examples/context-map-extreme.svg)
+#### 大型制造与零售集团 14 限界上下文地图（`context-map` · OMS/SRM/WMS/MES/FICO/司库/HRIS/费控/MDM/QMS/TMS/IAM/BPM/OpenAPI · 20 条跨系统集成）
+![集团 ERP + 电商 + 人事财务 14 限界上下文地图 - koala-orange 手绘](docs/examples/group-erp-hr-context-map-high.svg)
 
-#### 多域领域对象全景（`domain-landscape` · `modern-cards` · 支持 `showReferenceIndex: false` 隐藏底部索引墙）
-![多域领域对象全景图 - modern-cards 主题](docs/examples/domain-landscape-high.svg)
+#### 集团全域业务领域对象全景（`domain-landscape` · 6 大业务域 / 12 聚合 / 36 领域对象 · `showReferenceIndex: false` 清爽模式）
+![集团全域 6 域 36 对象领域全景 - koala-orange 手绘](docs/examples/enterprise-domain-landscape-high.svg)
 
-#### 事件风暴工作坊全景（`event-storming` · `minimal` 主题 · 按领域分组）
+<details>
+<summary><b>🔎 展开查看：电商订单/库存预占/履约三聚合领域模型 & 事件风暴工作坊全景</b></summary>
+<br />
+
+**电商订单、库存预占与履约发货领域模型（三聚合 + 跨聚合 `orderId` ID 引用 · `koala-orange` 手绘）**：
+![电商订单与履约领域模型](docs/examples/ecommerce-order-domain.svg)
+
+**事件风暴工作坊全景（`event-storming` · `minimal` 主题 · 按领域分组）**：
 ![事件风暴工作坊全景图 - minimal 主题](docs/examples/event-storming-minimal.svg)
 
+</details>
+
 ---
 
-### 4. UML、数据建模、项目排期与网络拓扑（点击展开查看全部高清 SVG）
+### 4. 企业级 16 表 ER 数据模型、联合排期甘特图、UML 与网络拓扑
+
+#### 大型企业业财一体 ER 模型（`er` · 16 生产表 / 17 外键 / 4 Schema：组织人事 · 预算费控 · BPM 加签审批 · 采购总账 · `modern-cards`）
+![企业业财一体 16 表 ER 数据模型 - modern-cards 主题](docs/examples/erp-finance-bpm-er-high.svg)
+
+#### 集团业财 ERP + AI 审单平台 Q2-Q3 联合交付总排期（`gantt` · 4 泳道 / 14 任务里程碑 / 10 跨阶段 FS 依赖 · `koala-orange`）
+![集团业财 ERP + AI 平台联合交付甘特图 - koala-orange](docs/examples/enterprise-program-gantt-high.svg)
 
 <details>
-<summary><b>📐 UML 类图（15 类复杂继承/组合/依赖 · <code>cloud</code> 主题）</b></summary>
+<summary><b>📐 展开查看：UML 类图 / 用例图 / 网络拓扑图高清矢量样图</b></summary>
 <br />
 
+**UML 类图（15 类复杂继承/组合/依赖 · `cloud` 主题）**：
 ![UML 类图 - cloud 主题](docs/examples/class-cloud.svg)
 
-</details>
-
-<details>
-<summary><b>🗄️ ER 数据模型（多表主键/外键/基数端点 · <code>modern-cards</code> 主题）</b></summary>
-<br />
-
-![ER 数据模型 - modern-cards 主题](docs/examples/er-modern-cards.svg)
-
-</details>
-
-<details>
-<summary><b>🎯 UML 用例图（3 角色 × 9 用例 · 完整 <code>«include»</code>/<code>«extend»</code> 不截断 · <code>koala-orange</code>）</b></summary>
-<br />
-
+**UML 用例图（完整 `«include»`/`«extend»` 不截断 · `koala-orange`）**：
 ![UML 用例图 - koala-orange](docs/examples/usecase-extreme.svg)
 
-</details>
-
-<details>
-<summary><b>📅 项目甘特图（三泳道关键路径 · 无冗余底部脚注墙 · 斑马导引带 · <code>koala-orange</code>）</b></summary>
-<br />
-
-![项目甘特图 - koala-orange](docs/examples/gantt-complex.svg)
-
-</details>
-
-<details>
-<summary><b>🌐 网络拓扑图（分层安全域 / 防火墙 / 主备逻辑链路 · <code>whiteboard</code> 白板手绘主题）</b></summary>
-<br />
-
+**网络拓扑图（分层安全域 / 防火墙 / 主备逻辑链路 · `whiteboard` 白板手绘主题）**：
 ![网络拓扑图 - whiteboard 白板手绘风](docs/examples/network-topology-whiteboard.svg)
 
 </details>
@@ -435,7 +446,7 @@ node scripts/ppt-render.mjs flow.mmd --out ./out/flow --style modern-cards --out
 | `node scripts/export-image.mjs <in.svg> --out <out.png>` | 离线安全 SVG → PNG / JPEG 栅格导出 | `--scale` `--format png\|jpeg` |
 | `node scripts/check-visual-gates.mjs <svg-or-dir>` | 纯静态视觉严门禁审计（字号/对比度/线宽/色条净距/断词） | 支持单文件或目录批量扫描 |
 | `node scripts/build-compare-gallery.mjs --eval <summary.json> --out <dir>` | 生成离线前后对比 & 实时 SVG 动效切换 HTML 画廊 | 支持快捷键 `M` 切换动效 |
-| `npm run test:quick` / `npm test` | 统一测试入口（快速 209 项回归 / 全量 15×12×2 矩阵） | `--out <dir>` |
+| `npm run test:quick` / `npm test` | 统一测试入口（快速 213 项回归 / 全量 15×12×2 矩阵） | `--out <dir>` |
 
 ---
 
@@ -486,7 +497,7 @@ AI Agent 读取该字段即可定向精简最长节点或拆图，无需盲猜�
 ### 测试与质量门禁
 
 ```bash
-# 1. 日常快速回归（单元测试 + 素材完整性 + 契约 + 画廊，209 项断言，约 20-30s）
+# 1. 日常快速回归（单元测试 + 素材完整性 + 契约 + 画廊，213 项断言，约 12-15s）
 npm run test:quick
 
 # 2. 全量正式回归（含 15 图型 × 12 主题 × 双轮廓完整矩阵）

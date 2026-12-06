@@ -24,10 +24,10 @@ export function contactRouteBackend(m,tools){
  if(m.composition.crossings!=='bridge')return undefined;
  const localLimit=tools.localLimit===undefined?64000:tools.localLimit;if(!Number.isSafeInteger(localLimit)||localLimit<=0||localLimit>64000)throw Error('LAYOUT_ROUTER_LOCAL_LIMIT: internal localLimit must be a positive safe integer <=64000');
  const rawSearch=tools.routeSearchOptions??{};if(typeof rawSearch!=='object'||Array.isArray(rawSearch)||![Object.prototype,null].includes(Object.getPrototypeOf(rawSearch))||Reflect.ownKeys(rawSearch).some(key=>!['heuristicWeight','parallelClearance','crossingCost'].includes(key)))throw Error('LAYOUT_ROUTER_SEARCH_OPTIONS: only heuristicWeight/parallelClearance/crossingCost are allowed');const search=Object.freeze({...rawSearch});
- const candidates=new WeakMap();
+ const candidates=new WeakMap(),backendDeadline=Math.min(Date.now()+15000,tools.searchControl?.deadline??tools.deadline??Infinity);
  return(start,end,options)=>{
   let state=candidates.get(options.oldEdges);
-  if(!state){state={length:-1,deadline:Date.now()+30000,bridges:[]};candidates.set(options.oldEdges,state);}
+  if(!state){state={length:-1,deadline:Math.min(Date.now()+8000,backendDeadline),bridges:[]};candidates.set(options.oldEdges,state);}
   if(state.length!==options.oldEdges.length){const old={width:options.width,height:options.height,nodes:[...options.nodeMap.values()],groups:options.groups??[],edges:structuredClone(options.oldEdges),kind:'graph'};tools.finalize?.(old);state={...state,length:options.oldEdges.length,bridges:old.bridges??[]};candidates.set(options.oldEdges,state);}
   options.budget.deadline=state.deadline;const repairScope=repairScopes.get(tools);if(repairScope?.open){repairScope.deadline=state.deadline;repairScope.budget=options.budget;}options.budget.localLimit=Math.min(localLimit,options.budget.limit);
   const direction=(p,n)=>n&&p.x>=n.x-1&&p.x<=n.x+n.width+1&&(p.y<n.y||p.y>n.y+n.height)?'V':'H';

@@ -24,7 +24,7 @@ export async function layOutClassPanels(model, tools) {
   )
     return null;
   const width = spec.targetWidth - 24,
-    deadline = Date.now() + 30000;
+    deadline = Math.min(Date.now() + 20000, tools.deadline ?? Infinity);
   const page = await renderSvg(
     { ...model, composition: { ...spec, showMascot: false } },
     { kind: 'graph', width, height: 1, nodes: [], groups: [], edges: [] },

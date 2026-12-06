@@ -34,14 +34,15 @@ export function relationalGeometry(m,measures,tools,{nodeColumns=2,panelColumns=
 
 /** Source-group membership and native field/type text remain authoritative. */
 export async function oneScreenRelationalLayout(m,measures,tools){
- if(!['c4','er'].includes(m.type)||!typography(m).explicit||!m.composition.targetWidth||m.nodes.length<16)return null;
+ if(!['c4','er'].includes(m.type)||!typography(m).explicit||!m.composition.targetWidth||m.nodes.length<(m.type==='er'?12:16))return null;
+ const solverDeadline=Math.min(Date.now()+20000,tools.searchControl?.deadline??tools.deadline??Infinity);
  const {renderSvg}=await import('./svg.mjs'),projection={...m,composition:{...m.composition,showMascot:false}},page=await renderSvg(projection,{width:m.composition.targetWidth-24,height:1,nodes:[],groups:[],edges:[],kind:'graph'},'koala-orange'),bodyLimit=Math.min(940,1081-page.naturalHeight),geometries=[];
  const measureCache=new Map(),cachedTools={...tools,measureAtWidth:(n,w)=>{const key=n.id+'|'+w;if(!measureCache.has(key))measureCache.set(key,tools.measureAtWidth?.(n,w)??measures.get(n.id));return measureCache.get(key);}};
  tools.onDiagnostic?.({phase:'relational-page-budget',pageOverhead:page.naturalHeight-1,bodyLimit});
  if(m.type==='er'&&m.composition.crossings==='bridge'&&!tools.searchControl){
   const {fitsErPorts,routeDenseEr}=await import('./er-port-layout.mjs');
   if(fitsErPorts(m)){
-   const started=Date.now(),search={expanded:0,routeCalls:0,gridPrepCells:0,started,deadline:started+30000};
+   const started=Date.now(),search={expanded:0,routeCalls:0,gridPrepCells:0,started,deadline:Math.min(started+20000,solverDeadline)};
    const routed=await routeDenseEr(m,cachedTools,m.composition.targetWidth-24,Math.floor(bodyLimit),search);
    if(routed)return routed;
    if(Date.now()<search.deadline&&search.expanded<4000000&&search.routeCalls<4000&&search.gridPrepCells<240000000){
@@ -53,7 +54,7 @@ export async function oneScreenRelationalLayout(m,measures,tools){
  }
  if(m.type==='c4'&&m.composition.crossings==='bridge'&&!tools.c4CompactOnly&&tools.relationalNodeColumns===undefined&&!tools.relationalPortRouter){const external=c4ExternalParticipantGeometry(m,measures,cachedTools,relationalGeometry);if(external&&external.height<=bodyLimit){tools.onDiagnostic?.({phase:'relational-selected',presentation:external.presentation,width:external.width,height:external.height});return routeRelationalDeferred(m,external,tools,{attempts:12,wrapWidth:80});}}
  for(const c4InlineHeader of(m.type==='c4'?[false,true]:[false]))for(const looseColumns of(c4InlineHeader?[8,4]:[8]))for(const erFieldColumns of (m.type==='er'?[0,1,2]:[0]))for(const cardWidth of (m.type==='c4'?(c4InlineHeader?[236,280,320,400]:[128,160,192]):[160,240,320,400,480]))for(const nodeOrder of (c4InlineHeader?['source','hub']:['source','hub','bfs','width-columns']))for(const panelOrder of ['height','source','hub'])for(const nodeColumns of [3,2,4,1])for(const panelColumns of (m.type==='c4'?[6,5,4,3,2]:[6,5,3,2]))for(const [gap,rowGap]of [[48,32],[32,48],[40,40],[32,40],[40,32],[32,32],[24,24],[24,20],[20,16],[16,8]]){
-  if(tools.searchControl&&Date.now()>=tools.searchControl.deadline)return null;
+  if(Date.now()>=solverDeadline)return null;
   const geometry=relationalGeometry(m,measures,cachedTools,{nodeColumns,panelColumns,gap,rowGap,looseColumns,panelOrder,nodeOrder,cardWidth,erFieldColumns,c4InlineHeader});
   tools.onDiagnostic?.({phase:'relational-geometry',panelOrder,nodeOrder,cardWidth,erFieldColumns,c4InlineHeader,looseColumns,nodeColumns,panelColumns,gap,width:geometry?.width,height:geometry?.height});
   if(geometry&&geometry.width<=m.composition.targetWidth-24&&geometry.height<=bodyLimit)geometries.push(geometry);
@@ -68,10 +69,10 @@ export async function oneScreenRelationalLayout(m,measures,tools){
  const ranked=filteredPool.map(g=>{g.presentation.packingScore=relationalPackingScore(m,g);return g;}).sort((a,b)=>a.presentation.packingScore.score-b.presentation.packingScore.score||a.height-b.height||a.width-b.width).filter(g=>{const key=JSON.stringify([g.nodes.map(n=>[n.id,n.x,n.y,n.width,n.height,n.inlineTypeHeader?.fieldColumns]),g.groups.map(n=>[n.id,n.x,n.y,n.width,n.height])]);if(geometryKeys.has(key))return false;geometryKeys.add(key);return true;}),packed=ranked.length?[ranked[0],...(ranked.find(g=>g.presentation.panelOrder!==ranked[0].presentation.panelOrder)?[ranked.find(g=>g.presentation.panelOrder!==ranked[0].presentation.panelOrder)]:ranked.slice(1,2))]:[],chosen=packed.flatMap(g=>{tools.onDiagnostic?.({phase:'relational-selected',presentation:g.presentation,width:g.width,height:g.height});const space=structuredClone(g),cap=m.composition.targetWidth-24,dx=Math.max(0,(cap-g.width)/2);for(const row of [...space.nodes,...space.groups,...space.stations])row.x+=dx;space.width=Math.max(space.width,cap);space.presentation={...space.presentation,routingWorkspaceWidth:space.width,contentWidth:g.width};const improved=improveRelationalPlacement(m,space);return[relationalPackingScore(m,improved).score<relationalPackingScore(m,space).score?improved:space];});
  if(wideEr.length&&!tools.searchControl){const geometry=chosen[0];return geometry?routeRelationalDeferred(m,geometry,tools,{attempts:12}):null;}
  if(tools.deferRelationalLabels){for(const geometry of chosen){const candidate=routeRelationalDeferred(m,geometry,tools);if(candidate)return candidate;}return null;}
- if(tools.relationalPortRouter){const searchControl=tools.searchControl??{expanded:0,routeCalls:0,gridPrepCells:0,deadline:Date.now()+30000};for(const geometry of chosen){const candidate=routeRelationalPorts(m,structuredClone(geometry),tools,searchControl);if(candidate){tools.finalize?.(candidate);if(auditLayout(m,candidate).ok)return candidate;}}return null;}
- for(const geometry of chosen){const{nodeColumns,panelColumns,gap}=geometry.presentation;
+ if(tools.relationalPortRouter){const searchControl=tools.searchControl??{expanded:0,routeCalls:0,gridPrepCells:0,deadline:solverDeadline};for(const geometry of chosen){if(Date.now()>=solverDeadline)return null;const candidate=routeRelationalPorts(m,structuredClone(geometry),tools,searchControl);if(candidate){tools.finalize?.(candidate);if(auditLayout(m,candidate).ok)return candidate;}}return null;}
+ for(const geometry of chosen){if(Date.now()>=solverDeadline)return null;const{nodeColumns,panelColumns,gap}=geometry.presentation;
   const failed=[];let recovery;
-  for(const order of ['short','hub','source','long','shuffle1','shuffle2']){
+  for(const order of ['short','hub','source','long','shuffle1','shuffle2']){if(Date.now()>=solverDeadline)return null;
    // Spend the existing third attempt on the relations proven difficult in
    // the first two orders. This changes presentation order only, not facts.
    const visual=order==='source'&&failed.length?{...m,edges:[...m.edges].sort((a,b)=>Number(failed.includes(b.id))-Number(failed.includes(a.id)))}:m;

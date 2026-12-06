@@ -19,9 +19,9 @@ export async function layOutNetworkPanels(m, tools) {
     m.composition?.targetWidth !== 1920 ||
     m.composition.crossings !== 'bridge' ||
     (m.composition.lineStyle ?? 'orthogonal') !== 'orthogonal' ||
-    m.nodes.length < 26 ||
+    m.nodes.length < 16 ||
     m.nodes.length > 56 ||
-    m.edges.length < 40 ||
+    m.edges.length < 20 ||
     m.edges.length > 100 ||
     m.groups.length < 4 ||
     m.groups.length > 8 ||
@@ -36,7 +36,7 @@ export async function layOutNetworkPanels(m, tools) {
     'koala-orange',
   );
   const height = 2 * Math.floor((1080 - (page.naturalHeight - 1)) / 2),
-    deadline = Date.now() + 30000;
+    deadline = Math.min(Date.now() + 20000, tools.deadline ?? Infinity);
   if (height <= 0) return null;
   try {
     const boxes = new Map(

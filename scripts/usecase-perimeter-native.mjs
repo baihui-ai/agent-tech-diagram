@@ -26,7 +26,7 @@ export function layoutCurrentPerimeterUsecase(m, measures, tools, { width, heigh
     throw Error('USECASE_NATIVE_TRUSTED_TOOLS');
   const original = structuredClone(m),
     started = Date.now(),
-    hardDeadline = started + 270000,
+    hardDeadline = Math.min(started + 20000, tools.deadline ?? Infinity),
     ledger = {
       geometryPreparationLimitMs: 30000,
       candidateLimit: 8,
@@ -46,7 +46,7 @@ export function layoutCurrentPerimeterUsecase(m, measures, tools, { width, heigh
       prepared = perimeterUsecaseGeometries(m, currentMeasures, {
         width,
         height,
-        deadline: Math.min(hardDeadline, started + 30000),
+        deadline: Math.min(hardDeadline, started + 8000),
       });
     ledger.geometry = prepared.ledger;
     notify({
@@ -56,7 +56,7 @@ export function layoutCurrentPerimeterUsecase(m, measures, tools, { width, heigh
     });
     for (const [rank, geometry] of prepared.geometries.entries()) {
       if (rank >= 8 || Date.now() >= hardDeadline) break;
-      const deadline = Math.min(hardDeadline, Date.now() + 30000),
+      const deadline = Math.min(hardDeadline, Date.now() + 8000),
         integrity = createRouteContentGuard(m, geometry, { edgeText: tools.edgeText });
       if (!integrity.entryValid) throw Error('USECASE_NATIVE_TRUSTED_ENTRY');
       const head = groupHeaderMetrics(m),

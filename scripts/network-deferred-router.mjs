@@ -10,10 +10,10 @@ const normalize=s=>String(s).replace(/\s+/g,'');
 export function routeNetworkDeferred(m,geometry,tools){
  if(m.type!=='network-topology'||m.composition.fontProfile!=='ppt-readable')return null;
  const integrity=createRouteContentGuard(m,geometry,{edgeText:tools.edgeText});if(!integrity.entryValid)return null;
- const required=new Set(),originalText=tools.edgeText,orders=['short','hub','source','long','shuffle1','shuffle2'],attemptLimit=12,failures=new Map();let recovery;
+ const required=new Set(),originalText=tools.edgeText,orders=['short','hub','source','long','shuffle1','shuffle2'],attemptLimit=12,failures=new Map(),loopDeadline=Math.min(Date.now()+18000,tools.deadline??Infinity);let recovery;
  for(let attempt=0;attempt<attemptLimit;attempt++){
-  if(!integrity.entryUnchanged())return null;
-  const order=required.size?'source':orders[attempt%orders.length],trial=structuredClone(geometry),deadline=Date.now()+30000;let failed;
+  if(!integrity.entryUnchanged()||Date.now()>=loopDeadline)return null;
+  const order=required.size?'source':orders[attempt%orders.length],trial=structuredClone(geometry),deadline=Math.min(Date.now()+12000,loopDeadline);let failed;
   if(recovery)trial.edges=structuredClone(recovery.edges.filter(e=>e.id!==recovery.failed));
   const routeTools={...tools,...(!required.size?{deferredRoutePlanning:{stage:'deferred-labels',pairCap:32,directLimit:300000}}:{}),edgeText:e=>required.has(e.id)?originalText(e,m):'',labelWrapWidth:220,preferDirectLabels:true,pathRouter:contactRouteBackend(m,tools),crossingObstacles:bridgeRoutingObstacles,validateCandidate:l=>validateRouteCandidate(m,l,tools),onDiagnostic:r=>{if(['free-grid-route','free-grid-unlabeled-route'].includes(r.phase)&&r.edge)failed=r.edge;tools.onDiagnostic?.({...r,strategy:'network-complete-label-repair',attempt:attempt+1});}};
   const candidate=routePlacedGraph({...m,edges:[...m.edges].sort((a,b)=>[...required].indexOf(b.id)-[...required].indexOf(a.id))},trial,routeTools,order);

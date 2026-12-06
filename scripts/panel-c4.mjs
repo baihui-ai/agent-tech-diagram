@@ -50,7 +50,7 @@ async function routeC4Panels(m, tools) {
   );
   const height = Math.floor(1080 - (page.naturalHeight - 1)),
     start = Date.now(),
-    deadline = start + 30000;
+    deadline = Math.min(start + 20000, tools.deadline ?? Infinity);
   const boxes = new Map(
     m.nodes.map((n) => [
       n.id,

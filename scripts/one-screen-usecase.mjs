@@ -32,9 +32,9 @@ export function oneScreenUsecaseLayout(m,measures,tools){
  // Original maximum was eight geometries × three orders = 24 route attempts.
  // Two orders per retained geometry leave room for the new above-system view;
  // unused slots restore the original third order to side geometries.
- const anchored=top.some(g=>g.presentation.actorAnchored),topCandidates=top.map(geometry=>({geometry,orders:geometry.presentation.actorAnchored?['short','repair','hub']:anchored?['hub']:['hub','short']}));let extra=Math.max(0,24-topCandidates.reduce((sum,c)=>sum+c.orders.length,0)-2*sides.length),attempts=0;const candidates=[...topCandidates,...sides.map(geometry=>({geometry,orders:extra-->0?['hub','short','source']:['hub','short']}))],recovery=new Map();
+ const anchored=top.some(g=>g.presentation.actorAnchored),topCandidates=top.map(geometry=>({geometry,orders:geometry.presentation.actorAnchored?['short','repair','hub']:anchored?['hub']:['hub','short']}));let extra=Math.max(0,24-topCandidates.reduce((sum,c)=>sum+c.orders.length,0)-2*sides.length),attempts=0;const candidates=[...topCandidates,...sides.map(geometry=>({geometry,orders:extra-->0?['hub','short','source']:['hub','short']}))],recovery=new Map(),loopDeadline=Math.min(Date.now()+18000,tools.deadline??Infinity);
  for(const{geometry,orders}of candidates)for(const order of orders){
-  if(attempts++>=24)return null;
+  if(attempts++>=24||Date.now()>=loopDeadline)return null;
   const routeTools=bindMaskRepairLifecycle(tools,geometry.presentation.actorAnchored?{...tools,goalJumps:true,routeSearchOptions:{parallelClearance:0,crossingCost:8,heuristicWeight:2},labelWrapWidth:240,adjacentLabelFractions:[.5,.1,.9],consumeSelectedPortLabels:true}:tools);
   let failed,actualOrder=order;const working=structuredClone(geometry),prior=recovery.get(geometry);
   if(order==='repair'&&prior){const endpoints=new Set([prior.edge.from,prior.edge.to]);working.edges=structuredClone(prior.layout.edges.filter(r=>{const e=m.edges.find(e=>e.id===r.id);return !endpoints.has(e.from)&&!endpoints.has(e.to);}));tools.finalize?.(working);if(!validateRouteCandidate(m,working,tools).ok)working.edges=[];const missing=m.edges.filter(e=>!working.edges.some(r=>r.id===e.id));actualOrder='rotate'+missing.findIndex(e=>e.id===prior.edge.id);}

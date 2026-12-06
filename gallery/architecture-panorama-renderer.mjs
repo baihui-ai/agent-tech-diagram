@@ -82,7 +82,7 @@ export async function renderBusinessMap(input,out,{style='koala-orange',outline=
     for(const row of [...new Set(members.map(n=>n.row))]){const cells=members.filter(n=>n.row===row).sort((a,b)=>a.col-b.col);let run=[];const flush=()=>{if(!run.length)return;const a=run[0],b=run.at(-1);s+=`<rect data-subset-region="true" x="${x+a.x-3}" y="${gy+a.y-3}" width="${b.x+b.width-a.x+6}" height="${a.height+6}" rx="5" fill="none" stroke="${t.accent}" stroke-dasharray="4 3"/>`;run=[];};for(const cell of cells){if(run.length&&cell.col!==run.at(-1).col+1)flush();run.push(cell);}flush();}
     s+='</g>';
    }
-   for(const item of g.items){const ix=x+item.x,iy=gy+item.y;s+=`<g data-capability="${esc(item.n.id)}" data-row="${item.row}" data-col="${item.col}" data-box='${JSON.stringify({x:ix,y:iy,width:item.width,height:item.height})}'>`+shape(ix,iy,item.width,item.height,t.nodeFill,t.outline,t,4);for(const line of item.lines)s+=text(ix+line.x,iy+line.baseline,line.text,line.size,t,line.weight,t.ink,'data-role="'+line.role+'"'+(line.role!=='name'?` fill-opacity="${isDark?0.82:0.76}"`:''));s+='</g>';}
+   for(const item of g.items){const ix=x+item.x,iy=gy+item.y;s+=`<g data-capability="${esc(item.n.id)}" data-row="${item.row}" data-col="${item.col}" data-box='${JSON.stringify({x:ix,y:iy,width:item.width,height:item.height})}'>`+shape(ix,iy,item.width,item.height,t.nodeFill,t.outline,t,4);for(const line of item.lines)s+=text(ix+item.width/2,iy+line.baseline,line.text,line.size,t,line.weight,t.ink,'text-anchor="middle" data-role="'+line.role+'"'+(line.role!=='main'?` fill-opacity="${isDark?0.82:0.76}"`:''));s+='</g>';}
    return s+'</g>';
   }
   for(const layer of layers){

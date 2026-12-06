@@ -11,7 +11,7 @@ import {renderSvgToPngBuffer} from './raster-engine.mjs';
 import {getTheme,resolveIcon} from './style-kit.mjs';
 import {lintModelContent} from './content-lint.mjs';
 export async function readInput(file){return extname(file).toLowerCase()==='.mmd'?loadMermaid(file):loadModel(file);}
-export async function renderDiagram(input,output,{style='koala-orange',outline='hand-drawn',target,png=false,verify='auto',qualityBrowser}={}){
+export async function renderDiagram(input,output,{style='koala-orange',outline='hand-drawn',target,png=false,verify='auto',qualityBrowser,deadline}={}){
  const extension=extname(output).toLowerCase();if(['.gif','.html','.htm','.mp4','.webp','.jpg','.jpeg','.json'].includes(extension))throw Error('输出仅支持静态SVG/PNG；JPEG请用已有export-image工具');if(extension==='.png'&&target&&target!=='png')throw Error('PNG文件名与target冲突');target??=extension==='.png'?'png':'svg';
  if(!['svg','png'].includes(target))throw Error('target只支持svg/png');if(target==='png')png=true;getTheme(style,{outline});if(!['auto','browser','static'].includes(verify))throw Error('verify仅支持auto/browser/static');
  const useBrowser=verify==='browser'||(verify==='auto'&&Boolean(qualityBrowser));
@@ -24,7 +24,7 @@ export async function renderDiagram(input,output,{style='koala-orange',outline='
  try{
   let layoutModel,renderSvg;try{({layoutModel}=await import('./layout.mjs'));({renderSvg}=await import('./svg.mjs'));}catch(error){if(error.code==='ERR_MODULE_NOT_FOUND')throw Error('DEPENDENCY: 绘图依赖未安装，请在Skill目录运行npm ci');throw error;}const m=validated.model;const contentLint=lintModelContent(m);if(contentLint.warnings.length)report.contentWarnings=contentLint.warnings;report.resourceFallbacks=m.nodes.filter(n=>n.technology&&!resolveIcon(n.technology)).map(n=>({node:n.id,technology:n.technology,action:'未匹配唯一预制图标，保留技术名称与通用类型形状'}));
   const {selectLayout}=await import('./select-layout.mjs');const bounded=m.composition.maxWidth!==undefined;if(bounded)report.layoutAttempts=[];
-  const selected=await selectLayout(m,{layoutModel,auditLayout,renderCandidate:(model,layout)=>renderSvg(model,layout,style,{outline}),onLayout:({audit,layout})=>{report.layout=audit;if(layout.presentation)report.presentation=structuredClone(layout.presentation);else delete report.presentation;},onAttempt:trace=>report.layoutAttempts.push(trace)});let l=selected.layout,rendered=selected.rendered;
+  const selected=await selectLayout(m,{layoutModel,auditLayout,deadline,renderCandidate:(model,layout)=>renderSvg(model,layout,style,{outline}),onLayout:({audit,layout})=>{report.layout=audit;if(layout.presentation)report.presentation=structuredClone(layout.presentation);else delete report.presentation;},onAttempt:trace=>report.layoutAttempts.push(trace)});let l=selected.layout,rendered=selected.rendered;
   if(l.criticalPath)report.derived={criticalPath:l.criticalPath};if(!report.layout.ok){report.errors=report.layout.findings;await writeFile(out+'.report.json',JSON.stringify(report,null,2)+'\n');return report;}
   rendered??=await renderSvg(m,l,style,{outline});
   if(useBrowser){
