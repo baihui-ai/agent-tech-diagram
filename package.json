@@ -1,6 +1,6 @@
 {
   "name": "agent-tech-diagram",
-  "version": "1.12.0",
+  "version": "1.13.0",
   "license": "Apache-2.0",
   "homepage": "https://github.com/baihui-ai/agent-tech-diagram#readme",
   "repository": {
@@ -10,7 +10,7 @@
   "bugs": {
     "url": "https://github.com/baihui-ai/agent-tech-diagram/issues"
   },
-  "description": "Browser-free deterministic SVG/PNG technical diagram engine and AI Agent Skill: AI extracts structured facts, pure Node/Rust (ELK + fontkit + resvg) handles CJK word wrapping, orthogonal routing, collision checks, and 18 diagram types across 12 themes.",
+  "description": "Browser-free deterministic SVG/PNG technical diagram engine and AI Agent Skill: AI extracts structured facts, pure Node/Rust (ELK + fontkit + resvg) handles CJK word wrapping, orthogonal routing, collision checks, 4-way adaptive interactive mind maps, and 19 diagram types across 12 themes.",
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -25,7 +25,8 @@
     "uml",
     "er-diagram",
     "ddd",
-    "flowchart"
+    "flowchart",
+    "mindmap"
   ],
   "scripts": {
     "preview": "node scripts/preview-styles.mjs",

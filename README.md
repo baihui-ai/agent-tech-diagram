@@ -350,7 +350,7 @@ node scripts/ppt-render.mjs evals/pipeline/cases/flowchart.json --out ./out/demo
 # Switch to dark tech theme + clean outline (0 LLM tokens):
 node scripts/ppt-render.mjs evals/pipeline/cases/flowchart.json --out ./out/demo-dark --style tech --outline normal --png
 
-# Run the full quick regression suite (213 checks):
+# Run the full quick regression suite (221 checks):
 npm run test:quick
 ```
 
@@ -384,7 +384,8 @@ The agent loads the slim [`SKILL.md`](SKILL.md) (~8 KB) and executes a minimal-c
 | `node scripts/context.mjs <type> [--style <id>]` | Print minimal contract & extraction steps for one diagram type | `--style koala-orange` |
 | `node scripts/diagram.mjs validate <input>` | Validate JSON / restricted `.mmd` schema + semantic lint summary | `.json` / `.mmd` |
 | `node scripts/content-lint.mjs <input>` | Run 41-rule local semantic anti-pattern linter (`< 2ms`) | `--strict` |
-| `node scripts/ppt-render.mjs <input> --out <dir> --png` | **Primary delivery CLI**: 1920px PPT width, atomic release, SVG+PNG | `--style` `--outline` `--crossings bridge\|reject` `--verify static\|browser` |
+| `node scripts/ppt-render.mjs <input> --out <dir> --png` | **Primary delivery CLI**: 1920px PPT width, atomic release, SVG+PNG (auto-routes `mindmap` to SVG+PNG+offline HTML) | `--style` `--outline` `--crossings bridge\|reject` `--layout` `--respect-collapsed` `--verify static\|browser` |
+| `node gallery/mindmap.mjs <in.json> --out <base>` | 4-way adaptive Mind Map (`four-way` / `balanced` / `tree-right` / `top-down`), 93 local icons, full-expanded SVG/PNG + offline interactive HTML | `--style` `--outline normal\|hand-drawn` `--layout` `--respect-collapsed` `--no-interactive` |
 | `node scripts/screen-render.mjs <input> --out <dir>` | Custom viewport / screen-width budget render | `--page-width` `--page-height` `--style` `--png` |
 | `node scripts/diagram.mjs render <input> --out <path>` | Direct file render with custom canvas / reading width | `--style` `--outline` `--png` `--verify` |
 | `node gallery/architecture-panorama.mjs <in> --out <base>` | Enterprise layered capability panorama | `--style` `--outline` `--png` |
@@ -392,7 +393,7 @@ The agent loads the slim [`SKILL.md`](SKILL.md) (~8 KB) and executes a minimal-c
 | `node gallery/overview.mjs <in> --out <base>` | Enterprise business & platform overview | `--style` `--outline` `--png` |
 | `node gallery/motion.mjs <in.svg> <model.json> <out.motion.svg>` | Overlay native CSS flow motion onto 7 execution-flow types | Produces standalone `.motion.svg` |
 | `node scripts/check-visual-gates.mjs <svg-or-dir>` | Run static visual quality gates (font size, contrast, ticks, key gaps) | Single file or directory |
-| `npm run test:quick` / `npm test` | Quick 213-check regression / full 15×12×2 matrix | `--out <dir>` |
+| `npm run test:quick` / `npm test` | Quick 221-check regression / full 15×12×2 matrix | `--out <dir>` |
 
 ---
 
@@ -404,14 +405,14 @@ The agent loads the slim [`SKILL.md`](SKILL.md) (~8 KB) and executes a minimal-c
 | :--- | :--- | :--- |
 | **1. CLI & Atomic Release** | `scripts/ppt-render.mjs`, `screen-render.mjs`, `diagram.mjs`, `context.mjs`, `export-image.mjs`, `gallery/*.mjs` | Atomic `generation-<uuid>` publishing, on-demand contracts, PNG raster export, panorama templates |
 | **2. Contract & Diagnostics** | `scripts/model.mjs`, `content-lint.mjs`, `mermaid-input.mjs`, `screen-budget.mjs`, `failure-advice.mjs` | 15-type schema validation, 41 semantic lint rules, restricted Mermaid parser, `actionableAdvice` |
-| **3. Typography & Routing** | `scripts/typography.mjs`, `font-metrics.mjs`, `cjk-wrap.mjs`, `layout.mjs`, `one-screen-*.mjs`, `panel-*.mjs` | Bundled `fontkit` glyph measurement, CJK word wrapping, ELK / `libavoid` orthogonal avoidance, bounded search deadlines |
-| **4. Rendering & Themes** | `scripts/svg.mjs`, `raster-engine.mjs`, `style-kit.mjs`, `dependency-ink.mjs`, `visual-parts.mjs`, `gallery/motion.mjs` | 12 themes × 2 outlines, `@resvg/resvg-js` PNG rasterizer, WCAG contrast, multi-color dense tracking, verified tech icons |
-| **5. Audits & Testing** | `scripts/quality.mjs`, `check-visual-gates.mjs`, `check-contracts.mjs`, `check-assets.mjs`, `test-all.mjs` | Geometry/collision/DOM verification, static visual gates, SHA-256 asset checks, 213-test quick regression |
+| **3. Typography & Routing** | `scripts/typography.mjs`, `font-metrics.mjs`, `cjk-wrap.mjs`, `layout.mjs`, `mindmap-layout.mjs`, `one-screen-*.mjs`, `panel-*.mjs` | Bundled `fontkit` glyph measurement, CJK word wrapping, ELK / `libavoid` orthogonal avoidance, 4-way adaptive mind map layout & corner clearance |
+| **4. Rendering & Themes** | `scripts/svg.mjs`, `mindmap-svg.mjs`, `mindmap-html.mjs`, `raster-engine.mjs`, `style-kit.mjs`, `dependency-ink.mjs`, `gallery/motion.mjs` | 12 themes × 2 outlines, `@resvg/resvg-js` PNG rasterizer, WCAG contrast, 93 pure-vector mindmap icons, single-file offline interactive HTML viewer |
+| **5. Audits & Testing** | `scripts/quality.mjs`, `check-visual-gates.mjs`, `check-contracts.mjs`, `check-assets.mjs`, `test-all.mjs` | Geometry/collision/DOM verification, static visual gates, SHA-256 asset checks, 221-test quick regression |
 
 ### Testing & Quality Gates
 
 ```bash
-# 1. Quick regression (unit + assets + contracts + gallery, 213 checks, ~12–15s)
+# 1. Quick regression (unit + assets + contracts + gallery, 221 checks, ~12–15s)
 npm run test:quick
 
 # 2. Full matrix regression (15 types × 12 themes × 2 outlines)
@@ -429,7 +430,8 @@ node scripts/check-visual-gates.mjs ./docs/examples
 - [`README.zh-CN.md`](README.zh-CN.md) — Full Chinese documentation (完整中文文档)
 - [`SKILL.md`](SKILL.md) — AI Agent Skill entry specification & default conventions
 - [`CONTRIBUTING.md`](CONTRIBUTING.md) — Contribution guidelines, coding principles & PR checklist
-- [`references/content-extraction-guide.md`](references/content-extraction-guide.md) — All-18-type dual-source extraction methodology & DDD 3-step guide
+- [`references/mindmap.md`](references/mindmap.md) — 4-way adaptive Mind Map schema, 93 local vector icons & offline interactive HTML guide
+- [`references/content-extraction-guide.md`](references/content-extraction-guide.md) — All-type dual-source extraction methodology & DDD 3-step guide
 - [`references/model-contract.md`](references/model-contract.md) — Complete JSON IR contract & evidence rules
 - [`references/architecture-map.md`](references/architecture-map.md) — 5-layer architecture map & `.skillignore` runtime packaging
 - [`references/style-catalog.md`](references/style-catalog.md) — 12-theme palette & outline specification

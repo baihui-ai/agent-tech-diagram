@@ -469,7 +469,8 @@ node scripts/ppt-render.mjs flow.mmd --out ./out/flow --style modern-cards --out
 | `node scripts/diagram.mjs validate <input>` | 静态校验 JSON / Mermaid 事实模型（附简洁语义告警摘要） | 支持 `.json` / `.mmd` |
 | `node scripts/content-lint.mjs <input>` | 纯本地零依赖语义内容质检（15 核心图型 + 能力全景，41 条反模式规则） | `--strict`（存在 `warn` 时退出 1） |
 | `node scripts/diagram.mjs render <input> --out <path>` | 基础图型渲染（自定义画布/阅读宽度） | `--style` `--outline hand-drawn\|normal` `--png` `--verify browser\|static` |
-| `node scripts/ppt-render.mjs <input> --out <dir> --png` | **推荐正式交付入口**：1920×1080 一屏预算 + 原子发布 + DOM 验收 | `--style` `--outline` `--png` `--crossings bridge\|reject` |
+| `node scripts/ppt-render.mjs <input> --out <dir> --png` | **推荐正式交付入口**：1920×1080 一屏预算 + 原子发布 + DOM 验收（`mindmap` 自动分流输出全展开 SVG/PNG + 离线交互 HTML） | `--style` `--outline` `--png` `--crossings bridge\|reject` `--layout` `--respect-collapsed` |
+| `node gallery/mindmap.mjs <in.json> --out <base>` | 四周自适应发散思维导图（4 布局 + 93 本地图标 + 离线交互展开收起 + 默认全展开 PNG） | `--style` `--outline normal\|hand-drawn` `--layout` `--respect-collapsed` `--no-interactive` |
 | `node scripts/screen-render.mjs <input> --out <dir>` | 自定义屏幕/文档视口预算渲染 | `--page-width` `--page-height` `--style` `--png` |
 | `node gallery/architecture-panorama.mjs <in> --out <base>` | 业务架构能力全景（默认紧凑高 / 显式 16:9） | `--style` `--outline` `--png` |
 | `node gallery/domain-landscape.mjs <in> --out <base>` | 多领域对象全景图 | `--style` `--outline` `--png` |
@@ -478,7 +479,7 @@ node scripts/ppt-render.mjs flow.mmd --out ./out/flow --style modern-cards --out
 | `node scripts/export-image.mjs <in.svg> --out <out.png>` | 离线安全 SVG → PNG / JPEG 栅格导出 | `--scale` `--format png\|jpeg` |
 | `node scripts/check-visual-gates.mjs <svg-or-dir>` | 纯静态视觉严门禁审计（字号/对比度/线宽/色条净距/断词） | 支持单文件或目录批量扫描 |
 | `node scripts/build-compare-gallery.mjs --eval <summary.json> --out <dir>` | 生成离线前后对比 & 实时 SVG 动效切换 HTML 画廊 | 支持快捷键 `M` 切换动效 |
-| `npm run test:quick` / `npm test` | 统一测试入口（快速 213 项回归 / 全量 15×12×2 矩阵） | `--out <dir>` |
+| `npm run test:quick` / `npm test` | 统一测试入口（快速 221 项回归 / 全量 15×12×2 矩阵） | `--out <dir>` |
 
 ---
 
@@ -522,14 +523,14 @@ AI Agent 读取该字段即可定向精简最长节点或拆图，无需盲猜�
 | :--- | :--- | :--- |
 | **1. CLI 与原子发布** | `scripts/ppt-render.mjs`、`screen-render.mjs`、`diagram.mjs`、`context.mjs`、`export-image.mjs`、`gallery/*.mjs` | 原子目录发布（`generation-<uuid>`）、按需上下文输出、PNG 栅格导出与全景模板分流 |
 | **2. 模型契约与诊断** | `scripts/model.mjs`、`content-lint.mjs`、`mermaid-input.mjs`、`screen-budget.mjs`、`failure-advice.mjs` | 15 核心图型 Schema 校验、41 条语义内容质检、Mermaid 受限解析、一屏预算与 `actionableAdvice` |
-| **3. 排版、断词与路由** | `scripts/typography.mjs`、`cjk-wrap.mjs`、`layout.mjs`、`compact-layout.mjs`、`one-screen-*.mjs`、`panel-*.mjs` | 真实 Chrome 测字、中文原生按词与避头尾断行、ELK / libavoid 正交避障、端口网格与日历排布 |
-| **4. 渲染与视觉策略** | `scripts/svg.mjs`、`style-kit.mjs`、`dependency-ink.mjs`、`visual-parts.mjs`、`semantic-icons.mjs`、`gallery/motion.mjs` | 12 主题 × 双轮廓、WCAG 对比度、稠密图多色追踪、预制图标校验、考拉/装饰与原生流向动效 |
+| **3. 排版、断词与路由** | `scripts/typography.mjs`、`cjk-wrap.mjs`、`layout.mjs`、`mindmap-layout.mjs`、`one-screen-*.mjs`、`panel-*.mjs` | 真实字形测宽、中文原生按词与避头尾断行、ELK / libavoid 正交避障、四周发散思维导图布局与节点级角区避让 |
+| **4. 渲染与视觉策略** | `scripts/svg.mjs`、`mindmap-svg.mjs`、`mindmap-html.mjs`、`style-kit.mjs`、`dependency-ink.mjs`、`gallery/motion.mjs` | 12 主题 × 双轮廓、WCAG 对比度、稠密图多色追踪、93 个纯矢量脑图图标与单文件离线交互 HTML |
 | **5. 审计、评测与画廊** | `scripts/quality.mjs`、`check-visual-gates.mjs`、`check-contracts.mjs`、`check-assets.mjs`、`test-all.mjs`、`build-compare-gallery.mjs` | 真实浏览器 DOM/轮廓/碰撞审计、纯静态门禁扫描、统一测试入口与离线对比动效画廊 |
 
 ### 测试与质量门禁
 
 ```bash
-# 1. 日常快速回归（单元测试 + 素材完整性 + 契约 + 画廊，213 项断言，约 12-15s）
+# 1. 日常快速回归（单元测试 + 素材完整性 + 契约 + 画廊，221 项断言，约 12-15s）
 npm run test:quick
 
 # 2. 全量正式回归（含 15 图型 × 12 主题 × 双轮廓完整矩阵）
@@ -557,6 +558,7 @@ node scripts/check-visual-gates.mjs ./docs/examples
 | [`references/ddd-diagrams.md`](references/ddd-diagrams.md) | 领域模型、事件风暴、上下文图与多域全景专项规范 |
 | [`references/uml-diagrams.md`](references/uml-diagrams.md) | UML 类图、时序图、活动图、状态图、用例图专项规范 |
 | [`references/pm-and-other-diagrams.md`](references/pm-and-other-diagrams.md) | 甘特图、路线图、ER、流程图、DFD、网络拓扑专项规范 |
+| [`references/mindmap.md`](references/mindmap.md) | 思维导图（`mindmap`）四周自适应发散布局、93 本地图标与离线交互 HTML 指南 |
 | [`references/architecture-panorama.md`](references/architecture-panorama.md) | 业务架构能力全景独立 Schema 与分层/矩阵配置指南 |
 | [`references/audit-invariants.md`](references/audit-invariants.md) | 底层浏览器 DOM、真轮廓端点、跨线桥接与改色审计不变量 |
 | [`references/export-image.md`](references/export-image.md) | 离线安全 SVG → PNG / JPEG 栅格导出规范 |
