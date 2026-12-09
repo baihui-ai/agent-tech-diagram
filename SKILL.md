@@ -59,6 +59,7 @@ PPT 入口原子发布同代 SVG/PNG/模型/报告；`scripts/export-image.mjs I
 | --- | --- |
 | 内容提取方法论与语义自检 | `references/content-extraction-guide.md`（全 18 图型需求/源码提取指南 + DDD 三步推导）、`scripts/content-lint.mjs` |
 | 架构全景（能力分层/局部矩阵/侧栏） | `context.mjs architecture-panorama`；`gallery/architecture-panorama.mjs` 或 `ppt-render.mjs` 自动分流；`references/architecture-panorama.md` |
+| 思维导图（四周发散/图标徽章/离线展开收起） | `context.mjs mindmap`；`gallery/mindmap.mjs` 或 `ppt-render.mjs` 自动分流（默认全展开 SVG/PNG + 离线交互 HTML）；`references/mindmap.md` |
 | 企业数字化总览 / 多领域对象全景 | `gallery/overview.mjs`（`references/content-extraction-guide.md`）；`gallery/domain-landscape.mjs`（`references/ddd-diagrams.md`） |
 | C4 / DDD / UML / 流程日程网络 | `references/c4-architecture.md`、`ddd-diagrams.md`、`uml-diagrams.md`、`pm-and-other-diagrams.md` |
 | Schema / 组合 / 主题 / 图标 | `references/model-contract.md`、`composition.md`、`style-catalog.md`、`visual-components.md`、`technology-icons.md` |

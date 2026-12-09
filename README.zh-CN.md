@@ -6,15 +6,15 @@
 
 **AI 提炼结构化事实，确定性代码完成布局、走线、排版、渲染与视觉质检。**
 
-一个面向 **AI Agent** 与工程团队的确定性技术绘图 Skill & CLI 引擎——内置 **全 18 图型需求/源码双源内容提取方法论 + DDD 三步推导链 + 41 条本地语义内容质检**，支持 **18 种软件工程图型 × 12 套视觉主题 × 手绘/规整双轮廓**、开箱内置 **JetBrains Mono + 思源黑体**、纯 Node/Rust 浏览器无关渲染、原生中文按词断行、正交避障路由与可选 SVG 原生流向动效，**较让大模型直出 SVG 节省 50%–94% 输出 Token，二次换肤与修改 0 Token**。
+一个面向 **AI Agent** 与工程团队的确定性技术绘图 Skill & CLI 引擎——内置 **全图型需求/源码双源内容提取方法论 + DDD 三步推导链 + 41 条本地语义内容质检**，支持 **19 种软件工程图型（含四周自适应发散与离线可折叠思维导图）× 12 套视觉主题 × 手绘/规整双轮廓**、开箱内置 **JetBrains Mono + 思源黑体**、纯 Node/Rust 浏览器无关渲染、原生中文按词断行、正交避障路由与可选 SVG 原生流向动效，**较让大模型直出 SVG 节省 50%–94% 输出 Token，二次换肤与修改 0 Token**。
 
 [![CI](https://github.com/baihui-ai/agent-tech-diagram/actions/workflows/ci.yml/badge.svg)](https://github.com/baihui-ai/agent-tech-diagram/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 [![Node.js](https://img.shields.io/badge/Node.js-%3E%3D22-339933.svg)](https://nodejs.org/)
-[![Diagram Types](https://img.shields.io/badge/Diagram_Types-18-FF6A00.svg)](#完整能力矩阵)
+[![Diagram Types](https://img.shields.io/badge/Diagram_Types-19-FF6A00.svg)](#完整能力矩阵)
 [![Content Lint](https://img.shields.io/badge/Content_Lint-41_Rules-8B5CF6.svg)](#内容提取方法论与语义质检)
 [![Themes](https://img.shields.io/badge/Themes-12_%C3%97_2_Outlines-4C6EF5.svg)](#12-套主题风格--双轮廓)
-[![Tests](https://img.shields.io/badge/Quick_Regression-213%2F213_PASS-22C55E.svg)](#测试与质量门禁)
+[![Tests](https://img.shields.io/badge/Quick_Regression-221%2F221_PASS-22C55E.svg)](#测试与质量门禁)
 
 [设计思想](#核心设计思想) · [内容提取与质检](#内容提取方法论与语义质检) · [为什么省 Token](#为什么极度省-token) · [真实 SVG 画廊](#真实-svg-效果画廊) · [完整能力](#完整能力矩阵) · [快速上手](#快速上手) · [CLI 速查](#全量-cli-速查) · [架构与文档](#架构分层与文档导航)
 
@@ -188,7 +188,10 @@ agent-tech-diagram:
 
 以下全部为引擎直接渲染并通过视觉与语义门禁（0 `content-lint` 告警）的**真实生产业务场景矢量 SVG**（覆盖 AI Harness、Java 微服务大促秒杀、微信支付与库存扣减、复杂审批状态机、OIDC+RBAC 登录鉴权、集团 ERP/人事财务与联合排期，内置 `JetBrains Mono + 思源黑体`，零浏览器毫秒级出图），可在页面中无损放大查看文字细节、手绘轮廓、正交布线与跨线拱桥。
 
-### 1. AI Agent Harness 与 Java 微服务高并发架构（C4 · 全景 · 人事财务总览）
+### 1. 四周自适应思维导图、AI Agent Harness 与 Java 微服务高并发架构
+
+#### LLM Runtime (L2) 能力架构思维导图（`mindmap` · 70 节点四周发散 16:9 布局 · 93 个本地零外链图标 · `P0`/`P1`/`P2` 徽章 · 默认全展开 SVG/PNG + 离线交互展开/收起 HTML）
+![LLM Runtime L2 思维导图 - 四周发散自适应布局](docs/examples/mindmap-llm-runtime.svg)
 
 #### AI Agent Harness 核心运行架构（`c4` · `tech` 暗色主题 · 编排 / 上下文 / MCP / 沙箱 / 门禁）
 ![AI Agent Harness 核心运行架构 - tech 暗色](docs/examples/ai-harness-c4-tech.svg)
@@ -286,7 +289,7 @@ agent-tech-diagram:
 
 ## 完整能力矩阵
 
-### 18 种软件工程图型
+### 19 种软件工程图型
 
 #### 15 种核心语义图（统一事实模型 Schema · `scripts/ppt-render.mjs` / `scripts/diagram.mjs`）
 
@@ -308,10 +311,11 @@ agent-tech-diagram:
 | **项目管理** | `gantt` | 项目排期、关键路径与跨任务依赖 | 共享日期轴、右端末刻度覆盖最晚任务、斑马行导引带、双侧任务索引 |
 | | `roadmap` | 季度/阶段产品与技术路线图 | 里程碑高亮、自动隐藏冗余 `[initiative]` 与卡片重复期号 |
 
-#### 3 种独立全景模板（`gallery/` 专用引擎）
+#### 4 种独立全景与交互树模板（`gallery/` 专用引擎）
 
-| 全景类型 | 入口脚本 | 典型用途 |
+| 模板类型 | 入口脚本 | 典型用途 |
 | :--- | :--- | :--- |
+| `mindmap` | `gallery/mindmap.mjs`（`ppt-render.mjs` 自动分流） | 四周自适应发散思维导图（`four-way` / `balanced` / `tree-right` / `top-down`），93 本地图标与优先级徽章，默认全展开 SVG/PNG + 单文件离线交互 HTML（展开/收起、实时切布局、搜索高亮、折叠态一键导出全展开 PNG） |
 | `architecture-panorama` | `gallery/architecture-panorama.mjs`（`ppt-render.mjs` 自动分流） | 企业业务架构能力全景（分层 / 局部矩阵 / 侧栏；默认 1920 宽紧凑高，显式 `canvas: 1920×1080` 锁 16:9） |
 | `domain-landscape` | `gallery/domain-landscape.mjs` | 多领域对象全景图（大跨度业务域对象一览，含 `1:N` 语义标注） |
 | `enterprise-overview` | `gallery/overview.mjs` | 企业数字化总览与顶层能力蓝图 |

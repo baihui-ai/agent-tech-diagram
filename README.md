@@ -6,15 +6,15 @@
 
 **Let AI extract structured facts; let deterministic code handle layout, routing, typography, rendering, and visual verification.**
 
-A deterministic technical diagram Skill & CLI engine built for **AI Agents** and engineering teams — featuring **18 software engineering diagram types × 12 visual themes × hand-drawn/clean outlines**, a **41-rule local semantic linter**, **zero-browser Node/Rust rendering** (`fontkit` + `@resvg/resvg-js`), bundled **JetBrains Mono + Noto Sans CJK SC** fonts, orthogonal obstacle-avoiding routing, and optional native SVG flow animations. **Saves 50%–94% output tokens vs. asking LLMs to hand-write SVG — and 0 tokens for re-theming, copy edits, or PNG export.**
+A deterministic technical diagram Skill & CLI engine built for **AI Agents** and engineering teams — featuring **19 software engineering diagram types (including 4-way space-filling interactive Mind Maps) × 12 visual themes × hand-drawn/clean outlines**, a **41-rule local semantic linter**, **zero-browser Node/Rust rendering** (`fontkit` + `@resvg/resvg-js`), bundled **JetBrains Mono + Noto Sans CJK SC** fonts, orthogonal obstacle-avoiding routing, and optional native SVG flow animations. **Saves 50%–94% output tokens vs. asking LLMs to hand-write SVG — and 0 tokens for re-theming, copy edits, or PNG export.**
 
 [![CI](https://github.com/baihui-ai/agent-tech-diagram/actions/workflows/ci.yml/badge.svg)](https://github.com/baihui-ai/agent-tech-diagram/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 [![Node.js](https://img.shields.io/badge/Node.js-%3E%3D22-339933.svg)](https://nodejs.org/)
-[![Diagram Types](https://img.shields.io/badge/Diagram_Types-18-FF6A00.svg)](#full-capability-matrix)
+[![Diagram Types](https://img.shields.io/badge/Diagram_Types-19-FF6A00.svg)](#full-capability-matrix)
 [![Content Lint](https://img.shields.io/badge/Content_Lint-41_Rules-8B5CF6.svg)](#content-extraction--semantic-linting)
 [![Themes](https://img.shields.io/badge/Themes-12_%C3%97_2_Outlines-4C6EF5.svg)](#12-themes--2-outlines)
-[![Tests](https://img.shields.io/badge/Quick_Regression-213%2F213_PASS-22C55E.svg)](#testing--quality-gates)
+[![Tests](https://img.shields.io/badge/Quick_Regression-221%2F221_PASS-22C55E.svg)](#testing--quality-gates)
 
 [Design Philosophy](#core-design-philosophy) · [Semantic Linting](#content-extraction--semantic-linting) · [Token Savings](#why-it-saves-5094-tokens) · [Production Gallery](#real-world-production-svg-gallery) · [Capabilities](#full-capability-matrix) · [Quick Start](#quick-start) · [CLI Reference](#cli-quick-reference) · [Architecture](#architecture--documentation)
 
@@ -173,9 +173,12 @@ agent-tech-diagram:
 
 ## Real-World Production SVG Gallery
 
-Every diagram below is generated directly by `agent-tech-diagram` with **0 semantic lint warnings** and **36/36 visual gate checks passing** — covering real-world **AI Agent Harness**, **Java High-Concurrency Microservices** (Spring Cloud / Dubbo / MySQL / Redis / RocketMQ / Elasticsearch), **WeChat Pay & Inventory Deduction**, **Complex Approval State Machines**, **OAuth2/OIDC + RBAC**, **Enterprise HR & Finance (FICO)**, **14-Context Group ERP**, **16-Table ER Schemas**, and **Multi-Team Delivery Gantts**.
+Every diagram below is generated directly by `agent-tech-diagram` with **0 semantic lint warnings** and **37/37 visual gate checks passing** — covering real-world **4-Way Adaptive Mind Maps**, **AI Agent Harness**, **Java High-Concurrency Microservices** (Spring Cloud / Dubbo / MySQL / Redis / RocketMQ / Elasticsearch), **WeChat Pay & Inventory Deduction**, **Complex Approval State Machines**, **OAuth2/OIDC + RBAC**, **Enterprise HR & Finance (FICO)**, **14-Context Group ERP**, **16-Table ER Schemas**, and **Multi-Team Delivery Gantts**.
 
-### 1. AI Agent Harness & Java High-Concurrency Architecture (C4 · Overview · Panorama)
+### 1. 4-Way Space-Filling Mind Map, AI Agent Harness & Java High-Concurrency Architecture
+
+#### LLM Runtime (L2) Architecture Capability Mind Map (`mindmap` · 70 nodes · 4-Way Adaptive Layout · 93 Local Vector Icons · `P0`/`P1`/`P2` Badges · Full-Expanded SVG/PNG + Offline Interactive HTML)
+![LLM Runtime L2 Mind Map - 4-Way Adaptive Layout](docs/examples/mindmap-llm-runtime.svg)
 
 #### AI Agent Harness Runtime Architecture (`c4` · `tech` dark · Orchestrator / Context / MCP / Sandbox / Guardrail)
 ![AI Agent Harness Runtime Architecture - tech dark](docs/examples/ai-harness-c4-tech.svg)
@@ -273,7 +276,7 @@ Every diagram below is generated directly by `agent-tech-diagram` with **0 seman
 
 ## Full Capability Matrix
 
-### 18 Software Engineering Diagram Types
+### 19 Software Engineering Diagram Types
 
 #### 15 Core Semantic Diagram Types (Unified JSON Schema · `scripts/ppt-render.mjs` / `scripts/diagram.mjs`)
 
@@ -295,10 +298,11 @@ Every diagram below is generated directly by `agent-tech-diagram` with **0 seman
 | **Project Planning** | `gantt` | Release schedules, critical paths, FS/SS/FF/SF deps | Shared calendar axis, collision-free date ticks, zebra row guides, milestones |
 | | `roadmap` | Quarterly/phase product & tech roadmaps | Period columns, milestone highlights, clean card formatting |
 
-#### 3 Dedicated Panorama / Overview Templates (`gallery/`)
+#### 4 Dedicated Panorama, Overview & Interactive Tree Templates (`gallery/`)
 
 | Template | Entry Script | Purpose |
 | :--- | :--- | :--- |
+| `mindmap` | `gallery/mindmap.mjs` (auto-routed by `ppt-render.mjs`) | 4-way adaptive space-filling mind map (`four-way` / `balanced` / `tree-right` / `top-down`), 93 local vector icons & priority badges, full-expanded static SVG/PNG + single-file offline interactive HTML (expand/collapse, search, live layout switch) |
 | `architecture-panorama` | `gallery/architecture-panorama.mjs` (auto-routed by `ppt-render.mjs`) | Layered enterprise capability matrix + optional governance sidebar |
 | `domain-landscape` | `gallery/domain-landscape.mjs` | Multi-context, multi-aggregate enterprise domain object map |
 | `enterprise-overview` | `gallery/overview.mjs` | Executive business & platform collaboration blueprint |

@@ -17,6 +17,16 @@ const panoramaSchema={
  output:'默认1920px宽、自然紧凑高度（<=1080），仅显式声明composition.canvas:{width:1920,height:1080}时锁定1920×1080；节点主16px/辅助12px；默认koala-orange、hand-drawn、正立cape；仅静态SVG/PNG；显式画布/阅读约束或minFontSize>12冲突明确拒绝',
  reference:'references/architecture-panorama.md'
 };
+const mindmapSchema={
+ format:'独立mindmap递归树契约；不使用核心nodes/edges模型',
+ required:['type ("mindmap")','root ({id,label,children?})'],
+ optional:['title','subtitle','layout ("auto"|"four-way"|"balanced"|"tree-right"|"top-down")','directionOrder ("clockwise"|"weight")','theme','outline ("normal"|"hand-drawn")','showLegend'],
+ node:'{id,label,subtitle?,icon?,badge?:string|{text,tone},priority?,color?:blue|orange|green|purple|teal|rose|#RRGGBB,side?:auto|top|right|bottom|left (仅L1),collapsed?:boolean,children?:[]}',
+ icons:'支持93个本地零外链图标：12个脑图语义图标(zap/layers/filter/gauge/git-branch/activity/key/code/sparkles/flame/compass/sliders) + 58个FAMILY_ICONS + 23个技术栈图标；未知icon明确拒绝',
+ invariants:['节点id全树唯一、label非空、无环、depth<=10、总数<=400','默认auto在分支>=4或(3分支且节点>=18)启用four-way四周发散布局最大化16:9空间利用率','静态SVG/PNG默认全展开（忽略collapsed）且零<script>/零<image>；离线交互HTML尊重collapsed并支持展开/收起、布局切换、搜索与前端一键导出全展开PNG'],
+ output:'默认同时输出全展开diagram.svg + 零浏览器全展开diagram.png + 单文件离线交互diagram.html；默认normal清晰线条，支持12套主题与--outline hand-drawn',
+ reference:'references/mindmap.md'
+};
 const args=process.argv.slice(2);
 if(args.includes('--help')){console.log('node scripts/context.mjs TYPE [--style STYLE]；TYPE列表：'+Object.keys(contracts).join(', ')+'（多域全景/企业总览请使用 gallery/domain-landscape.mjs 或 gallery/overview.mjs，提取方法见 references/content-extraction-guide.md）');process.exit(0)}
 try{
@@ -24,8 +34,8 @@ try{
  if(args.length){if(args.length!==2||args[0]!=='--style')throw Error('仅支持 TYPE [--style STYLE]');style=args[1]}
  if(type==='domain-landscape'||type==='enterprise-overview'){throw Error(`视图 ${type} 属于独立全景模板，不使用核心 context 契约；请直接调用 ${type==='domain-landscape'?'gallery/domain-landscape.mjs（参考 references/ddd-diagrams.md 与 references/content-extraction-guide.md）':'gallery/overview.mjs（参考 references/content-extraction-guide.md）'}`);}
  if(!Object.hasOwn(contracts,type))throw Error('未知图型：'+type);
- const t=getTheme(style),panorama=type==='architecture-panorama',schema=panorama?panoramaSchema:describeContract(type);
- if(!panorama)schema.composition={...schema.composition,fontProfile:'新PPT默认ppt-readable：节点16px、说明/成员/边条件12px；无profile仅旧API兼容',nodeSizing:'新PPT显式compact，按每项内容与标准形状测量；comfortable/adaptive及历史统一宽规则只作显式兼容；class/ER可局部共享列宽',minFontSize:'新PPT显式12px，用户要求更高值继续尊重；底层旧API数值范围与历史compact7.2不作为当前默认'};
+ const t=getTheme(style),panorama=type==='architecture-panorama',mindmap=type==='mindmap',schema=panorama?panoramaSchema:mindmap?mindmapSchema:describeContract(type);
+ if(!panorama&&!mindmap)schema.composition={...schema.composition,fontProfile:'新PPT默认ppt-readable：节点16px、说明/成员/边条件12px；无profile仅旧API兼容',nodeSizing:'新PPT显式compact，按每项内容与标准形状测量；comfortable/adaptive及历史统一宽规则只作显式兼容；class/ER可局部共享列宽',minFontSize:'新PPT显式12px，用户要求更高值继续尊重；底层旧API数值范围与历史compact7.2不作为当前默认'};
  console.log(JSON.stringify({
   type,contract:contracts[type],schema,
   common:[
@@ -33,7 +43,7 @@ try{
    '先明确读者问题/范围；对象、能力、类型、归属与关系来自可核对来源，区分确认事实/推断/假设/未知',
    '关键字段缺失或矛盾先定位；未授权假设不当事实；来源引用存在不证明内容真实',
    '先内容模型，再密度/主视觉/阅读路径/画布/锁定文字与容量判断，最后绘图',
-   panorama?'架构全景默认1920px宽、自然紧凑高度（<=1080），显式composition.canvas:{width:1920,height:1080}时锁定1920×1080；SVG与PNG真实尺寸一致，冲突或容量不足明确拒绝，不缩字硬塞':'新图默认ppt-render：源SVG width/viewBox及PNG实际宽1920px，不再由屏幕80%决定；高度按内容，1920×1080为一屏目标，失败时可参考report.json的actionableAdvice定位超宽节点或拆分建议',
+   panorama?'架构全景默认1920px宽、自然紧凑高度（<=1080），显式composition.canvas:{width:1920,height:1080}时锁定1920×1080；SVG与PNG真实尺寸一致，冲突或容量不足明确拒绝，不缩字硬塞':mindmap?'思维导图默认四周发散（four-way）自适应自然画幅，同时导出全展开diagram.svg、零浏览器全展开diagram.png与单文件离线交互diagram.html；默认normal清晰线条，支持--outline hand-drawn与12套主题':'新图默认ppt-render：源SVG width/viewBox及PNG实际宽1920px，不再由屏幕80%决定；高度按内容，1920×1080为一屏目标，失败时可参考report.json的actionableAdvice定位超宽节点或拆分建议',
    '新PPT采用ppt-readable：节点名称16px，说明/成员/边条件12px；默认启用中文按词断行与避头尾禁则；真实字形与标准形状安全区定框，完整文字居中，不整体scale、不缩字硬塞',
    '整齐按局部语义分组：边界与标题清楚、组内列宽/行节奏协调、阅读顺序可核；不让全图最长标题撑宽所有卡片，不删字段或改关系求齐',
    '低中高密度按关系复杂度、内容与用途选择；区分关系通道/分组间隔/时间轴留白和空槽，不强制填满或规定统一留白占比',
@@ -54,7 +64,7 @@ try{
    contentLint:'node scripts/content-lint.mjs INPUT.json|mmd [--strict]（画前/画后语义反模式与遗漏自检）',
    icons:'assets/icons/manifest.json；由style-kit读取，不把全部SVG路径代码送入模型',
    export:'scripts/export-image.mjs INPUT.svg --out OUTPUT.png；architecture-panorama正式交付仅SVG/PNG',
-   semanticRenderer:panorama?'node gallery/architecture-panorama.mjs INPUT --out BASE [--style ID] [--outline hand-drawn|normal]；或scripts/ppt-render.mjs INPUT --out DIRECTORY --png自动识别kind architecture-panorama/capability-map':'默认node scripts/ppt-render.mjs INPUT --out DIRECTORY [--style ID] [--outline hand-drawn|normal] [--png]；DIRECTORY/report.json指向实际新一代输出；核心JSON可先diagram.mjs validate INPUT',
+   semanticRenderer:panorama?'node gallery/architecture-panorama.mjs INPUT --out BASE [--style ID] [--outline hand-drawn|normal]；或scripts/ppt-render.mjs INPUT --out DIRECTORY --png自动识别kind architecture-panorama/capability-map':mindmap?'node scripts/ppt-render.mjs INPUT.json --out DIRECTORY [--style ID] [--outline normal|hand-drawn] [--layout auto|four-way|balanced|tree-right|top-down] [--png]；或独立入口 node gallery/mindmap.mjs INPUT.json --out BASE':'默认node scripts/ppt-render.mjs INPUT --out DIRECTORY [--style ID] [--outline hand-drawn|normal] [--png]；DIRECTORY/report.json指向实际新一代输出；核心JSON可先diagram.mjs validate INPUT',
    compatibility:'scripts/screen-render.mjs INPUT --out DIRECTORY [--screen-width WIDTH]仅显式历史屏幕80%兼容；旧scripts/diagram.mjs render文件接口保留，不是当前新图默认'
   }
  },null,2));
